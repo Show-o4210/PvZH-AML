@@ -35,6 +35,7 @@ The Android product, public Python tools, and capabilities of the original game 
 | Project | Entry point | Scope |
 | --- | --- | --- |
 | Card Editor / Phantom Engine | [tools/card-editor](tools/card-editor/README.md) | Desktop Python tools for card JSON, skill trees, and Bundles; this is not the mobile editor |
+| PVZH-UABE | [tools/pvzh-uabe](tools/pvzh-uabe/README.md) | Historical Android editor for exporting, previewing, and replacing card JSON in a Unity Bundle |
 | Level Editor | [tools/level-editor](tools/level-editor/README.md) | Python tools for level configuration, events, and Bundles |
 | Audio Tool | [tools/audio-tool](tools/audio-tool/README.md) | Audio extraction, conversion, and replacement; prepare external tools as described in its documentation |
 | Paper-doll asset tool | [tools/auto-paper-doll](tools/auto-paper-doll/README.md) | Experimental prototype for reskinning Unity character assets; full reference validation has not yet passed |
@@ -98,6 +99,8 @@ The **original documentation and editorial organization** in the library portion
 **You may not:** remove attribution and repackage the entire work, impersonate the original author, sell this documentation as a paid product, or remove its source and redirect donations to yourself.
 
 The original content in `tools/card-editor/`, `tools/level-editor/`, `tools/audio-tool/`, and `mods/local-inventory/` is separately licensed under the MIT license in each directory. The non-commercial and ShareAlike conditions above apply only to content covered by the library's CC license.
+
+The original PVZH-UABE archive is licensed under [GPL-3.0-or-later](tools/pvzh-uabe/COPYING). See the [license index](LICENSES.md) for its scope.
 
 Official game assets, exported game data, and third-party tools are **not** covered by this license. For the complete terms, see [许可与使用条款.md](许可与使用条款.md).
 

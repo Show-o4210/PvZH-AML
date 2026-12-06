@@ -29,6 +29,7 @@ Android产品、公开Python工具、游戏原版能力是三个范围。手动�
 | 项目 | 入口 | 合同范围 |
 | --- | --- | --- |
 | Card Editor／幻影引擎 | [tools/card-editor](tools/card-editor/README.md) | Python桌面卡牌JSON、技能树与Bundle；不等于手机编辑器 |
+| PVZH-UABE | [tools/pvzh-uabe](tools/pvzh-uabe/README.md) | 早期独立 Android 工具，支持卡牌预览、JSON 导出和 Unity Bundle 变长写回 |
 | Level Editor | [tools/level-editor](tools/level-editor/README.md) | Python关卡配置、事件与Bundle |
 | Audio Tool | [tools/audio-tool](tools/audio-tool/README.md) | 音频提取、转换和替换，外部工具按该项目说明准备 |
 | 纸片人资源工具 | [tools/auto-paper-doll](tools/auto-paper-doll/README.md) | Unity角色资源换皮实验原型；完整引用验证尚未通过 |
@@ -65,6 +66,8 @@ Android产品、公开Python工具、游戏原版能力是三个范围。手动�
 **你不可以**：删除署名后整包换皮、冒充原作者、将本文档作为付费主体出售，或去掉来源后单独挂自己的收款码夺走署名成果。
 
 `tools/card-editor/`、`tools/level-editor/`、`tools/audio-tool/` 和 `mods/local-inventory/` 中的项目原创内容分别采用各目录内的 MIT 许可；上面的非商业与相同方式共享条件仅适用于资料库 CC 许可覆盖的内容。
+
+PVZH-UABE 历史归档中的原创内容采用 [GPL-3.0-or-later](tools/pvzh-uabe/COPYING)。具体范围见[许可证索引](LICENSES.md)。
 
 游戏官方资源、导出数据与第三方工具**不在**本许可授权范围内。完整约定以 [许可与使用条款.md](许可与使用条款.md) 为准。
 

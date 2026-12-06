@@ -4,6 +4,8 @@ PVZH 启动器是《植物大战僵尸：英雄》的第三方 Android Mod 工�
 
 这里公开项目简介、界面词表、卡名和部分离线工具源码。完整客户端与 Hook 实现由独立工程维护。
 
+早期的独立 Android 卡牌 Bundle 编辑器另见 [PVZH-UABE 历史归档](../tools/pvzh-uabe/README.md)。
+
 ## 当前开发基线
 
 R3-28 RC1 的复制卡动画、原声与 WAV 编辑能力，以及旧 Mod 的编辑与对局验证范围见[开发基线与验收](../Library-docs/24.启动器工作台与手机编辑/07.R3-28-RC1动画基线.md)。

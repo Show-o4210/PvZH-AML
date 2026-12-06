@@ -31,6 +31,7 @@ Sản phẩm Android, các công cụ Python công khai và khả năng của tr
 | Dự án | Điểm truy cập | Phạm vi chức năng được công bố |
 | --- | --- | --- |
 | Card Editor / Phantom Engine (幻影引擎) | [tools/card-editor](tools/card-editor/README.md) | Công cụ Python trên máy tính cho JSON thẻ, cây kỹ năng và Bundle; không phải trình chỉnh sửa trên điện thoại |
+| PVZH-UABE | [tools/pvzh-uabe](tools/pvzh-uabe/README.md) | Trình chỉnh sửa Android đời đầu để xem trước thẻ, xuất JSON và ghi JSON trở lại Unity Bundle |
 | Level Editor | [tools/level-editor](tools/level-editor/README.md) | Công cụ Python cho cấu hình màn chơi, sự kiện và Bundle |
 | Audio Tool | [tools/audio-tool](tools/audio-tool/README.md) | Trích xuất, chuyển đổi và thay thế âm thanh; chuẩn bị các công cụ bên ngoài theo hướng dẫn của dự án |
 | Công cụ tài nguyên nhân vật ghép mảnh | [tools/auto-paper-doll](tools/auto-paper-doll/README.md) | Nguyên mẫu thử nghiệm thay diện mạo tài nguyên nhân vật Unity; chưa vượt qua kiểm tra đầy đủ các tham chiếu |
@@ -67,6 +68,8 @@ Nếu các bước trong tài liệu không phù hợp với môi trường củ
 **Bạn không được:** xóa thông tin ghi công rồi đóng gói lại toàn bộ tác phẩm dưới diện mạo khác, mạo danh tác giả gốc, bán tài liệu này như nội dung chính của một sản phẩm trả phí, hoặc xóa nguồn rồi chỉ gắn mã nhận tiền của mình để chiếm đoạt công sức đã được ghi công.
 
 Nội dung nguyên gốc của các dự án trong `tools/card-editor/`, `tools/level-editor/`, `tools/audio-tool/` và `mods/local-inventory/` được cấp phép riêng theo giấy phép MIT trong từng thư mục. Các điều kiện phi thương mại và chia sẻ tương tự nêu trên chỉ áp dụng cho nội dung thuộc phạm vi giấy phép CC của thư viện.
+
+Nội dung nguyên gốc trong bản lưu trữ PVZH-UABE dùng giấy phép [GPL-3.0-or-later](tools/pvzh-uabe/COPYING). Xem phạm vi áp dụng trong [mục lục giấy phép](LICENSES.md).
 
 Tài nguyên chính thức của trò chơi, dữ liệu xuất từ trò chơi và công cụ của bên thứ ba **không nằm trong** phạm vi cấp phép này. Các điều khoản đầy đủ được quy định tại [许可与使用条款.md](许可与使用条款.md).
 

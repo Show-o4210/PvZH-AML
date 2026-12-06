@@ -9,6 +9,7 @@ PVZH-Library 是多许可证仓库。请按内容所在目录查看对应许可�
 | `tools/level-editor/` 中的项目原创代码与随附文档 | MIT | [项目 LICENSE](tools/level-editor/LICENSE)，Copyright (c) 2026 Show-o4210 |
 | `tools/audio-tool/` 中的项目原创代码与随附文档 | MIT | [项目 LICENSE](tools/audio-tool/LICENSE)，Copyright (c) 2026 Show-o4210 |
 | `mods/local-inventory/` 中的项目原创代码与随附文档 | MIT | [项目 LICENSE](mods/local-inventory/LICENSE)，Copyright (c) 2026 小豌豆 |
+| `tools/pvzh-uabe/` 内项目方有权授权的原创源码、测试、构建配置与随附文档 | GPL-3.0-or-later | [项目说明](tools/pvzh-uabe/README.md#源码与许可)、[GPL 正文](tools/pvzh-uabe/COPYING)；外部依赖适用各自的上游许可 |
 
 四份 MIT LICENSE 原样保留。根目录的非商业与相同方式共享条款不扩展到以上 MIT 项目。
 

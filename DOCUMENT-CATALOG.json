@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-11-15",
+  "updated_at": "2026-12-06",
   "generated_utc": "2026-11-10T19:34:34.236928+00:00",
   "product_context": {
     "scope": "Versioned references documented in this catalog. The maintained_revision_window records the window at catalog creation.",
@@ -103,8 +103,8 @@
     }
   },
   "coverage": {
-    "eligible_markdown_count": 263,
-    "indexed_markdown_count": 263,
+    "eligible_markdown_count": 265,
+    "indexed_markdown_count": 265,
     "missing": [],
     "baseline_markdown_count": 248,
     "previously_without_inbound_md_link_count": 15,
@@ -208,7 +208,7 @@
       "id": "24.启动器工作台与手机编辑",
       "title": "24.启动器工作台与手机编辑",
       "anchor": "chapter-24",
-      "count": 7
+      "count": 8
     },
     {
       "id": "25.游戏语言资源与双包分发",
@@ -382,6 +382,12 @@
       "id": "tools/card-editor",
       "title": "Card Editor公开工具",
       "anchor": "tools-card-editor",
+      "count": 1
+    },
+    {
+      "id": "tools/pvzh-uabe",
+      "title": "PVZH-UABE 历史工具",
+      "anchor": "tools-pvzh-uabe",
       "count": 1
     },
     {
@@ -2631,6 +2637,18 @@
       "previously_without_inbound_md_link": false
     },
     {
+      "path": "Library-docs/24.启动器工作台与手机编辑/08.PVZH-UABE早期手机制卡原型.md",
+      "title": "PVZH-UABE 早期手机制卡原型",
+      "group": "24.启动器工作台与手机编辑",
+      "scope": "historical_reference",
+      "scope_label": "历史专题",
+      "applicability": "独立 Android 工具的开发记录、卡牌 Bundle 变长写回与验证范围",
+      "revision_mentions": [
+        "R9"
+      ],
+      "previously_without_inbound_md_link": false
+    },
+    {
       "path": "Library-docs/24.启动器工作台与手机编辑/README.md",
       "title": "24 · 启动器工作台与手机编辑",
       "group": "24.启动器工作台与手机编辑",
@@ -3543,6 +3561,16 @@
       "scope": "tool_contract",
       "scope_label": "工具合同",
       "applicability": "所属公开工具的代码／schema／README合同，不能与Android产品互换",
+      "revision_mentions": [],
+      "previously_without_inbound_md_link": false
+    },
+    {
+      "path": "tools/pvzh-uabe/README.md",
+      "title": "PVZH-UABE · 早期 Android 卡牌 Bundle 编辑器",
+      "group": "tools/pvzh-uabe",
+      "scope": "tool_contract",
+      "scope_label": "工具合同",
+      "applicability": "独立 Android 历史工具的构建、操作流程和 GPL 许可范围",
       "revision_mentions": [],
       "previously_without_inbound_md_link": false
     },
