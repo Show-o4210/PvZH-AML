@@ -8,7 +8,7 @@ The library transition from Chinese to English is still in progress. Feel free t
 
 The [launcher project](pvzh-launcher/README.md) includes versioned catalogs for Simplified Chinese, English, and Vietnamese, with reviewed Vietnamese wording and card names. The [capability guide](Library-docs/24.启动器工作台与手机编辑/05.当前版本能力.md) records test coverage by version and separates device tests from original-engine results. This repository contains documentation, public tools, and curated evidence. References marked as workspace paths identify records in the full development workspace.
 
-[PvZH AM v4 changelog](pvzh-launcher/releases/v4/changelog-en.json)
+[PvZH AM v6 release history](pvzh-launcher/releases/v6/changelog-en.json) · [R3-54 RC1 development notes](Library-docs/24.启动器工作台与手机编辑/05.当前版本能力.md#r3-54-development) · [Offline play and local accounts](Library-docs/27.离线游玩与本地账号/游玩指南.md)
 
 > **Language note:** This README is an English guide to the repository. Most documentation is currently written in Chinese; the links below lead to the original materials unless an English translation is explicitly provided.
 

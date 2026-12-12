@@ -1,6 +1,6 @@
 # PvZ Heroes Advanced Modding Library
 
-PVZH 启动器是《植物大战僵尸：英雄》的第三方 Android Mod 工作台。它提供 Mod 管理、关卡、卡牌和美术编辑，以及游戏资源准备等入口。手机操作和版本能力见 [v4 功能与验收](../Library-docs/24.启动器工作台与手机编辑/05.当前版本能力.md#v4)。
+PVZH 启动器是《植物大战僵尸：英雄》的第三方 Android Mod 工作台。它提供 Mod 管理、关卡、卡牌和美术编辑，以及游戏资源准备等入口。手机操作和版本能力见 [v6 功能与验收](../Library-docs/24.启动器工作台与手机编辑/05.当前版本能力.md#v6)。
 
 这里公开项目简介、界面词表、卡名和部分离线工具源码。完整客户端与 Hook 实现由独立工程维护。
 
@@ -8,13 +8,21 @@ PVZH 启动器是《植物大战僵尸：英雄》的第三方 Android Mod 工�
 
 ## 当前开发基线
 
+2026-12-12 · [R3-54 RC1 开发进度](../Library-docs/24.启动器工作台与手机编辑/05.当前版本能力.md#r3-54-development)。最新候选继承英雄封面与 Mod 集选择，并将「设置 → 更新日志」改为版本目录。关于个人进度、本地账号和离线游玩的区别，见[第 27 章](../Library-docs/27.离线游玩与本地账号/游玩指南.md)。
+
 R3-28 RC1 的复制卡动画、原声与 WAV 编辑能力，以及旧 Mod 的编辑与对局验证范围见[开发基线与验收](../Library-docs/24.启动器工作台与手机编辑/07.R3-28-RC1动画基线.md)。
 
 ## R73 RC1 源码预览
 
 源码预览包含 7 个原样公开的离线美术与编辑器辅助模块，以及从 R73 RC1 提取的 ZIP 校验、卡牌与关卡编辑、Unity 美术读取。PvZH AM 是面向国际版《植物大战僵尸：英雄》的非官方社区 Mod 项目。编译方法、功能范围及 EA 政策说明见[源码预览](source-preview/r73-rc1/README.md)。当前及后续公开源码预览的许可见[源码预览授权](source-preview/README.md)。
 
-## v4 更新日志
+## 更新日志
+
+[中文](releases/v6/changelog-zh.json) · [English](releases/v6/changelog-en.json)
+
+这份历史按 R3-54 RC1 的分页方式整理至正式版 v6。每项包含版本、标题、摘要和分节正文。正式版本列出日期，随 v5.1 发布的 v5 功能用 `merged_into` 标明归属。开发候选的改动另见上方记录。
+
+### v4 历史快照
 
 [中文](releases/v4/changelog-zh.json) · [English](releases/v4/changelog-en.json)
 
@@ -47,6 +55,8 @@ R44 收录参考越南语 LawnStrings 整理的文案和卡名，以及后续英
 ## About PvZH AM
 
 PvZH AM (Advanced Modding) is a third-party Android Mod workbench for *Plants vs. Zombies Heroes*. The **r-2-64 RC1** development catalogs cover the launcher, in-game floating tools, and stock card names in [Simplified Chinese](i18n/r-2-64/zh-CN/), [English](i18n/r-2-64/en-US/), and [Vietnamese](i18n/r-2-64/vi-VN/). The r-2-44 catalogs retain community edits in [English](i18n/r-2-44/en-US/) and reviewed wording and card names in [Vietnamese](i18n/r-2-44/vi-VN/).
+
+The [v6 release history](releases/v6/changelog-en.json) covers public releases through December 6, 2026. See the [R3-54 RC1 development notes](../Library-docs/24.启动器工作台与手机编辑/05.当前版本能力.md#r3-54-development) for later test builds.
 
 The [v4 guide](../Library-docs/24.启动器工作台与手机编辑/05.当前版本能力.md#v4) (in Chinese) covers the mobile level editor, card class and rarity, stock artwork restoration, and swipe navigation. See the [English changelog](releases/v4/changelog-en.json) for release details.
 

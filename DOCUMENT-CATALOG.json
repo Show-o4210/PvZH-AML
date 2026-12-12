@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-06",
-  "generated_utc": "2026-11-10T19:34:34.236928+00:00",
+  "updated_at": "2026-12-12",
+  "generated_utc": "2026-12-12T15:35:31.338682+00:00",
   "product_context": {
-    "scope": "Versioned references documented in this catalog. The maintained_revision_window records the window at catalog creation.",
+    "scope": "Public documentation through v6 and R3-54 RC1. The maintained revision window describes the five latest development numbers in this snapshot.",
     "stable_v4": {
       "public_version": "v4",
       "internal_revision": "r-2-60",
@@ -16,20 +16,15 @@
         "en-US": "pvzh-launcher/releases/v4/changelog-en.json"
       }
     },
-    "public_version": "v3.1",
-    "internal_revision": "r-2-22",
-    "candidate": "RC1",
+    "public_version": "v6",
+    "internal_revision": "r-3-42",
+    "candidate": "RC2",
     "maintained_revision_window": [
-      "r-2-19",
-      "r-2-20",
-      "r-2-21",
-      "r-2-22",
-      "r-2-23",
-      "r-2-24",
-      "r-2-25",
-      "r-2-26",
-      "r-2-27",
-      "r-2-28"
+      "r-3-50",
+      "r-3-51",
+      "r-3-52",
+      "r-3-53",
+      "r-3-54"
     ],
     "older_android_records": "historical knowledge and fault background, not current implementation or authority",
     "tutorial_index": "Library-docs/README.md",
@@ -100,11 +95,33 @@
       "floating_shared_launcher_keys_per_locale": 5,
       "card_names_per_locale": 579,
       "apk_sha256": "ae418f274e8740351d0eb9411c1ad82fd6b3058426789320af9e428bf098fa9f"
+    },
+    "current_development_baseline": {
+      "internal_revision": "r-3-54",
+      "candidate": "RC1",
+      "baseline": "r-3-53 RC1",
+      "channel": "development",
+      "release_code": 100179,
+      "official_manifest": 11066,
+      "entry": "Library-docs/24.启动器工作台与手机编辑/05.当前版本能力.md#r3-54-development",
+      "offline_guide": "Library-docs/27.离线游玩与本地账号/游玩指南.md"
+    },
+    "stable_v6": {
+      "public_version": "v6",
+      "internal_revision": "r-3-42",
+      "candidate": "RC2",
+      "channel": "stable",
+      "release_code": 100009,
+      "entry": "Library-docs/24.启动器工作台与手机编辑/05.当前版本能力.md#v6",
+      "changelogs": {
+        "zh-CN": "pvzh-launcher/releases/v6/changelog-zh.json",
+        "en-US": "pvzh-launcher/releases/v6/changelog-en.json"
+      }
     }
   },
   "coverage": {
-    "eligible_markdown_count": 265,
-    "indexed_markdown_count": 265,
+    "eligible_markdown_count": 274,
+    "indexed_markdown_count": 274,
     "missing": [],
     "baseline_markdown_count": 248,
     "previously_without_inbound_md_link_count": 15,
@@ -202,13 +219,13 @@
       "id": "pvzh-launcher",
       "title": "PVZH 启动器",
       "anchor": "pvzh-launcher",
-      "count": 5
+      "count": 6
     },
     {
       "id": "24.启动器工作台与手机编辑",
       "title": "24.启动器工作台与手机编辑",
       "anchor": "chapter-24",
-      "count": 8
+      "count": 9
     },
     {
       "id": "25.游戏语言资源与双包分发",
@@ -221,6 +238,12 @@
       "title": "26.Unity整卡调色的依赖排查",
       "anchor": "chapter-26",
       "count": 2
+    },
+    {
+      "id": "27.离线游玩与本地账号",
+      "title": "27.离线游玩与本地账号",
+      "anchor": "chapter-27",
+      "count": 1
     },
     {
       "id": "00.游戏介绍",
@@ -250,7 +273,7 @@
       "id": "04.贴图简单修改",
       "title": "04.贴图简单修改",
       "anchor": "chapter-04",
-      "count": 5
+      "count": 6
     },
     {
       "id": "05.贴图中级修改",
@@ -262,13 +285,13 @@
       "id": "06.动画修改",
       "title": "06.动画修改",
       "anchor": "chapter-06",
-      "count": 5
+      "count": 6
     },
     {
       "id": "07.音频修改",
       "title": "07.音频修改",
       "anchor": "chapter-07",
-      "count": 8
+      "count": 12
     },
     {
       "id": "08.加入新组件-视频",
@@ -705,6 +728,21 @@
       "previously_without_inbound_md_link": false
     },
     {
+      "path": "Library-docs/04.贴图简单修改/开发记录/2026-12-05-原版贴图覆盖与防坏Mod.md",
+      "title": "原版贴图覆盖与坏 Mod 防护",
+      "group": "04.贴图简单修改",
+      "scope": "historical_reference",
+      "scope_label": "历史专题",
+      "applicability": "R3-13、R3-14 历史与 R3-32 原版贴图覆盖的设计边界、验收方法及未验证项",
+      "revision_mentions": [
+        "R3-13",
+        "R3-14",
+        "R3-32",
+        "v1.1"
+      ],
+      "previously_without_inbound_md_link": false
+    },
+    {
       "path": "Library-docs/04.贴图简单修改/README.md",
       "title": "04. 贴图简单修改",
       "group": "04.贴图简单修改",
@@ -815,6 +853,20 @@
       "previously_without_inbound_md_link": false
     },
     {
+      "path": "Library-docs/06.动画修改/开发记录/2026-12-04-新卡音画实验结论与后续验收.md",
+      "title": "2026-12-04 新卡音画实验结论与后续验收",
+      "group": "06.动画修改",
+      "scope": "historical_reference",
+      "scope_label": "历史专题",
+      "applicability": "R3-18 至 R3-21；Pixel 6 离线动作、贴图与 WAV 的分阶段实机记录",
+      "revision_mentions": [
+        "R3-18",
+        "R3-20",
+        "R3-21"
+      ],
+      "previously_without_inbound_md_link": false
+    },
+    {
       "path": "Library-docs/07.音频修改/01.音频双重存储路径解析.md",
       "title": "01. 音频双重存储路径解析",
       "group": "07.音频修改",
@@ -894,6 +946,55 @@
       "scope_label": "原版方法",
       "applicability": "原版结构与制作方法；实际字段、版本、输入仍需核对",
       "revision_mentions": [],
+      "previously_without_inbound_md_link": false
+    },
+    {
+      "path": "Library-docs/07.音频修改/开发记录/2026-12-03-新卡出牌音效与攻击动画换声.md",
+      "title": "2026-12-03 新卡出牌音效与攻击动画换声",
+      "group": "07.音频修改",
+      "scope": "historical_reference",
+      "scope_label": "历史专题",
+      "applicability": "R3-15 RC1 与 R3-16 RC1；PVZH 1.67.8 Android arm64 离线实机验收与排障",
+      "revision_mentions": [
+        "R3-15",
+        "R3-16"
+      ],
+      "previously_without_inbound_md_link": false
+    },
+    {
+      "path": "Library-docs/07.音频修改/开发记录/2026-12-04-同一动作多音效与多动作分流.md",
+      "title": "2026-12-04 同一动作多音效与多动作分流",
+      "group": "07.音频修改",
+      "scope": "historical_reference",
+      "scope_label": "历史专题",
+      "applicability": "R3-18 RC1；PVZH 1.67.8 Android arm64 离线攻击与受击音效实测",
+      "revision_mentions": [
+        "R3-18"
+      ],
+      "previously_without_inbound_md_link": false
+    },
+    {
+      "path": "Library-docs/07.音频修改/开发记录/2026-12-04-新卡关键帧与WAV联合验证.md",
+      "title": "2026-12-04 新卡关键帧与 WAV 联合验证",
+      "group": "07.音频修改",
+      "scope": "historical_reference",
+      "scope_label": "历史专题",
+      "applicability": "R3-17 RC1；PVZH 1.67.8 Android arm64 离线关键帧与 WAV 实测",
+      "revision_mentions": [
+        "R3-17"
+      ],
+      "previously_without_inbound_md_link": false
+    },
+    {
+      "path": "Library-docs/07.音频修改/开发记录/2026-12-05-复制卡独立计时与原声控制.md",
+      "title": "2026-12-05 复制卡独立计时与原声控制",
+      "group": "07.音频修改",
+      "scope": "historical_reference",
+      "scope_label": "历史专题",
+      "applicability": "R3-24 RC1；官方资源清单 11066 下复制卡独立时长、原声与 WAV 实测",
+      "revision_mentions": [
+        "R3-24"
+      ],
       "previously_without_inbound_md_link": false
     },
     {
@@ -2602,7 +2703,26 @@
         "v3.1",
         "r-2-22",
         "r-2-27",
-        "r-2-28"
+        "r-2-28",
+        "R3-28",
+        "R3-54",
+        "R3-53",
+        "v6",
+        "R3-29",
+        "R3-42",
+        "R3-44",
+        "R3-48",
+        "R3-49",
+        "R3-50",
+        "R3-51",
+        "R3-52",
+        "v5",
+        "v5.1",
+        "R3-27",
+        "v4.1",
+        "v4",
+        "v1",
+        "v2"
       ],
       "previously_without_inbound_md_link": false
     },
@@ -2632,7 +2752,28 @@
         "R51",
         "v3.1",
         "r-2-27",
-        "r-2-28"
+        "r-2-28",
+        "R3-54",
+        "R3-50",
+        "v4",
+        "v1",
+        "v2"
+      ],
+      "previously_without_inbound_md_link": false
+    },
+    {
+      "path": "Library-docs/24.启动器工作台与手机编辑/07.R3-28-RC1动画基线.md",
+      "title": "R3-28 RC1 复制卡动画与音频开发基线",
+      "group": "24.启动器工作台与手机编辑",
+      "scope": "current_product",
+      "scope_label": "版本验收与排障",
+      "applicability": "R3-28 RC1 development ARM64；官方资源清单 11066 下旧 Mod 编辑、导出和离线实战验收",
+      "revision_mentions": [
+        "R3-24",
+        "R3-25",
+        "R3-26",
+        "R3-27",
+        "R3-28"
       ],
       "previously_without_inbound_md_link": false
     },
@@ -2670,7 +2811,12 @@
         "r-2-22",
         "r-2-27",
         "r-2-28",
-        "r-2-29"
+        "r-2-29",
+        "R3-54",
+        "v6",
+        "R3-28",
+        "v4",
+        "v1"
       ],
       "previously_without_inbound_md_link": false
     },
@@ -2719,13 +2865,28 @@
       "previously_without_inbound_md_link": false
     },
     {
+      "path": "Library-docs/27.离线游玩与本地账号/游玩指南.md",
+      "title": "离线游玩与本地账号",
+      "group": "27.离线游玩与本地账号",
+      "scope": "current_product",
+      "scope_label": "版本验收与排障",
+      "applicability": "选择游玩方式、换回个人档和排查首次启动问题",
+      "revision_mentions": [
+        "R3-54",
+        "v6"
+      ],
+      "previously_without_inbound_md_link": false
+    },
+    {
       "path": "Library-docs/README.md",
       "title": "PVZH 教程",
       "group": "root",
       "scope": "maintenance",
       "scope_label": "维护导航",
       "applicability": "当前导航、协作或许可入口；发布授权不从历史文档继承",
-      "revision_mentions": [],
+      "revision_mentions": [
+        "v2"
+      ],
       "previously_without_inbound_md_link": false
     },
     {
@@ -2801,7 +2962,10 @@
         "v3.1",
         "r-2-22",
         "r-2-28",
-        "r-2-32"
+        "r-2-32",
+        "v6",
+        "R3-54",
+        "v1"
       ],
       "previously_without_inbound_md_link": false
     },
@@ -2816,7 +2980,9 @@
         "v3.1",
         "r-2-22",
         "r-2-28",
-        "r-2-32"
+        "r-2-32",
+        "v6",
+        "R3-54"
       ],
       "previously_without_inbound_md_link": false
     },
@@ -2831,7 +2997,10 @@
         "v3.1",
         "r-2-22",
         "r-2-28",
-        "r-2-32"
+        "r-2-32",
+        "v6",
+        "R3-54",
+        "v1"
       ],
       "previously_without_inbound_md_link": false
     },
@@ -3426,18 +3595,36 @@
       "previously_without_inbound_md_link": true
     },
     {
+      "path": "pvzh-launcher/source-preview/README.md",
+      "title": "PvZH AM 公开源码预览授权",
+      "group": "pvzh-launcher",
+      "scope": "maintenance",
+      "scope_label": "维护导航",
+      "applicability": "公开预览的许可范围与第三方声明",
+      "revision_mentions": [
+        "R73"
+      ],
+      "previously_without_inbound_md_link": false
+    },
+    {
       "path": "pvzh-launcher/README.md",
       "title": "PVZH 启动器",
       "group": "pvzh-launcher",
       "scope": "recent_stage",
       "scope_label": "近期阶段",
-      "applicability": "r-2-64 RC1 中英越启动器、游戏内悬浮工具和卡名词表，收录 r-2-44 社区审校稿及历史词表入口",
+      "applicability": "v6 更新日志、R3-54 RC1 开发进度、公开源码预览与分版本语言资料",
       "revision_mentions": [
         "r-2-29",
         "r-2-30",
         "r-2-32",
         "r-2-44",
-        "r-2-64"
+        "r-2-64",
+        "R3-28",
+        "v6",
+        "R3-54",
+        "v5.1",
+        "v5",
+        "v4"
       ],
       "previously_without_inbound_md_link": false
     },
@@ -3589,7 +3776,14 @@
         "R48",
         "R51",
         "r-2-28",
-        "r-2-30"
+        "r-2-30",
+        "R3-28",
+        "R3-48",
+        "R3-15",
+        "R3-16",
+        "R3-18",
+        "R3-17",
+        "R3-24"
       ],
       "previously_without_inbound_md_link": false
     },

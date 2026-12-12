@@ -6,7 +6,7 @@
 
 [中英越本地化资料](pvzh-launcher/README.md)按版本收录启动器、悬浮工具和卡名，包含越南语审校稿。能力与排障指南按版本记录验收范围。资料库收录中文教程、公开工具和筛选后的证据。标为「工作区」的路径用于在完整工作区追溯交付记录。
 
-[启动器 v4 功能与验收](Library-docs/24.启动器工作台与手机编辑/05.当前版本能力.md#v4) · [v4 更新日志](pvzh-launcher/releases/v4/changelog-zh.json)
+[启动器 v6 更新日志](pvzh-launcher/releases/v6/changelog-zh.json) · [R3-54 RC1 开发进度](Library-docs/24.启动器工作台与手机编辑/05.当前版本能力.md#r3-54-development) · [离线游玩与本地账号](Library-docs/27.离线游玩与本地账号/游玩指南.md)
 
 ## 从这里开始
 

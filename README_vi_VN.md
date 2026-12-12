@@ -6,7 +6,7 @@ PvZ Heroes Advanced Modding Library (Thư viện Modding Nâng cao PvZ Heroes) l
 
 [Các bộ dữ liệu bản địa hóa](pvzh-launcher/README.md) được lưu theo phiên bản và gồm tiếng Trung giản thể, tiếng Anh và tiếng Việt, trong đó có các bản tiếng Việt đã được rà soát. Các hướng dẫn về tính năng và khắc phục sự cố ghi rõ phạm vi kiểm thử của từng phiên bản. Kho này tập hợp các hướng dẫn bằng tiếng Trung, công cụ công khai và bằng chứng đã được chọn lọc. Các đường dẫn được đánh dấu là “không gian làm việc” (工作区) dùng để truy lại hồ sơ bàn giao trong không gian làm việc đầy đủ.
 
-[Nhật ký thay đổi của PvZH AM v4 (tiếng Anh)](pvzh-launcher/releases/v4/changelog-en.json)
+[Lịch sử cập nhật đến v6 (tiếng Anh)](pvzh-launcher/releases/v6/changelog-en.json) · [Tiến độ bản thử nghiệm R3-54 RC1](Library-docs/24.启动器工作台与手机编辑/05.当前版本能力.md#r3-54-development) · [Chơi ngoại tuyến và tài khoản cục bộ](Library-docs/27.离线游玩与本地账号/游玩指南.md)
 
 > **Lưu ý về ngôn ngữ:** README này là hướng dẫn bằng tiếng Việt cho kho mã. Phần lớn tài liệu hiện được viết bằng tiếng Trung; các liên kết bên dưới dẫn đến tài liệu gốc, trừ khi có ghi rõ bản dịch.
 
