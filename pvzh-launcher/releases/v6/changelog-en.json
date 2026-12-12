@@ -1,0 +1,234 @@
+[
+  {
+    "version": "v6",
+    "title": "Launcher redesign and Mod authoring tools",
+    "summary": "A dark plum and warm gold redesign brings smoother transitions and updated tools for managing Mods, editing cards, and adding animation and audio.",
+    "sections": [
+      {
+        "title": "Interface and transitions",
+        "body": "Play, the Mod Library, Settings, and the editors use consistent rounded controls, hand-drawn icons, and Android system fonts. Card rows animate into view, short waits keep the current page visible, and longer waits such as loading the level list use a large icon transition."
+      },
+      {
+        "title": "Organize and download Mods",
+        "body": "Create collections in the Mod Library and add the same Mod to several collections. Open Cloud Mods from Add Mod to download and verify ZIP files, or pick a ZIP downloaded through a file-sharing site for verification and import. Direct downloads can continue in the background."
+      },
+      {
+        "title": "Cards and skill blocks",
+        "body": "Filter the card list or add frequently used cards to the current Mod’s custom workbench. Open an original card to create an override that keeps its ID or copy it to a new card with its own ID. Copy a skill group or individual blocks from an original card. Use the skill-group menu to export the current group, including nested conditions, as a PNG."
+      },
+      {
+        "title": "Cutouts and shared textures",
+        "body": "The original-card cutout editor is back under Mod Workbench → Artwork. It shows the effects on shared artwork before you confirm eligible replacements, with separate battlefield, hand, and collection previews. Eligible shared textures also support whole-texture overrides. Custom cards can keep their own artwork."
+      },
+      {
+        "title": "Animation and audio timeline",
+        "body": "Open the copied-card animation catalog from the Mod workbench. For supported actions, edit keyframes for position, scale, or rotation, adjust easing curves, and place local WAV sound cues on the timeline."
+      },
+      {
+        "title": "In-game deck sharing",
+        "body": "Open Deck Sharing on the plant or zombie deck selection screen to import or export a PVZH1 code. It is also available when the floating tools are hidden."
+      },
+      {
+        "title": "Feedback & Suggestions",
+        "body": "Use Feedback & Suggestions on the Play tab to send a feature suggestion or bug report. Include the launcher version, device, and steps to reproduce an issue. A successful submission shows a receipt number."
+      }
+    ],
+    "date": "2026-12-06"
+  },
+  {
+    "version": "v5.1",
+    "title": "Triggers, resource setup and launcher updates",
+    "summary": "This release includes the v5 features. See the v5 page for variable blocks and other shared features.",
+    "sections": [
+      {
+        "title": "Replace trigger blocks",
+        "body": "Long-press a trigger in a skill group and choose Replace Trigger Block. The new trigger takes the same position and keeps the group’s filters, conditions, and effects. The list shows compatible triggers."
+      },
+      {
+        "title": "Artwork editing and memory budget",
+        "body": "Recoloring, texture replacement, and paper dolls process assets directly. The fixed 1 MiB limit on artwork authoring data, texture size limits, and record-count limits are removed. Allocation, decoding, or write failures are reported and the source Mod is preserved. Other workbench tools still use Settings → Editing memory budget, and saved drafts can still be recovered."
+      },
+      {
+        "title": "Official resource preparation",
+        "body": "After upgrading from an older set of official resources, the full edition prompts you to copy its bundled resources. The active manifest and core resources then move to 11066 together."
+      },
+      {
+        "title": "Launcher navigation and language",
+        "body": "The home-screen app name is PvZH AM. Play, Mod Library, and Settings share the leaf-shaped S mark, and you can swipe between the bottom tabs. The in-game floating button is apricot (#FFC381). Selecting the launcher language again prepares the corresponding game resources. Simplified Chinese text has also been updated."
+      },
+      {
+        "title": "Support and credits",
+        "body": "Use the yellow heart on the Play page to open the supporter code or project credits. The supporter roster updates from ShowCheer and falls back to a saved copy when the service is unavailable."
+      },
+      {
+        "title": "Version checks",
+        "body": "Version checks and announcements use ShowCheer first and fall back to the existing Render service when a valid update manifest is unavailable."
+      }
+    ],
+    "date": "2026-11-22"
+  },
+  {
+    "version": "v5",
+    "merged_into": "v5.1",
+    "title": "Variable blocks, extension groups and tinting",
+    "summary": "These features shipped with v5.1. Name variables, manage extensions by group and recolor more custom cards.",
+    "sections": [
+      {
+        "title": "Variable blocks and names",
+        "body": "Open the variable name table on the Skills page to name slots 0–63 in the current Mod. Other cards in the same Mod can use those names. Blocks can create and delete variables, perform arithmetic, and compare values. Each input to a calculation or comparison can be a variable or a whole number. Values are tracked separately for each player and cleared when the offline match ends."
+      },
+      {
+        "title": "Native conditions and skill groups",
+        "body": "In the self filter of supported On Play and Turn Start skill groups, put an allied variable comparison or an existence check in a native AND, OR, or NOT slot. A variable created with value zero still exists. Supported Total Buff Amount and manual target attack conditions can use the skill owner’s variable as a threshold, with the original comparison operator. Manual targets are checked both when selected and when the effect resolves. The Structure category also includes the native Link other skill groups block."
+      },
+      {
+        "title": "Variable checks and ordered effects",
+        "body": "A skill group with one On Play or Turn Start trigger can add a standalone Variable check. Once the native filters pass, the check can look for a variable or compare it with another variable owned by the same player or an integer. Add several variable effects to one group to run them in order, such as creating Charge and then adding 3. Both features use the Variables group in Offline Play."
+      },
+      {
+        "title": "Extension settings by group",
+        "body": "Open a Mod from the Mod Library and use its runtime settings to set each group to Auto, On, or Off. Changes take effect the next time the game starts. Auto uses the effective card data and declared dependencies. If a required group is off, the launch preview identifies the affected dependencies."
+      },
+      {
+        "title": "Compatibility conversion for older Mods",
+        "body": "Open Compatibility conversion from the Mod workbench to review older extension declarations verified as safe to remove. Confirming saves a new revision of the Mod. The source ZIP remains in version history. An eligible legacy warning also offers a one-time safe launch with the current Mod selection and resources."
+      },
+      {
+        "title": "Recolor more cards",
+        "body": "More original templates support recoloring for eligible custom cards, including templates with shared textures and frame-by-frame animation. Some battlefield templates can recolor textures in the card’s own bundle while keeping verified external artwork in its original colors. The editor shows which parts of the battlefield artwork can be recolored."
+      }
+    ]
+  },
+  {
+    "version": "v4.1",
+    "title": "Tint, faction and collection artwork fixes",
+    "summary": "Save tints for independent Chimney Sweep clones, fix faction changes for ordinary tricks and environments, and recover missing collection artwork.",
+    "sections": [
+      {
+        "title": "Chimney Sweep tinting",
+        "body": "An independent card copied from Chimney Sweep can save battlefield, hand and collection tints after its official artwork is verified. The new card gets private copies of the shared head and pupil sprites. Reopen the saved card to continue tinting."
+      },
+      {
+        "title": "Faction changes for tricks and environments",
+        "body": "Switching between Plants and Zombies updates the card base and play-phase marker for supported ordinary tricks and environments. The original card kind and abilities are kept. Switching to Zombies adds the Surprise marker, and switching to Plants removes it. To repair a card moved with an older build, confirm its current faction and class again in the faction editor."
+      },
+      {
+        "title": "Faction changes and collection artwork",
+        "body": "Choose a target class when changing a card to Plants or Zombies. Eligible original cards and independent cards with verified templates can use their original collection artwork if the new class has no native thumbnail. Existing native thumbnails and explicit custom artwork take priority."
+      }
+    ],
+    "date": "2026-11-14"
+  },
+  {
+    "version": "v4",
+    "title": "Feature update",
+    "summary": "Edit missions, change card classes and rarities, and restore original artwork on your phone. The launcher also improves offline play, language support, and navigation.",
+    "sections": [
+      {
+        "title": "Mobile Level Editor",
+        "body": "Open Mod Library, select a Mod, and choose Level Editor. Search 200 Plant and 200 Zombie missions by faction, number, name, or native ID. Edit mission text, backgrounds and rules, heroes, starting health and resources, starting draws, blocks, and decks. Deck edits use a copy for the selected mission. Hero choices show their icons, with the empty choice at the top."
+      },
+      {
+        "title": "Lanes, events, and save review",
+        "body": "Edit terrain and starting units in all five lanes. Supported events include dialogue, queued extra cards, moves to the top of a deck, and scripted AI plays. Long-press an event to reorder it. Unrecognized native events can also be reordered and retain their original fields. Cancelling a level switch keeps the current draft. Review old and new values before saving a new Mod revision. It takes effect the next time you fully restart the selected Mod combination."
+      },
+      {
+        "title": "Card classes, rarity, and collection art",
+        "body": "In the card editor, open Card Identity on the Basic tab to change class and rarity. Ordinary collectible cards can use one class from their faction. Eligible native-style superpowers and derived cards that already use two classes can retain and edit two classes from the same faction. Choose Basic, Uncommon, Rare, Super-Rare, Legendary, or Event, with an original or custom Simplified Chinese label. Saving keeps the native rarity fields in sync and preserves the set and crafting or recycling prices. When an eligible original card lacks a collection thumbnail in its new class, it can use the verified original class atlas. Valid native thumbnails and custom artwork take priority."
+      },
+      {
+        "title": "Card editor display and feedback",
+        "body": "The toolbar, scroll area, and save controls stay in place during edits. Switching text tabs keeps the card preview visible, and selecting multiple cards updates the affected controls. The latest supported action gets a brief animated outline that settles into a fine gold border. Moving a skill group or block highlights its new position."
+      },
+      {
+        "title": "Artwork tools and saving large Mods",
+        "body": "Paper-doll artwork has separate adjustments for the battlefield, hand, and collection, with anchor and crop guides in the preview. Eligible independent custom cards can sync recolor settings across all three views. Artwork preview quality and the save memory limit can be set separately. Supported workflows read large Mods on demand and write ZIP entries individually. Individual native resources still have memory and format checks. Copying a card preserves indexed artwork alternatives in untouched resources."
+      },
+      {
+        "title": "Artwork compatibility and restoration",
+        "body": "Fixed an erroneous resource path check when preparing bundled assets. In Settings, open Game and Resources, then Official Resources, to restore eligible standalone textures, atlases, and card artwork caches to originals matching the active manifest. Mod ZIPs, enabled choices, and order are preserved. File fingerprints are logged, and an interrupted restore can be rolled back. Artwork compatibility handling recognizes a single Sprite and Texture2D sharing a path, resolves stale PathIDs against native assets, and can fall back to a matching original template after verifying its relevant views."
+      },
+      {
+        "title": "Offline play and launch recovery",
+        "body": "On Android 11 or later, the Offline Play switch applies to the original and Mod launch buttons on the Play tab, and to Launch Combination in the Mod Library. The separate game process uses the original offline flow and available local assets while your phone can stay connected. Settings offers startup diagnostics and lets you download the EA agreements for offline reading. Accept the agreements on the original game screen when prompted."
+      },
+      {
+        "title": "Launcher and game languages",
+        "body": "The launcher, skill block catalog, and in-game floating tools support Simplified Chinese, English, and Vietnamese. Recognized original cards show translated names and can be searched by name, GUID, or prefab. Card text can be edited separately for each available game language. The game starts in the launcher language, with English fallback when the active assets do not support Vietnamese. Project and Credits and the changelog use Chinese for Simplified Chinese and English for other launcher languages. The project page can use cached or bundled text in the same language if the service is unavailable."
+      },
+      {
+        "title": "Swipe navigation and shared styling",
+        "body": "Swipe left or right between the Play, Mod Library, and Settings home pages. The gesture works from below the header through the bottom tab bar, and moves to the neighboring tab. The selected tab marker stretches with your finger and gently springs back when released. Tapping a tab also animates the marker. The three home pages use a muted plant and zombie pattern. The launcher, editors, and floating tools share warm-gold primary actions, outlined secondary actions, and underlined tabs."
+      },
+      {
+        "title": "Mod Library, Settings, and community",
+        "body": "The Mod workspace opens the editors directly and gives revision history, runtime options, and file mappings their own entries. The standalone scene rule sample is under Add Mod. Settings uses distinct icons and opens Changelog, Project and Credits, and the support dialog directly. Join us on the Play tab links to QQ, Telegram, GitHub, and Bilibili."
+      },
+      {
+        "title": "In-game tools",
+        "body": "The in-game stage selector preserves existing losses when resetting wins for a mission. Supported fixed-lane damage extensions use the corresponding native damage and animation flow."
+      }
+    ],
+    "date": "2026-11-14"
+  },
+  {
+    "version": "v3.1",
+    "title": "Manual editing fixes",
+    "summary": "Improved card editing and saving for large Mods, and completed block deletion and cross-page reordering.",
+    "sections": [
+      {
+        "title": "Manual editing for large Mods",
+        "body": "The manual card editor reads card data and Simplified Chinese text on demand. Saving copies and verifies the other resources individually, so cards can be edited in larger asset packs. Individual resources still have size and memory limits."
+      },
+      {
+        "title": "Deleting and moving blocks",
+        "body": "The block menu scrolls, and blocks in the middle of a list can be deleted. Drag to reorder, or use Move to… and enter a sibling position to move across pages. Top-level blocks show their position. Nested blocks keep the compact layout."
+      },
+      {
+        "title": "Built-in comedy Mod",
+        "body": "Updated cards including Photosynthesis System and Solar Storm, and added 80 Shooter and Super Gatling Pea. Regular Super Brainz wears a black hoodie and a white AW mask on the battlefield."
+      }
+    ],
+    "date": "2026-11-09"
+  },
+  {
+    "version": "v3",
+    "title": "Feature overview",
+    "summary": "The first public changelog summarizes the main features in this release.",
+    "sections": [
+      {
+        "title": "Play and startup",
+        "body": "Launch the original game or the current Mod combination. Fully exit and restart to apply saved changes. If startup fails, check the last launch result and use safe startup."
+      },
+      {
+        "title": "Mod Library",
+        "body": "Create, copy, import, export and batch-share Mods, change their enablement and order, and inspect resource sources and conflicts. Compare saved revisions and generate recovery proposals. When Mods cover the same resource, the one listed first takes priority."
+      },
+      {
+        "title": "Card editing and new cards",
+        "body": "Edit costs, attack and health, Simplified Chinese descriptions, tribes and keywords on a phone. Build supported skills with skill groups, templates and blocks, with undo and redo. Clone original cards to make new cards and set the number granted for collectible custom cards."
+      },
+      {
+        "title": "Card artwork",
+        "body": "Replace supported card textures, use transparent PNGs for paper-doll artwork and adjust its size and position, or recolor supported cards. Preview the hand, collection and battlefield views before saving."
+      },
+      {
+        "title": "AI-assisted creation",
+        "body": "Configure a model to discuss cards, Simplified Chinese text and levels for a Mod, or generate a proposal. Make cards from original templates, adjust stats and combine supported triggers, conditions and effects. Review differences and refine a proposal before adopting it. The workspace flags effects that require verification."
+      },
+      {
+        "title": "Skills, scenarios and media",
+        "body": "Inspect Mod skill extensions and permissions, import a standalone scenario sample, and use registered music and click media for individual Mods. Some experimental game modes have separate switches. Availability depends on the Mod and launch settings."
+      },
+      {
+        "title": "Official resources and recovery",
+        "body": "Prepare built-in resources offline or check and sync official resources manually from Settings. Resources already downloaded by the game can be verified and saved for later startup and recovery."
+      },
+      {
+        "title": "Announcements and releases",
+        "body": "Read announcements, stable release notices, and author and contributor information. The About page also opens the public changelog."
+      }
+    ],
+    "date": "2026-11-08"
+  }
+]
