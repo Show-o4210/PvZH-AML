@@ -36,7 +36,11 @@ R74 改进底栏、语言入口和双语更新通知。R75 在选择或重选语
 
 ## 启动器本地化
 
-以下词表为 **r-2-64 RC1** 与 **r-2-44 RC1** 的版本资料。
+**R3-57 RC1** · [简体中文](i18n/r-3-57/zh-CN/) · [English](i18n/r-3-57/en-US/) · [Tiếng Việt](i18n/r-3-57/vi-VN/) · [逐文件对照和投稿方法](i18n/r-3-57/README.md)
+
+本轮补齐 377 个新增程序键。每种语言收录 6,496 个启动器键、412 个悬浮工具键、5 个共用入口键和 579 个原版卡名。另有 823 个待接入的界面候选键，单独放在 `proposed/`。英文和越南语里的空字符串留给贡献者补译。
+
+### 历史贡献词表
 
 | 语言 | r-2-64 RC1 | r-2-44 RC1 |
 | --- | --- | --- |
@@ -46,7 +50,7 @@ R74 改进底栏、语言入口和双语更新通知。R75 在选择或重选语
 
 R64 每种语言包含 `launcher/` 的 6,119 个启动器词条、`floating-tools/` 的 412 个悬浮工具词条和 5 个与启动器共用的社区入口词条，以及 `card-names.json` 中按 GUID 索引的 579 个原版卡名。启动器词条从冻结构建输入还原，并在候选 APK 的 DEX 字符串表核对。悬浮工具和卡名来自该 APK。
 
-R44 收录参考越南语 LawnStrings 整理的文案和卡名，以及后续英越社区修订。查阅社区译稿时请使用上表的 R44 链接。R64 目录对应已构建的开发包。
+R44 收录参考越南语 LawnStrings 整理的文案和卡名，以及后续英越社区修订。查阅社区译稿时请使用上表的 R44 链接。R64 目录以当时的开发包为基础，保留后续社区修订。
 
 欢迎通过 Issue 或 Pull Request 反馈。请注明语言、文件名及 JSON 键或卡牌 GUID，并保留键、`{0}` 等占位符和游戏标记。游戏本体与 Mod 自带文本使用各自的资源。许可范围见[许可证索引](../LICENSES.md)。
 
@@ -55,6 +59,8 @@ R44 收录参考越南语 LawnStrings 整理的文案和卡名，以及后续英
 ## About PvZH AM
 
 PvZH AM (Advanced Modding) is a third-party Android Mod workbench for *Plants vs. Zombies Heroes*. The **r-2-64 RC1** development catalogs cover the launcher, in-game floating tools, and stock card names in [Simplified Chinese](i18n/r-2-64/zh-CN/), [English](i18n/r-2-64/en-US/), and [Vietnamese](i18n/r-2-64/vi-VN/). The r-2-44 catalogs retain community edits in [English](i18n/r-2-44/en-US/) and reviewed wording and card names in [Vietnamese](i18n/r-2-44/vi-VN/).
+
+[R3-57 RC1 translation guide](i18n/r-3-57/README.md)
 
 The [v6 release history](releases/v6/changelog-en.json) covers public releases through December 6, 2026. See the [R3-54 RC1 development notes](../Library-docs/24.启动器工作台与手机编辑/05.当前版本能力.md#r3-54-development) for later test builds.
 
@@ -67,5 +73,7 @@ R74 updates bottom navigation, the language picker, and bilingual update notices
 For translation feedback, include the locale, file, and JSON key or card GUID. Keep placeholders such as `{0}` and in-game markup intact.
 
 ## Góp ý bản dịch tiếng Việt
+
+[Hướng dẫn đóng góp cho R3-57 RC1](i18n/r-3-57/README.md) · [Bản tiếng Việt](i18n/r-3-57/vi-VN/) · [Bản đối chiếu tiếng Trung](i18n/r-3-57/zh-CN/)
 
 [Bộ dữ liệu tiếng Việt của r-2-64 RC1](i18n/r-2-64/vi-VN/) gồm văn bản trình khởi chạy, công cụ nổi trong trò chơi và tên thẻ gốc trong bản dựng phát triển. [Bộ dữ liệu r-2-44 RC1](i18n/r-2-44/vi-VN/) lưu các chỉnh sửa của cộng đồng và tên thẻ đã rà soát theo LawnStrings tiếng Việt. Khi góp ý, vui lòng gửi tên tệp, khóa JSON hoặc GUID của thẻ và cách diễn đạt đề xuất. [Gửi phản hồi trên GitHub](https://github.com/Show-o4210/PvZH-AML/issues/new)

@@ -10,6 +10,8 @@ The [launcher project](pvzh-launcher/README.md) includes versioned catalogs for 
 
 [PvZH AM v6 release history](pvzh-launcher/releases/v6/changelog-en.json) · [R3-54 RC1 development notes](Library-docs/24.启动器工作台与手机编辑/05.当前版本能力.md#r3-54-development) · [Offline play and local accounts](Library-docs/27.离线游玩与本地账号/游玩指南.md)
 
+[Help translate the launcher](pvzh-launcher/i18n/r-3-57/README.md)
+
 > **Language note:** This README is an English guide to the repository. Most documentation is currently written in Chinese; the links below lead to the original materials unless an English translation is explicitly provided.
 
 English | [简体中文](README_zh_CN.md) | [Tiếng Việt](README_vi_VN.md)

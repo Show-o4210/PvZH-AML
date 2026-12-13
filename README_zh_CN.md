@@ -8,6 +8,8 @@
 
 [启动器 v6 更新日志](pvzh-launcher/releases/v6/changelog-zh.json) · [R3-54 RC1 开发进度](Library-docs/24.启动器工作台与手机编辑/05.当前版本能力.md#r3-54-development) · [离线游玩与本地账号](Library-docs/27.离线游玩与本地账号/游玩指南.md)
 
+[参与界面翻译](pvzh-launcher/i18n/r-3-57/README.md)
+
 ## 从这里开始
 
 | 需求 | 最短入口 |
