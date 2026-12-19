@@ -17,7 +17,7 @@ PvZ Heroes 自定义卡牌工具 —— 在图形界面中编辑卡牌数据、�
 2. 点击「在工作台新建一张卡牌」，或双击列表中的卡进入编辑  
 3. 在 **基础属性 / 种族 / 标签 / 特殊能力 / 技能逻辑** 中修改  
 4. 按 **Ctrl+S** 或点「保存当前修改到工程」  
-5. 打开 **封包导出**，确认原包路径与输出路径后点击编译  
+5. 打开 **封包导出**，选择原包和未占用的新输出路径。编译前会先保存当前修改
 6. 将输出文件替换/挂载到游戏对应资源位置（按你的 mod 加载方式）
 
 ---
@@ -88,9 +88,9 @@ python main.py
 ## 7. 常见问题
 
 **保存没反应？** 需要先创建/选中工程。  
-**改了 GUID 列表还有旧卡？** 保存时会删除旧 GUID。  
+**改了 GUID 列表还有旧卡？** 双击原卡后改号会迁移该记录。要保留原卡，请从副本导入并指定空闲 GUID。
 **技能描述不对？** 确认已添加 Effect 节点。  
-**未识别组件？** 树中显示「未识别组件」，导出会原样保留。
+**未识别组件？** 保留原件，核对 JSON 预览。工具会保留未编辑组件，遇到歧义时请先检查目标和原始结构。
 
 祝改卡顺利！
 """
@@ -108,7 +108,7 @@ A GUI tool for Plants vs. Zombies Heroes card mods: edit card data & ability log
 2. Create a new card, or double-click a card to edit  
 3. Edit **Basic / Subtypes / Tags / Abilities / Logic**  
 4. Press **Ctrl+S** to save into the project  
-5. Open **Export**, set paths, build the mod bundle  
+5. Open **Export**, choose an unused output path, then build. Pending edits are saved first.
 6. Deploy the output with your usual mod loading method  
 
 ---

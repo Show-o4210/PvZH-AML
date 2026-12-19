@@ -2,19 +2,22 @@
 
 English | [简体中文](README_zh_CN.md) | [Tiếng Việt](README_vi_VN.md)
 
-PvZ Heroes Advanced Modding Library is a knowledge base of documentation, tools, and practical experience for **Plants vs. Zombies Heroes (PvZH)** mod developers.
+A community reference for **Plants vs. Zombies Heroes** mod developers. [Start with the Chinese tutorial](Library-docs/前言.md) or find a specific task in the [Library 2.0 map](MAP.md). Most technical pages are in Chinese.
 
-The library transition from Chinese to English is still in progress. Feel free to send us feedback or contributing! Join our [Telegram chat](https://t.me/PvZH_AM) for discussion.
+**[What's new in 2.0](CHANGELOG.md)** · [Card editing and round trips](knowledge/cards/roundtrip.md) · [SoundBank repacking](knowledge/audio/repack.md) · [Tool safety](guides/tool-safety.md) · [Protecting saves](guides/save-safety.md)
+
+Each [topic](reference/topics.json) has a stable ID, scope and evidence. Check the limits before applying a result to another version. The desktop tests cover data integrity. Gameplay and audio playback need separate checks. See [maintenance and testing](agents/knowledge.md) to contribute.
+
+- **Graphics** · [Sprites](guides/graphics/sprites.md), [animation](guides/graphics/animation.md), [collection artwork](knowledge/assets/references.md#collection)
+- **Game and launcher** · [Card text and tooltips](knowledge/cards/text.md), [localization checks](knowledge/localization/display.md), [offline startup](knowledge/saves/offline.md)
+
+Join the [Telegram chat](https://t.me/PvZH_AM) for discussion.
 
 The [launcher project](pvzh-launcher/README.md) includes versioned catalogs for Simplified Chinese, English, and Vietnamese, with reviewed Vietnamese wording and card names. The [capability guide](Library-docs/24.启动器工作台与手机编辑/05.当前版本能力.md) records test coverage by version and separates device tests from original-engine results. This repository contains documentation, public tools, and curated evidence. References marked as workspace paths identify records in the full development workspace.
 
-[PvZH AM v6 release history](pvzh-launcher/releases/v6/changelog-en.json) · [R3-54 RC1 development notes](Library-docs/24.启动器工作台与手机编辑/05.当前版本能力.md#r3-54-development) · [Offline play and local accounts](Library-docs/27.离线游玩与本地账号/游玩指南.md)
+[PvZH AM v6 release history](pvzh-launcher/releases/v6/changelog-en.json) · [R3-57 RC1 development notes](Library-docs/24.启动器工作台与手机编辑/05.当前版本能力.md#r3-57-development) · [Offline play and local accounts](Library-docs/27.离线游玩与本地账号/游玩指南.md)
 
-[Help translate the launcher](pvzh-launcher/i18n/r-3-57/README.md)
-
-> **Language note:** This README is an English guide to the repository. Most documentation is currently written in Chinese; the links below lead to the original materials unless an English translation is explicitly provided.
-
-English | [简体中文](README_zh_CN.md) | [Tiếng Việt](README_vi_VN.md)
+[Card text and custom keywords (Chinese)](Library-docs/24.启动器工作台与手机编辑/09.卡牌文本与自定义蓝字.md) · [Help translate the launcher](pvzh-launcher/i18n/r-3-57/README.md)
 
 ## Start here
 
@@ -26,7 +29,7 @@ English | [简体中文](README_zh_CN.md) | [Tiếng Việt](README_vi_VN.md)
 | Learn about mobile card authoring, artwork, AI, and asset handling | [Chapter 24](Library-docs/24.启动器工作台与手机编辑/README.md) |
 | Learn about PvZH AM or help translate its interface | [PvZH AM](pvzh-launcher/README.md) |
 | Create your first mod | [Introduction](Library-docs/前言.md) → [Toolchain](Library-docs/01.工具链介绍/README.md) → [Standalone basic walkthrough](Library-docs/08-basic-mod-walkthrough.md) |
-| Use an AI agent to carry out tasks | [Agent entry rules](AGENTS.md) → [Task routing](agents/README.md) |
+| Use an AI agent to carry out tasks | [Agent entry rules](AGENTS.md) → [Task routing](MAP.md) |
 | Look up original card, level, or localization data | [Card data](Library-docs/02.卡牌数据说明/README.md) · [Level index](Library-docs/09.关卡修改/INDEX.md) · [Localization](Library-docs/03.本地化说明/README.md) |
 | Check licenses, authorship, and migration sources | [License index](LICENSES.md) · [Terms of use](许可与使用条款.md) · [Migration record](MIGRATION.md) |
 
@@ -54,19 +57,19 @@ The [Library-docs tutorial index](Library-docs/README.md) collects the numbered 
 | --- | --- |
 | [00. Game introduction](Library-docs/00.游戏介绍/README.md) | Engine versions, asset directories, and beginner pitfalls |
 | [01. Toolchain](Library-docs/01.工具链介绍/README.md) | AssetStudio, UABEA, Unity, mobile workflows, and community tools |
-| [02. Card data](Library-docs/02.卡牌数据说明/README.md) | Card JSON, component structures, skill logic trees, and copyable templates |
+| [02. Card data](Library-docs/02.卡牌数据说明/README.md) | Card JSON, component structures, skill logic trees, and historical examples to verify against your input |
 | [03. Localization](Library-docs/03.本地化说明/README.md) | Localization files, shared markers, batch translation and name synchronization, practical Chinese-language packs, and validation boundaries |
-| [04. Basic texture editing](Library-docs/04.贴图简单修改/README.md) | Finding, exporting, and replacing textures; dimensions and formats |
-| [05. Intermediate texture editing](Library-docs/05.贴图中级修改/README.md) | A/B bundles, pointer redirection, node insertion, and troubleshooting |
-| [06. Animation editing](Library-docs/06.动画修改/README.md) | Unity 2D animation, motion redirection, and practical analysis |
+| [04. Basic texture editing](guides/graphics/textures.md) | Finding, exporting, and replacing textures; dimensions and formats |
+| [05. Intermediate texture editing](knowledge/assets/references.md) | A/B bundles, pointer redirection, node insertion, and troubleshooting |
+| [06. Animation editing](knowledge/animation/clip.md) | Unity 2D animation, motion redirection, and practical analysis |
 | [07. Audio editing](Library-docs/07.音频修改/README.md) | Locating audio, replacing WEM/SoundBank files, extracting and arranging BGM, and dynamic verification |
 | [08. Adding a video component](Library-docs/08.加入新组件-视频/README.md) | VideoPlayer injection, PPtr rebinding, and mesh handling |
 | [09. Level editing](Library-docs/09.关卡修改/README.md) | Level JSON, story events, and visual editing |
 | [10. Decks and AI deck-building](Library-docs/10.卡组与AI构筑修改/README.md) | Deck structures, AI deck-building, and local debugging |
 | [11. Advanced static techniques](Library-docs/11.静态高级实战/README.md) | Static patching of `libil2cpp.so` and merging local card libraries |
 | [12. Advanced static techniques II](Library-docs/12.静态高级实战2/README.md) | Extending Mod Base capabilities, Grant armor, and dual-track UI |
-| [13. Combining texture assets](Library-docs/13.贴图资源拼接/README.md) | Reconstructing Unity 2D parts, assembling idle first frames, and batch Python scripts |
-| [14. Extracting animation assets](Library-docs/14.动画资源提取/README.md) | Offline AnimationClip reconstruction, fixed-canvas rendering, MP4/MOV, and batch extraction |
+| [13. Combining texture assets](guides/graphics/sprites.md) | Reconstructing Unity 2D parts, assembling idle first frames, and batch Python scripts |
+| [14. Extracting animation assets](guides/graphics/animation.md) | Offline AnimationClip reconstruction, fixed-canvas rendering, MP4/MOV, and batch extraction |
 | [15. Exploring dynamic runtime behavior](Library-docs/15.动态运行时初探/README.md) | Frida instrumentation, IL2CPP symbol mapping, and dual-track Hook basics |
 | [16. Rootless mobile deployment](Library-docs/16.免Root移动端落地/README.md) | Embedding Frida Gadget, Smali startup interception, and long-term signing practices |
 | [17. Dynamic interaction with the Unity engine](Library-docs/17.Unity引擎动态交互/README.md) | Unity thread safety and practical UnitySynchronizationContext scheduling |
@@ -78,7 +81,7 @@ The [Library-docs tutorial index](Library-docs/README.md) collects the numbered 
 | [23. Card identity and asset mapping](Library-docs/23.卡牌身份与资源映射/README.md) | GUID / prefabName / Chinese keys, manifests and Bundle assets, reuse of original assets for historical R9 cards, cumulative editing, and real-device evidence |
 | [24. PvZH AM workbench and mobile editing](Library-docs/24.启动器工作台与手机编辑/README.md) | Capabilities by version, mobile authoring, artwork, and troubleshooting |
 | [Assets](资源/) | Example files, indexes, older notes, and practical materials |
-| [Agent guide](agents/README.md) | Basic authoring, runtime skill workflows, semantic testing, evidence boundaries, device fallback, and standalone walkthrough |
+| [Agent guide](MAP.md) | Basic authoring, runtime skill workflows, semantic testing, evidence boundaries, device fallback, and standalone walkthrough |
 
 ## Usage notes
 

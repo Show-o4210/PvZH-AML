@@ -2,13 +2,20 @@
 
 [English](README.md) | 简体中文 | [Tiếng Việt](README_vi_VN.md)
 
-一份面向《植物大战僵尸：英雄》Mod 开发者的中文资料、工具与经验库。
+面向《植物大战僵尸：英雄》Mod 作者的中文教程、工具与技术资料库。第一次制作 Mod 从[前言](Library-docs/前言.md)开始。遇到具体问题，请查 [Library 2.0 任务地图](MAP.md)。
+
+**[2.0 更新记录](CHANGELOG.md)** · [卡牌组件往返](knowledge/cards/roundtrip.md) · [音频银行回包](knowledge/audio/repack.md) · [工具使用安全](guides/tool-safety.md) · [存档排障](guides/save-safety.md)
+
+[正式主题](reference/topics.json)使用稳定 ID，逐页标明范围和证据。桌面往返测试能验证数据保持，实际对局和声音播放要另验。历史教程按原版本复核。补充资料或复现用例请读[维护与测试说明](agents/knowledge.md)。
+
+- **美术与动作**　[贴图拼接](guides/graphics/sprites.md) · [动画重建](guides/graphics/animation.md) · [收藏图集](knowledge/assets/references.md#collection)
+- **卡牌与启动器**　[文案与蓝字](knowledge/cards/text.md) · [界面语言检查](knowledge/localization/display.md) · [离线启动](knowledge/saves/offline.md)
 
 [中英越本地化资料](pvzh-launcher/README.md)按版本收录启动器、悬浮工具和卡名，包含越南语审校稿。能力与排障指南按版本记录验收范围。资料库收录中文教程、公开工具和筛选后的证据。标为「工作区」的路径用于在完整工作区追溯交付记录。
 
-[启动器 v6 更新日志](pvzh-launcher/releases/v6/changelog-zh.json) · [R3-54 RC1 开发进度](Library-docs/24.启动器工作台与手机编辑/05.当前版本能力.md#r3-54-development) · [离线游玩与本地账号](Library-docs/27.离线游玩与本地账号/游玩指南.md)
+[启动器 v6 更新日志](pvzh-launcher/releases/v6/changelog-zh.json) · [R3-57 RC1 开发进度](Library-docs/24.启动器工作台与手机编辑/05.当前版本能力.md#r3-57-development) · [离线游玩与本地账号](Library-docs/27.离线游玩与本地账号/游玩指南.md)
 
-[参与界面翻译](pvzh-launcher/i18n/r-3-57/README.md)
+[卡牌文本与自定义蓝字](Library-docs/24.启动器工作台与手机编辑/09.卡牌文本与自定义蓝字.md) · [参与界面翻译](pvzh-launcher/i18n/r-3-57/README.md)
 
 ## 从这里开始
 
@@ -20,7 +27,7 @@
 | 手机制卡、外观编辑、AI 和资源管理 | [第24章](Library-docs/24.启动器工作台与手机编辑/README.md) |
 | 了解启动器项目或参与界面翻译 | [PVZH 启动器](pvzh-launcher/README.md) |
 | 第一次制作Mod | [前言](Library-docs/前言.md) → [工具链](Library-docs/01.工具链介绍/README.md) → [独立基础示例](Library-docs/08-basic-mod-walkthrough.md) |
-| 作为Agent执行任务 | [Agent入口规则](AGENTS.md) → [任务路由](agents/README.md) |
+| 作为Agent执行任务 | [Agent入口规则](AGENTS.md) → [任务路由](MAP.md) |
 | 查原版卡牌／关卡／本地化数据 | [卡牌数据](Library-docs/02.卡牌数据说明/README.md) · [关卡统一索引](Library-docs/09.关卡修改/INDEX.md) · [本地化](Library-docs/03.本地化说明/README.md) |
 | 查许可、作者和迁移来源 | [许可证索引](LICENSES.md) · [使用条款](许可与使用条款.md) · [迁移记录](MIGRATION.md) |
 
@@ -44,7 +51,7 @@ Android产品、公开Python工具、游戏原版能力是三个范围。手动�
 
 - [Library-docs 教程目录](Library-docs/README.md)收录 00–24 章、入门示例与历史教程。
 - [资源](资源/)收录数据索引、实战素材和旧参考笔记。
-- [Agent 工作指南](agents/README.md)提供任务路由、语义测试和验收边界。
+- [Agent 工作指南](MAP.md)提供任务路由、语义测试和验收边界。
 
 ## 使用说明
 

@@ -1,4 +1,5 @@
 # card_model.py
+from copy import deepcopy
 import uuid
 import config
 from typing import Dict, Any, List
@@ -6,14 +7,32 @@ from constants import (
     build_type_str, parse_type_str, COMP_ABILITY_MAP,
     TRIGGERED_ABILITY_GUIDS, DUAL_TRACK_ABILITIES,
 )
-from core_utils import safe_get
+from core_utils import safe_get, same_json
+
+
+def _root_name(type_name):
+    """Do not bind a future component by a coincidental short name."""
+    if not isinstance(type_name, str):
+        return ""
+    full_name = type_name.split(",")[0].strip()
+    short = parse_type_str(full_name)
+    if full_name in (short, "PvZCards.Engine.Components." + short):
+        return short
+    return ""
 
 
 class CardModel:
     def __init__(self):
         """完全干净的初始化状态"""
+        self._source = None
+        self._initial = {}
+        self._linked = []
+        self._display_base = []
+        self._last_display = []
+        self._last_linked = []
         self.guid = 900000001
         self.prefab_name = str(uuid.uuid4())
+        self._new_prefab = self.prefab_name
         self.base_id = "Base"
         self.faction = "Plants"
         self.color = "Guardian"
@@ -67,24 +86,34 @@ class CardModel:
             }
         }
 
-    def sync_display_abilities(self):
-        """
-        将组件能力 / 触发能力 与 UI special_abilities 做轻量同步（只增不强制删，避免覆盖用户自定义标签）。
-        """
-        root = set(self.root_special_abilities or [])
-
-        for key in DUAL_TRACK_ABILITIES:
-            if key in self.components_abilities:
-                root.add(key)
-
+    def _ability_labels(self):
+        labels = [key for key in self.components_abilities if key in DUAL_TRACK_ABILITIES]
         for item in self.triggered_abilities or []:
-            g = item.get("g")
-            if g == TRIGGERED_ABILITY_GUIDS.get("DoubleStrike"):
-                root.add("Repeater")
-            elif g == TRIGGERED_ABILITY_GUIDS.get("Overshoot"):
-                root.add("Overshoot")
+            if not isinstance(item, dict):
+                continue
+            if item.get("g") == TRIGGERED_ABILITY_GUIDS["DoubleStrike"]:
+                labels.append("Repeater")
+            elif item.get("g") == TRIGGERED_ABILITY_GUIDS["Overshoot"]:
+                labels.append("Overshoot")
+        return labels
 
-        self.root_special_abilities = list(root)
+    def sync_display_abilities(self):
+        """Only synchronize transitions. Keep unrelated, duplicate and custom labels in order."""
+        current = list(dict.fromkeys(self._ability_labels()))
+        if not same_json(self.root_special_abilities, self._last_display):
+            # A direct edit of the display list becomes the new manual baseline.
+            self._display_base = deepcopy(self.root_special_abilities)
+            self._linked = self._last_linked
+        labels = deepcopy(self._display_base)
+        for key in self._linked:
+            if key not in current and key in labels:
+                labels.remove(key)
+        for key in current:
+            if key not in self._linked and key not in labels:
+                labels.append(key)
+        self.root_special_abilities = labels
+        self._last_display = deepcopy(labels)
+        self._last_linked = current
 
     def _generate_board_ability_dict(self) -> Dict[str, Any]:
         """场景能力固定模板"""
@@ -131,9 +160,46 @@ class CardModel:
             "usable": True,
             "special_abilities": []
         }
+        # The template supplies defaults only. Keep explicit choices on new board cards.
+        defaults = CardModel()
+        defaults.prefab_name = self._new_prefab
+        fixed = {"guid", "base_id", "has_attack", "has_health", "is_board_ability", "logic_entities"}
+        changed = {k for k, v in vars(defaults).items() if not k.startswith("_")
+                   and k not in fixed and not same_json(v, getattr(self, k))}
+        if changed:
+            self._patch_fields(entity_data, changed)
         return {str(self.guid): entity_data}
 
-    def generate_json_dict(self) -> Dict[str, Any]:
+    def _ability_components(self, abilities):
+        components = []
+        for ability_key, param_val in abilities.items():
+            if ability_key in ["Multishot", "AttacksInAllLanes", "PlaysFaceDown"]:
+                components.append({"$type": build_type_str(ability_key), "$data": {}})
+            elif ability_key == "SplashDamage":
+                components.append({
+                    "$type": build_type_str("SplashDamage"),
+                    "$data": {"DamageAmount": param_val}
+                })
+            elif ability_key in ["Aquatic", "Truestrike", "Strikethrough", "Deadly", "Frenzy"]:
+                components.append(self._create_counter_component(ability_key, 0))
+            elif ability_key == "AttackOverride":
+                components.append(self._create_counter_component(ability_key, 2))
+            elif ability_key == "Untrickable":
+                components.append(self._create_counter_component(ability_key, param_val))
+            elif ability_key == "Armor":
+                components.append({
+                    "$type": build_type_str("Armor"),
+                    "$data": {"ArmorAmount": {"BaseValue": param_val}}
+                })
+            elif ability_key == "Teamup":
+                components.append(self._create_counter_component("Teamup", 0))
+                if param_val is True:
+                    components.append({"$type": build_type_str("CreateInFront"), "$data": {}})
+            else:
+                raise ValueError(f"Unknown ability {ability_key}")
+        return components
+
+    def _new_card(self) -> Dict[str, Any]:
         """序列化：Model -> JSON Dict"""
         if self.base_id == "BoardAbility":
             return self._generate_board_ability_dict()
@@ -194,29 +260,7 @@ class CardModel:
                 "$data": {"a": self.triggered_abilities}
             })
 
-        for ability_key, param_val in self.components_abilities.items():
-            if ability_key in ["Multishot", "AttacksInAllLanes", "PlaysFaceDown"]:
-                components.append({"$type": build_type_str(ability_key), "$data": {}})
-            elif ability_key == "SplashDamage":
-                components.append({
-                    "$type": build_type_str("SplashDamage"),
-                    "$data": {"DamageAmount": param_val}
-                })
-            elif ability_key in ["Aquatic", "Truestrike", "Strikethrough", "Deadly", "Frenzy"]:
-                components.append(self._create_counter_component(ability_key, 0))
-            elif ability_key == "AttackOverride":
-                components.append(self._create_counter_component(ability_key, 2))
-            elif ability_key == "Untrickable":
-                components.append(self._create_counter_component(ability_key, param_val))
-            elif ability_key == "Armor":
-                components.append({
-                    "$type": build_type_str("Armor"),
-                    "$data": {"ArmorAmount": {"BaseValue": param_val}}
-                })
-            elif ability_key == "Teamup":
-                components.append(self._create_counter_component("Teamup", 0))
-                if param_val is True:
-                    components.append({"$type": build_type_str("CreateInFront"), "$data": {}})
+        components.extend(self._ability_components(self.components_abilities))
 
         if self.logic_entities:
             components.append({
@@ -263,9 +307,13 @@ class CardModel:
         return {str(self.guid): entity_data}
 
     @classmethod
-    def from_json(cls, data: dict) -> 'CardModel':
+    def from_json(cls, data: dict, *, guid=None) -> 'CardModel':
         """反向解析引擎"""
+        if not isinstance(data, dict):
+            raise ValueError("Expected a card object")
         instance = cls()
+        instance._source = deepcopy(data)
+        data = deepcopy(data)
         instance.prefab_name = data.get("prefabName", str(uuid.uuid4()))
         instance.base_id = data.get("baseId", "Base")
         instance.color = data.get("color", "Guardian")
@@ -282,8 +330,8 @@ class CardModel:
         instance.is_power = data.get("isPower", False)
         instance.is_primary_power = data.get("isPrimaryPower", False)
 
-        instance.display_subtypes = data.get("subtypes", [])
-        instance.display_tags = data.get("tags", [])
+        instance.display_subtypes = data.get("subtypes", []) or []
+        instance.display_tags = data.get("tags", []) or []
         instance.root_special_abilities = list(data.get("special_abilities", []) or [])
 
         instance.subtype_affinities = data.get("subtype_affinities", [])
@@ -294,7 +342,20 @@ class CardModel:
         instance.card_affinity_weights = data.get("card_affinity_weights", [])
 
         instance.has_attack, instance.has_health = False, False
-        components = safe_get(data, "entity", "components", default=[]) or []
+        components = data.get("entity", {}).get("components", [])
+        if not isinstance(components, list) or any(not isinstance(c, dict) for c in components):
+            raise ValueError("Expected a component list")
+        identities = [c for c in components if _root_name(c.get("$type")) == "Card"]
+        if len(identities) > 1:
+            raise ValueError("Ambiguous Card identity")
+        if identities:
+            identity = safe_get(identities[0], "$data", "Guid")
+            if type(identity) is not int or (guid is not None and str(identity) != str(guid)):
+                raise ValueError("Missing or inconsistent Card.Guid")
+        elif guid is None:
+            raise ValueError("Missing Card identity and project key")
+        else:
+            instance.guid = int(guid)
 
         # 两遍扫描：先收集标记类，避免 Teamup / CreateInFront 顺序问题
         has_teamup = False
@@ -302,8 +363,10 @@ class CardModel:
 
         for comp in components:
             ctype = comp.get("$type", "")
-            cdata = comp.get("$data", {}) or {}
-            comp_name = parse_type_str(ctype)
+            cdata = comp.get("$data")
+            if not isinstance(cdata, dict):
+                cdata = {}
+            comp_name = _root_name(ctype)
 
             if comp_name == "Card":
                 instance.guid = cdata.get("Guid", instance.guid)
@@ -318,11 +381,11 @@ class CardModel:
                 if cost_val is not None:
                     instance.cost = cost_val
             elif comp_name == "Subtypes":
-                instance.logic_subtypes = cdata.get("subtypes", [])
+                instance.logic_subtypes = cdata.get("subtypes", []) or []
             elif comp_name == "Tags":
-                instance.logic_tags = cdata.get("tags", [])
+                instance.logic_tags = cdata.get("tags", []) or []
             elif comp_name == "EffectEntitiesDescriptor":
-                instance.logic_entities = cdata.get("entities", [])
+                instance.logic_entities = cdata.get("entities", []) or []
             elif comp_name == "Plants":
                 instance.faction = "Plants"
             elif comp_name == "Zombies":
@@ -360,10 +423,218 @@ class CardModel:
                 if ability_key not in ("SplashDamage", "Armor", "Untrickable", "Teamup"):
                     instance.components_abilities[ability_key] = True
 
-        if has_teamup or create_in_front:
+        if has_teamup:
             instance.components_abilities["Teamup"] = bool(create_in_front)
 
         if instance.is_board_ability and instance.base_id == "BasePlantOneTimeEffect" and data.get("set") == "Board":
             instance.base_id = "BoardAbility"
 
+        instance._linked = instance._last_linked = list(dict.fromkeys(instance._ability_labels()))
+        instance._display_base = instance._last_display = deepcopy(instance.root_special_abilities)
+        instance._initial = deepcopy({k: v for k, v in vars(instance).items()
+                                      if not k.startswith("_")})
         return instance
+
+    def generate_json_dict(self) -> Dict[str, Any]:
+        """Only new cards use full templates. Existing cards patch a detached copy."""
+        if type(self.guid) is not int or not 1 <= self.guid <= 2147483647:
+            raise ValueError("Invalid card GUID")
+        self.sync_display_abilities()
+        if self._source is None:
+            return deepcopy(self._new_card())
+        card = deepcopy(self._source)
+        changed = {key for key, value in self._initial.items()
+                   if not same_json(value, getattr(self, key))}
+        self._patch_fields(card, changed)
+        return {str(self.guid): card}
+
+    def _patch_fields(self, card, changed):
+        fields = {
+            "prefab_name": "prefabName", "color": "color", "set_name": "set",
+            "set_and_rarity_key": "setAndRarityKey", "rarity_key": "rarity",
+            "crafting_buy": "craftingBuy", "crafting_sell": "craftingSell",
+            "ignore_deck_limit": "ignoreDeckLimit", "faction": "faction",
+            "is_power": "isPower", "is_primary_power": "isPrimaryPower",
+            "display_subtypes": "subtypes", "display_tags": "tags",
+            "root_special_abilities": "special_abilities",
+        }
+        for key in changed:
+            if key in fields or key.endswith(("_affinities", "_affinity_weights")):
+                card[fields.get(key, key)] = deepcopy(getattr(self, key))
+
+        components = ComponentList(card)
+        if "guid" in changed:
+            components.write("Card", ("Guid",), self.guid)
+        if "cost" in changed:
+            components.write("SunCost", ("SunCostValue", "BaseValue"), self.cost)
+            card["displaySunCost"] = self.cost
+        for attr, name, field in (("attack", "Attack", "AttackValue"), ("health", "Health", "MaxHealth")):
+            enabled = "has_" + attr
+            if {attr, enabled} & changed:
+                if getattr(self, enabled):
+                    value = getattr(self, attr)
+                    components.write(name, (field, "BaseValue"), value,
+                                     {"CurrentDamage": 0} if name == "Health" else {})
+                    card["display" + name] = value
+                elif enabled in changed:
+                    components.remove(name)
+                    card["display" + name] = 0
+                else:
+                    raise ValueError(f"Enable {name} before setting its value")
+
+        if "rarity_key" in changed:
+            if self.rarity_key not in config.RARITIES:
+                raise ValueError("Unknown rarity")
+            components.write("Rarity", ("Value",), config.RARITIES[self.rarity_key]["value"])
+        if "faction" in changed:
+            if self.faction not in config.FACTIONS:
+                raise ValueError("Unknown faction")
+            old = components.find("Plants", "Zombies")
+            if old is None:
+                components.add(self.faction)
+            else:
+                old["$type"] = old["$type"].replace(parse_type_str(old["$type"]), self.faction, 1)
+        if "base_id" in changed:
+            if "BoardAbility" in (self._initial["base_id"], self.base_id):
+                raise ValueError("Create a new card to switch board templates")
+            if self.base_id not in config.BASE_IDS:
+                raise ValueError("Unknown baseId")
+            card["baseId"] = self.base_id
+            card["isFighter"] = "OneTimeEffect" not in self.base_id and "Environment" not in self.base_id
+            card["isEnv"] = "Environment" in self.base_id
+        for attr, name in (("is_trick", "Burst"), ("is_surprise", "Surprise"),
+                           ("is_environment", "Environment"), ("is_power", "Superpower"),
+                           ("is_primary_power", "PrimarySuperpower"), ("is_board_ability", "BoardAbility")):
+            if attr in changed:
+                components.toggle(name, getattr(self, attr))
+                if attr == "is_environment":
+                    card["isEnv"] = self.is_environment
+
+        for attr, name, field in (("logic_tags", "Tags", "tags"),
+                                  ("logic_subtypes", "Subtypes", "subtypes"),
+                                  ("logic_entities", "EffectEntitiesDescriptor", "entities"),
+                                  ("triggered_abilities", "GrantedTriggeredAbilities", "a")):
+            if attr in changed:
+                components.write(name, (field,), getattr(self, attr))
+
+        if "components_abilities" in changed:
+            self._patch_abilities(card, components)
+
+    def _patch_abilities(self, card, components):
+        before, after = self._initial.get("components_abilities", {}), self.components_abilities
+        paths = {"Armor": ("ArmorAmount", "BaseValue"), "SplashDamage": ("DamageAmount",),
+                 "Untrickable": ("Counters", "Counters", 0, "Value")}
+        for key in dict.fromkeys([*before, *after]):
+            if key in before and key in after and same_json(before[key], after[key]):
+                continue
+            if key in ("Aquatic", "Teamup"):
+                card["is" + key] = key in after
+            if key not in after:
+                components.remove(key)
+                if key == "Teamup":
+                    components.remove("CreateInFront")
+            elif key not in before:
+                if key == "Teamup" and components.find("CreateInFront") is not None:
+                    raise ValueError("Cannot infer the owner of an existing CreateInFront")
+                components.items.extend(self._ability_components({key: after[key]}))
+            elif key == "Teamup":
+                if components.find("Teamup") is None:
+                    raise ValueError("Cannot edit Teamup on a standalone CreateInFront")
+                components.toggle("CreateInFront", after[key])
+            elif key in paths:
+                components.write(key, paths[key], after[key])
+            else:
+                raise ValueError(f"Remove {key} explicitly instead of changing a flag's value")
+
+    def append_component(self, component):
+        """Append an explicit root object. Index operations use the current generated order."""
+        if not isinstance(component, dict) or not isinstance(component.get("$type"), str):
+            raise ValueError("Expected a typed component")
+        card = self.generate_json_dict()[str(self.guid)]
+        ComponentList(card).items.append(deepcopy(component))
+        self._adopt_components(card, _root_name(component["$type"]))
+
+    def remove_component(self, index):
+        card = self.generate_json_dict()[str(self.guid)]
+        items = ComponentList(card).items
+        if type(index) is not int or not 0 <= index < len(items):
+            raise ValueError("Component index out of range")
+        if _root_name(items[index].get("$type")) == "Card":
+            raise ValueError("Cannot remove card identity")
+        removed = items.pop(index)
+        self._adopt_components(card, _root_name(removed.get("$type")))
+
+    def _adopt_components(self, card, name):
+        # Explicit raw operations target one component only, even when its type repeats.
+        remaining = [c for c in ComponentList(card).items if _root_name(c.get("$type")) == name]
+        if name in ("Aquatic", "Teamup", "Superpower", "PrimarySuperpower", "Environment"):
+            field = {"Aquatic": "isAquatic", "Teamup": "isTeamup", "Superpower": "isPower",
+                     "PrimarySuperpower": "isPrimaryPower", "Environment": "isEnv"}[name]
+            if name == "Teamup" and not remaining and ComponentList(card).find("CreateInFront") is not None:
+                raise ValueError("Remove linked CreateInFront before removing Teamup")
+            if not remaining or len(remaining) == 1:
+                card[field] = bool(remaining)
+        if name in ("SunCost", "Attack", "Health") and len(remaining) <= 1:
+            field = {"SunCost": "SunCostValue", "Attack": "AttackValue", "Health": "MaxHealth"}[name]
+            value = safe_get(remaining[0], "$data", field, "BaseValue") if remaining else 0
+            if type(value) is not int:
+                raise ValueError(f"Missing {name} BaseValue")
+            card["display" + name] = value
+        updated = self.from_json(card, guid=self.guid)
+        updated._linked = self._linked
+        updated._display_base = self._display_base
+        updated.sync_display_abilities()
+        self.__dict__.update(vars(updated))
+
+
+class ComponentList:
+    """Patch one unambiguous component or reject the edit. No type-based deduplication."""
+
+    def __init__(self, card):
+        self.card = card
+
+    @property
+    def items(self):
+        return self.card.setdefault("entity", {}).setdefault("components", [])
+
+    def find(self, *names):
+        matches = [c for c in self.items if _root_name(c.get("$type")) in names]
+        if not matches and any(parse_type_str(c.get("$type")) in names for c in self.items):
+            raise ValueError(f"Unsupported component namespace for {names}")
+        if len(matches) > 1:
+            raise ValueError(f"Ambiguous component {names}, select an occurrence by index")
+        return matches[0] if matches else None
+
+    def add(self, name, data=None):
+        component = {"$type": build_type_str(name), "$data": data or {}}
+        self.items.append(component)
+        return component
+
+    def remove(self, name):
+        component = self.find(name)
+        if component is not None:
+            self.items.remove(component)
+
+    def toggle(self, name, enabled):
+        if not enabled:
+            self.remove(name)
+        elif self.find(name) is None:
+            self.add(name)
+
+    def write(self, name, path, value, defaults=None):
+        component = self.find(name)
+        if component is None:
+            component = self.add(name, defaults)
+        data = component.setdefault("$data", {})
+        for key in path[:-1]:
+            if isinstance(key, int):
+                if not isinstance(data, list) or len(data) != 1:
+                    raise ValueError(f"{name} requires exactly one counter")
+                data = data[key]
+            elif isinstance(data, dict):
+                data = data.setdefault(key, {})
+            else:
+                raise ValueError(f"Unsupported {name} structure")
+        if not isinstance(data, dict):
+            raise ValueError(f"Unsupported {name} structure")
+        data[path[-1]] = deepcopy(value)

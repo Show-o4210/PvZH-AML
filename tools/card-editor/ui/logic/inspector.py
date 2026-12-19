@@ -71,7 +71,7 @@ class LogicInspector(QWidget):
 
         defn = logic_library.NODE_DEF.get(node_id, {})
         schema = defn.get("editable_params", {})
-        params = item.data(1, Qt.UserRole) or {}
+        params = item.params
 
         if not schema:
             self.form.addRow(QLabel(i18n.t("logic.no_params")))

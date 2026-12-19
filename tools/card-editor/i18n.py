@@ -14,6 +14,10 @@ _listeners: List[Callable[[str], None]] = []
 
 # key -> { zh: str, en: str }
 STRINGS: Dict[str, Dict[str, str]] = {
+    "dlg.unsafe_form": {
+        "zh": "控件回读改变了原始卡牌结构，已停止加载。请核对字段类型和组件格式。",
+        "en": "Reading the form changed the card structure. Loading stopped. Check field types and component formats.",
+    },
     # ---- App ----
     "app.name": {"zh": "PvZ Heroes 幻影引擎", "en": "PvZ Heroes Phantom Engine"},
     "app.version": {"zh": "v2.1", "en": "v2.1"},
@@ -72,8 +76,25 @@ STRINGS: Dict[str, Dict[str, str]] = {
         "en": "Create or open a project in Projects before saving a card.",
     },
     "dlg.save_fail_body": {
-        "zh": "无法写入工程文件，请检查磁盘权限。",
-        "en": "Could not write the project file. Check disk permissions.",
+        "zh": "工程未保存。请检查卡牌编号、工程内容与磁盘权限。",
+        "en": "Project not saved. Check the card ID, project data and disk permissions.",
+    },
+    "proj.switch_failed": {"zh": "未切换工程", "en": "Project unchanged"},
+    "proj.create_fail": {
+        "zh": "新建失败。请使用未占用的文件名，不要输入路径，并确认目录可写。",
+        "en": "Creation failed. Use an unused file name without a path and check folder permissions.",
+    },
+    "proj.load_fail": {
+        "zh": "打开失败。请检查工程路径、JSON 格式和卡牌编号。",
+        "en": "Could not open project. Check its path, JSON format and card IDs.",
+    },
+    "proj.guid_conflict": {
+        "zh": "工程中已有此编号。请更换编号，或从工程列表打开原卡进行编辑。",
+        "en": "Card ID already in use. Choose another ID or open the original card from the roster.",
+    },
+    "proj.changed": {
+        "zh": "磁盘上的工程已改变。请保留当前草稿，核对磁盘版本后再编辑。",
+        "en": "The project changed on disk. Keep your draft and check the file before editing.",
     },
     "dlg.guid_missing": {"zh": "在文件中找不到 GUID: {guid}", "en": "GUID not found in file: {guid}"},
     "dlg.import_ok": {"zh": "卡牌 {guid} 已成功导入工作台！", "en": "Card {guid} imported to workbench."},

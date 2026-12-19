@@ -2,6 +2,7 @@
 import json
 import html
 import re
+from copy import deepcopy
 from PySide6.QtWidgets import (QMainWindow, QMessageBox, QWidget, QVBoxLayout, QHBoxLayout, 
                                QTextEdit, QStackedWidget, QSplitter, 
                                QApplication, QListWidget, QListWidgetItem, QPushButton)
@@ -9,6 +10,7 @@ from PySide6.QtCore import Qt, QSettings, QObject, QEvent, QPropertyAnimation, Q
 from PySide6.QtGui import QKeySequence, QShortcut
 
 from card_model import CardModel
+from core_utils import same_json, signal_blocker
 from ui.tab_basic import TabBasic
 from ui.tab_subtypes import TabSubtypes
 from ui.tab_tags import TabTags
@@ -17,7 +19,7 @@ from ui.logic.panel_main import PanelLogic
 from ui.tab_export import TabExport
 from ui.tab_theme import TabTheme
 from ui.tab_help import TabHelp
-from project_manager import ProjectManager
+from project_manager import ProjectManager, _parse
 from ui.tab_project import TabProject
 
 from widgets import ArenaBackgroundWidget
@@ -58,7 +60,8 @@ class MainWindow(QMainWindow):
         self.pm = ProjectManager()
         self._is_syncing = False
         self._dirty = False
-        self._original_guid = self.model.guid
+        self._sync_error = None
+        self._original_guid = None
         self._tab_meta = []  # (icon, title_key)
 
         self.settings = QSettings("ModdingTool", "PvZHeroesEditor")
@@ -113,8 +116,8 @@ class MainWindow(QMainWindow):
     def handle_external_import(self, path, guid):
         """处理来自 Basic 页的外部导入请求"""
         try:
-            with open(path, 'r', encoding='utf-8') as f:
-                data = json.load(f)
+            with open(path, "rb") as f:
+                data, _ = _parse(f.read())
 
             guid_str = str(guid)
             if guid_str not in data:
@@ -123,13 +126,8 @@ class MainWindow(QMainWindow):
                 )
                 return
 
-            card_data = data[guid_str]
-            self.load_card_to_workbench(card_data)
-            self.model.guid = guid
-            self._original_guid = guid
-            if hasattr(self.tab_basic, "update_ui"):
-                self.tab_basic.update_ui(self.model)
-            self.update_json_preview(immediate=True)
+            if not self.load_card_to_workbench(imported=data[guid_str], import_guid=guid):
+                return
             self._mark_dirty()
 
             QMessageBox.information(
@@ -200,6 +198,7 @@ class MainWindow(QMainWindow):
         self.tab_abilities = TabAbilities()
         self.tab_logic = PanelLogic()
         self.tab_export = TabExport(self.pm)
+        self.tab_export.btn_pack_bundle.clicked.connect(self.quick_export)
         self.tab_theme = TabTheme(self)
         self.tab_theme.language_changed.connect(self.apply_language)
         self.tab_help = TabHelp()
@@ -257,6 +256,7 @@ class MainWindow(QMainWindow):
             tab_widget.installEventFilter(self.fast_scroll_filter)
 
         self._setup_shortcuts()
+        self._set_widgets(self.model)
 
     def handle_project_switch(self, request: str):
         """工程切换 / 新建，带未保存确认"""
@@ -275,18 +275,20 @@ class MainWindow(QMainWindow):
 
         if request.startswith("__create__:"):
             name = request.split(":", 1)[1]
-            self.tab_project.apply_project_create(name)
-            self._set_clean()
-            self.setWindowTitle(i18n.app_title(name))
-            return
-
-        if request == self.pm.current_project_name:
+            ok = self.tab_project.apply_project_create(name)
+        elif request == self.pm.current_project_name:
             self.tab_project.refresh_card_roster()
             return
-
-        self.tab_project.apply_project_load(request)
+        else:
+            ok = self.tab_project.apply_project_load(request)
+        if not ok:
+            QMessageBox.warning(self, i18n.t("proj.switch_failed"), i18n.t(self.pm.last_error))
+            return
+        # The previous project's card can never authorize a change in the new file.
+        self._original_guid = None
         self._set_clean()
-        self.setWindowTitle(i18n.app_title(request))
+        self.load_card_to_workbench()
+        self.sidebar.setCurrentRow(0)
 
     def toggle_sidebar_pin(self):
         self.is_sidebar_pinned = self.pin_btn.isChecked()
@@ -301,9 +303,9 @@ class MainWindow(QMainWindow):
 
     def quick_export(self):
         # 导出前自动同步并尝试保存
-        self.sync_ui_to_model_only()
         if self.pm.current_project_name and self._dirty:
-            self.save_card_to_project()
+            if not self.save_card_to_project():
+                return
         if hasattr(self.tab_export, "export_card"):
             self.tab_export.export_card()
         elif hasattr(self.tab_export, "pack_to_bundle"):
@@ -385,38 +387,31 @@ class MainWindow(QMainWindow):
         else:
             self.setWindowTitle(i18n.app_title())
 
+    def _read_controls(self, model):
+        for tab in (self.tab_basic, self.tab_subtypes, self.tab_tags, self.tab_abilities, self.tab_logic):
+            tab.sync_to_model(model)
+        model.sync_display_abilities()
+
     def sync_ui_to_model_only(self):
         """同步所有 Tab → model，并刷新 JSON 预览；不落盘"""
         if getattr(self, '_is_syncing', False):
             return
         self._is_syncing = True
         try:
-            skip = {self.tab_theme, self.tab_project, self.tab_help, self.tab_export}
-            for i in range(self.stacked_widget.count()):
-                widget = self.stacked_widget.widget(i)
-                if widget in skip:
-                    continue
-                if hasattr(widget, "sync_to_model"):
-                    widget.sync_to_model(self.model)
+            self._read_controls(self.model)
+            with signal_blocker(*self.tab_basic.root_ability_checkboxes.values()):
+                for key, cb in self.tab_basic.root_ability_checkboxes.items():
+                    cb.setChecked(key in self.model.root_special_abilities)
 
-            # 组件能力与 UI 标签轻量对齐
-            if hasattr(self.model, "sync_display_abilities"):
-                self.model.sync_display_abilities()
-                # 回刷基础页 UI 标签，保证显示一致
-                if hasattr(self.tab_basic, "root_ability_checkboxes") and not getattr(
-                    self.tab_basic, "_loading", False
-                ):
-                    from core_utils import signal_blocker
-                    with signal_blocker(*self.tab_basic.root_ability_checkboxes.values()):
-                        for key, cb in self.tab_basic.root_ability_checkboxes.items():
-                            cb.setChecked(key in self.model.root_special_abilities)
-
+            self._sync_error = None
+        except (ValueError, TypeError, OverflowError) as exc:
+            self._sync_error = str(exc)
+        finally:
             self.update_json_preview()
             self._mark_dirty()
-        finally:
             self._is_syncing = False
 
-    def load_card_to_workbench(self, card_data_dict):
+    def load_card_to_workbench(self, project_guid="", *, imported=None, import_guid=None):
         """从大厅双击卡牌，或者新建卡牌，加载进工作台"""
         if self._dirty:
             reply = QMessageBox.question(
@@ -426,34 +421,52 @@ class MainWindow(QMainWindow):
                 QMessageBox.Yes | QMessageBox.No | QMessageBox.Cancel,
             )
             if reply == QMessageBox.Cancel:
-                return
+                return False
             if reply == QMessageBox.Yes:
                 if not self.save_card_to_project():
-                    return
+                    return False
 
-        if not card_data_dict:
-            self.model = CardModel()
-        else:
-            self.model = CardModel.from_json(card_data_dict)
-
-        self._original_guid = self.model.guid
-
-        self._is_syncing = True
         try:
-            for i in range(self.stacked_widget.count()):
-                widget = self.stacked_widget.widget(i)
-                if hasattr(widget, "set_model"):
-                    widget.set_model(self.model)
-        finally:
-            self._is_syncing = False
-            self.update_json_preview(immediate=True)
-            self._set_clean()
+            if project_guid:
+                if project_guid not in self.pm.project_cards:
+                    return False
+                candidate = CardModel.from_json(self.pm.project_cards[project_guid], guid=project_guid)
+            elif import_guid is not None:
+                candidate = CardModel.from_json(imported, guid=import_guid)
+            else:
+                candidate = CardModel()
+            self._set_widgets(candidate)
+            if project_guid or import_guid is not None:
+                # Check the same conversion used by Save on a detached model.
+                # Qt can coerce unfamiliar values even when no signal fired.
+                probe = deepcopy(candidate)
+                self._read_controls(probe)
+                source = self.pm.project_cards[project_guid] if project_guid else imported
+                if not same_json(probe.generate_json_dict(), {str(candidate.guid): source}):
+                    raise ValueError(i18n.t("dlg.unsafe_form"))
+        except Exception as exc:
+            self._set_widgets(self.model)
+            QMessageBox.critical(self, i18n.t("common.import_failed"), i18n.t("dlg.import_err", err=exc))
+            return False
 
+        self.model = candidate
+        self._original_guid = project_guid or None
+        self._sync_error = None
+        self.update_json_preview(immediate=True)
+        self._set_clean()
         self.sidebar.setCurrentRow(1)
+        return True
 
     def save_card_to_project(self):
         """Ctrl+S / 保存按钮：同步并落盘"""
         self.sync_ui_to_model_only()
+        try:
+            if self._sync_error:
+                raise ValueError(self._sync_error)
+            self.model.generate_json_dict()
+        except (ValueError, TypeError, OverflowError) as exc:
+            QMessageBox.critical(self, i18n.t("common.save_failed"), str(exc))
+            return False
 
         if not self.pm.current_project_name:
             QMessageBox.warning(
@@ -461,21 +474,14 @@ class MainWindow(QMainWindow):
             )
             return False
 
-        new_guid = self.model.guid
-        old_guid = getattr(self, '_original_guid', None)
-
-        if old_guid is not None and str(old_guid) != str(new_guid):
-            self.pm.delete_card(old_guid)
-
-        self._original_guid = new_guid
-
-        ok = self.pm.add_or_update_card(self.model)
+        ok = self.pm.add_or_update_card(self.model, self._original_guid)
         if not ok:
             QMessageBox.critical(
-                self, i18n.t("common.save_failed"), i18n.t("dlg.save_fail_body")
+                self, i18n.t("common.save_failed"), i18n.t(self.pm.last_error)
             )
             return False
 
+        self._original_guid = self.model.guid
         self.tab_project.refresh_card_roster()
         self._set_clean()
         self.setWindowTitle(
@@ -491,7 +497,13 @@ class MainWindow(QMainWindow):
             self._preview_timer.start()
 
     def _do_update_json_preview(self):
-        data_dict = self.model.generate_json_dict()
+        try:
+            if self._sync_error:
+                raise ValueError(self._sync_error)
+            data_dict = self.model.generate_json_dict()
+        except (ValueError, TypeError, OverflowError) as exc:
+            self.json_preview.setPlainText(str(exc))
+            return
         html_str = self._generate_highlighted_json(data_dict)
 
         v_bar = self.json_preview.verticalScrollBar()
@@ -546,15 +558,12 @@ class MainWindow(QMainWindow):
             f'font-size: 13px; line-height: 1.4;">{body}</pre>'
         )
 
-    def refresh_all_ui(self, new_model):
-        self.model = new_model
-        self._original_guid = new_model.guid
+    def _set_widgets(self, model):
+        self._is_syncing = True
         try:
             for i in range(self.stacked_widget.count()):
                 widget = self.stacked_widget.widget(i)
                 if hasattr(widget, "set_model"):
-                    widget.set_model(self.model)
-        except Exception as e:
-            print(f"UI 刷新异常: {e}")
+                    widget.set_model(model)
         finally:
-            self.update_json_preview(immediate=True)
+            self._is_syncing = False

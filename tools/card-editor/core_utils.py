@@ -10,15 +10,15 @@ def signal_blocker(*widgets):
         with signal_blocker(self.cb_attack, self.cb_health):
             self.cb_attack.setChecked(True)
     """
-    for widget in widgets:
-        if widget is not None:
-            widget.blockSignals(True)
+    states = []
     try:
-        yield
-    finally:
         for widget in widgets:
             if widget is not None:
-                widget.blockSignals(False)
+                states.append((widget, widget.blockSignals(True)))
+        yield
+    finally:
+        for widget, blocked in reversed(states):
+            widget.blockSignals(blocked)
 
 def safe_get(data: dict, *keys, default: Any = None) -> Any:
     """
@@ -32,3 +32,20 @@ def safe_get(data: dict, *keys, default: Any = None) -> Any:
         return val if val is not None else default
     except (KeyError, IndexError, TypeError):
         return default
+
+def same_json(left, right):
+    """Object order is irrelevant, list order and scalar types are significant."""
+    if type(left) is not type(right):
+        return False
+    if isinstance(left, dict):
+        return left.keys() == right.keys() and all(same_json(v, right[k]) for k, v in left.items())
+    if isinstance(left, list):
+        return len(left) == len(right) and all(same_json(a, b) for a, b in zip(left, right))
+    return left == right
+
+
+def checked_values(previous, checkboxes):
+    """Keep order, unknown entries and duplicates unless explicitly unchecked."""
+    values = [key for key in previous or [] if key not in checkboxes or checkboxes[key].isChecked()]
+    values.extend(key for key, cb in checkboxes.items() if cb.isChecked() and key not in values)
+    return values

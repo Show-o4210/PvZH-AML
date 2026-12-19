@@ -1,5 +1,7 @@
 # 06 · 多职业卡牌改写、能力复用与启动验收
 
+> 本页为历史记录，旧设备备份和部署步骤不作为现行要求。请按[进度保护](../guides/save-safety.md)保留现场。
+
 > 本页保留第二版纯JSON语义及舍弃原因。R19通过匹配Gadget补入17张技能卡，并另修97／547，见[10工作流](10-runtime-skills-workflow.md)及[第21章](../Library-docs/21.语义调试与技能扩展实战/README.md)；这些能力不代表只复制JSON标签就能在原版包生效，也不改变本版的历史统计。
 
 2026-10-11，`mod2` 第二版；继续第一批七张卡，追加74项需求。原包哈希沿用入口README，UnityPy 1.25.0。此章保留第二版的历史统计；最新第三版见[07章](07-hearty-sneaky-remix.md)，总体状态见[09章](09-maintenance-and-evidence.md)。

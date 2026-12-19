@@ -2,6 +2,7 @@
 import json
 from PySide6.QtWidgets import QApplication, QMessageBox
 import i18n
+from core_utils import same_json
 
 
 class LogicHistoryManager:
@@ -21,7 +22,7 @@ class LogicHistoryManager:
             for i in range(root.childCount())
         ]
 
-        if self.history_stack and self.history_stack[-1] == entities:
+        if self.history_stack and same_json(self.history_stack[-1], entities):
             return
         self.history_stack.append(entities)
 

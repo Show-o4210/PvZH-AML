@@ -1,141 +1,95 @@
-# bundle_packer.py
-import UnityPy
-import os
+"""Merge a project into a single, explicitly named cards TextAsset."""
 import json
-import re
+import os
+from pathlib import Path
+import tempfile
+
+import UnityPy
+
 import i18n
+from project_manager import _parse
 
 
-def clean_json_string(s):
-    """【防御级数据清洗】继承自服务端的脏数据过滤"""
-    if not isinstance(s, str):
-        return s
-    cleaned = re.sub(r'[\x00-\x08\x0b\x0c\x0e-\x1f\x7f]', '', s)
-    cleaned = cleaned.replace('\ufeff', '').strip()
-    cleaned = cleaned.replace('，', ',').replace('“', '"').replace('”', '"')
-    return cleaned
+def _read_bundle(content, name):
+    env = UnityPy.load(content)
+    matches = []
+    others = {}
+    for obj in env.objects:
+        key = (obj.assets_file.name, obj.path_id)
+        if obj.type.name == "TextAsset":
+            asset = obj.read()
+            if asset.m_Name == name:
+                matches.append((key, asset))
+                continue
+        if key in others:
+            raise ValueError("Duplicate object in card bundle")
+        others[key] = obj.get_raw_data()
+    if len(matches) != 1:
+        raise ValueError(f"Expected one TextAsset named {name!r}, found {len(matches)}")
+    key, asset = matches[0]
+    # Never replace punctuation, embedded BOMs or control characters in user strings.
+    raw = asset.m_Script
+    table, wrapper = _parse(raw.encode("utf-8") if isinstance(raw, str) else bytes(raw))
+    if wrapper is not None or not table:
+        raise ValueError("Expected a nonempty card map in the bundle")
+    return env, asset, table, (key, others)
+
+
+def _json(cards):
+    return json.dumps(cards, ensure_ascii=False, allow_nan=False, separators=(",", ":"))
 
 
 def update_bundle_with_card_data(bundle_in_path, bundle_out_path, modded_card_dict, target_asset_name="cards"):
-    """
-    智能解析 Unity Bundle，清洗脏数据并注入修改后的卡牌 JSON，最后重新打包。
-    全面修复了 TextAsset 属性丢失的底层报错。
-    """
-    if not os.path.exists(bundle_in_path):
+    """Apply whole project cards by GUID and publish only a verified, new bundle."""
+    source, output = Path(bundle_in_path), Path(bundle_out_path)
+    if not source.is_file():
         return False, i18n.t("pack.no_bundle", path=bundle_in_path)
-
     try:
-        env = UnityPy.load(bundle_in_path)
-        modified = False
-        
-        for obj in env.objects:
-            if obj.type.name in ["TextAsset", "MonoBehaviour"]:
-                
-                # ================= 核心防御策略 =================
-                # 优先使用 TypeTree (字典模式)，这与你服务端的 unity.py 策略完全一致
-                # 它能 100% 免疫 'TextAsset' object has no attribute 'name' 的报错
-                if obj.serialized_type.nodes:
-                    try:
-                        tree = obj.read_typetree()
-                        asset_name = tree.get("m_Name", "")
-                        
-                        if target_asset_name in asset_name:
-                            # 智能探针：寻找数据真正存放的键值
-                            target_data = None
-                            data_key = None
-                            
-                            if "m_Script" in tree:
-                                target_data = tree["m_Script"]
-                                data_key = "m_Script"
-                            elif "m_Text" in tree:
-                                target_data = tree["m_Text"]
-                                data_key = "m_Text"
-                            elif "script" in tree:  # 兼容某些特殊版本的键名
-                                target_data = tree["script"]
-                                data_key = "script"
-                            elif "1" in tree:       # 应对根目录平铺的情况
-                                target_data = tree
-                                data_key = "ROOT"
+        if os.path.lexists(output) or source.resolve() == output.resolve():
+            raise FileExistsError(f"Choose an unused output path: {output}")
+        if os.name == "nt" and (":" in str(output)[len(output.drive):] or output.name.endswith((" ", "."))):
+            raise ValueError("Invalid Windows bundle path")
+        original = source.read_bytes()
+        env, asset, cards, objects = _read_bundle(original, target_asset_name)
+        if not isinstance(modded_card_dict, dict) or not all(isinstance(k, str) for k in modded_card_dict):
+            raise ValueError("Expected a project keyed by GUID strings")
+        for key, card in modded_card_dict.items():
+            ids = [c["$data"]["Guid"] for c in card["entity"]["components"]
+                   if c.get("$type", "").split(",")[0].split(".")[-1] == "Card"]
+            if len(ids) != 1 or type(ids[0]) is not int or str(ids[0]) != key:
+                raise ValueError(f"Missing or ambiguous card identity for {key}")
+        updated = {**cards, **modded_card_dict}
+        expected = _json(updated)
+        # Validate identities before writing. A byte copy also avoids re-encoding
+        # untouched Unity objects and JSON when the project has no changes.
+        _parse(expected.encode("utf-8"))
+        if expected == _json(cards):
+            content = original
+        else:
+            asset.m_Script = expected
+            asset.save()
+            content = env.file.save(packer="lz4")
 
-                            if target_data is not None:
-                                is_string_json = isinstance(target_data, str)
-                                is_bytes_json = isinstance(target_data, bytes)
-                                
-                                # 1. 解码并转为字典
-                                if is_string_json:
-                                    cleaned_str = clean_json_string(target_data)
-                                    target_dict = json.loads(cleaned_str)
-                                elif is_bytes_json:
-                                    cleaned_str = clean_json_string(target_data.decode('utf-8-sig'))
-                                    target_dict = json.loads(cleaned_str)
-                                else:
-                                    target_dict = target_data
-                                    
-                                # 2. 靶向注入我们修改的卡牌数据
-                                for guid_str, card_data in modded_card_dict.items():
-                                    target_dict[guid_str] = card_data
-                                    
-                                # 3. 极限压缩并还原格式
-                                if is_string_json:
-                                    tree[data_key] = json.dumps(target_dict, ensure_ascii=False, separators=(',', ':'))
-                                elif is_bytes_json:
-                                    new_str = json.dumps(target_dict, ensure_ascii=False, separators=(',', ':'))
-                                    tree[data_key] = new_str.encode('utf-8')
-                                else:
-                                    if data_key != "ROOT":
-                                        tree[data_key] = target_dict
-                                        
-                                # 4. 保存字典状态
-                                obj.save_typetree(tree)
-                                modified = True
-                                break
-                    except Exception as e:
-                        print(f"字典解析模式跳过: {e}")
-
-                # ================= 备用容错策略 =================
-                # 如果当前对象非常古老没有 TypeTree，走原生读取，并使用 getattr 防止报错
-                if not modified:
-                    try:
-                        data = obj.read()
-                        # 【安全获取】即使没有 .name 属性也不会报错，而是返回空字符串
-                        asset_name = getattr(data, 'name', getattr(data, 'm_Name', ''))
-                        
-                        if target_asset_name in asset_name:
-                            # 安全获取文本数据
-                            raw_text = getattr(data, 'script', getattr(data, 'text', getattr(data, 'm_Script', b'')))
-                            is_bytes = isinstance(raw_text, bytes)
-                            
-                            text_str = raw_text.decode('utf-8-sig') if is_bytes else raw_text
-                            cleaned_str = clean_json_string(text_str)
-                            
-                            target_dict = json.loads(cleaned_str)
-                            for guid_str, card_data in modded_card_dict.items():
-                                target_dict[guid_str] = card_data
-                                
-                            new_text = json.dumps(target_dict, ensure_ascii=False, separators=(',', ':'))
-                            
-                            # 哪里拿的塞回哪里
-                            if hasattr(data, 'script'): data.script = new_text.encode('utf-8') if is_bytes else new_text
-                            elif hasattr(data, 'text'): data.text = new_text.encode('utf-8') if is_bytes else new_text
-                            elif hasattr(data, 'm_Script'): data.m_Script = new_text.encode('utf-8') if is_bytes else new_text
-                            
-                            data.save()
-                            modified = True
-                            break
-                    except Exception as e:
-                        pass # 备用方案如果也失败，静默跳过寻找下一个
-                            
-        if not modified:
-            return False, i18n.t("pack.no_asset", name=target_asset_name)
-
-        out_dir = os.path.dirname(os.path.abspath(bundle_out_path))
-        if out_dir:
-            os.makedirs(out_dir, exist_ok=True)
-
-        with open(bundle_out_path, "wb") as f:
-            f.write(env.file.save(packer="lz4"))
-
+        output.parent.mkdir(parents=True, exist_ok=True)
+        file = tempfile.NamedTemporaryFile(dir=output.parent, suffix=".tmp", delete=False)
+        temp = Path(file.name)
+        try:
+            with file:
+                file.write(content)
+                file.flush()
+                os.fsync(file.fileno())
+            saved = temp.read_bytes()
+            if saved != content:
+                raise OSError("Incomplete card bundle write")
+            _, _, result, actual_objects = _read_bundle(saved, target_asset_name)
+            if _json(result) != expected or objects != actual_objects:
+                raise ValueError("Card table or unrelated Unity object changed during packing")
+            if os.name == "nt":
+                os.rename(temp, output)  # refuses an existing destination on Windows
+            else:
+                os.link(temp, output)
+        finally:
+            temp.unlink(missing_ok=True)
         return True, i18n.t("pack.ok")
-
-    except Exception as e:
-        return False, i18n.t("pack.fatal", err=str(e))
+    except Exception as exc:
+        return False, i18n.t("pack.fatal", err=str(exc))

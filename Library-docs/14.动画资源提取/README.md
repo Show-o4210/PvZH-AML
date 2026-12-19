@@ -1,5 +1,7 @@
 # 14. 动画资源提取
 
+> **历史资料 · 已迁移至 Library 2.0**　[现行知识 · 显隐与绘制](../../knowledge/animation/render.md) · [操作教程](../../guides/graphics/animation.md)　旧版与静态拼图共用的裁图轴心算法已失效。旧视频不作新结果，须保留仓库结构并另选全新输出目录。 [轴心修正](../../knowledge/assets/pivot.md)
+
 第 13 章解决了“如何把角色部件拼成 idle 首帧”，本章继续把同一套 prefab、动画绑定和 Sprite 渲染流程扩展到**整段 2D 动画**。目标是在不启动游戏和 Unity 编辑器的情况下，从 AssetBundle 离线还原 Animator 实际使用的动作，并输出便于预览的 MP4 或按需制作的透明 MOV。
 
 本章附带可运行的 Python 脚本。默认批处理只生成带自动抠图底色的 H.264 MP4；透明 MOV 体积和耗时较高，仅建议对少量动作按需导出。

@@ -16,7 +16,7 @@ from logic_translator import translate_entities_to_text
 from ui.logic.tree_widget import LogicTreeWidget
 from ui.logic.inspector import LogicInspector
 from ui.logic.history import LogicHistoryManager
-from core_utils import signal_blocker
+from core_utils import signal_blocker, same_json
 
 
 class LogicNodeItem(QTreeWidgetItem):
@@ -25,14 +25,17 @@ class LogicNodeItem(QTreeWidgetItem):
     def __init__(self, parent_or_tree, node_id, params, is_disabled=False):
         super().__init__(parent_or_tree)
         self.setData(0, Qt.UserRole, node_id)
-        self.setData(1, Qt.UserRole, params)
+        # Keep JSON in Python. QVariant converts nested values and has bounded integers.
+        self.params = copy.deepcopy(params)
+        self.envelope = {}
+        self.child_defaults = {}
         self.setData(2, Qt.UserRole, is_disabled)
         self.refresh_text()
 
     def refresh_text(self):
         """根据自身数据自动渲染界面文本"""
         node_id = self.data(0, Qt.UserRole)
-        params = self.data(1, Qt.UserRole)
+        params = self.params
         is_disabled = self.data(2, Qt.UserRole)
         defn = logic_library.NODE_DEF.get(node_id, {})
 
@@ -81,9 +84,7 @@ class LogicNodeItem(QTreeWidgetItem):
             self.setForeground(0, QBrush())
 
     def update_param(self, key, value):
-        params = self.data(1, Qt.UserRole) or {}
-        params[key] = value
-        self.setData(1, Qt.UserRole, params)
+        self.params[key] = value
         self.refresh_text()
     
     def treeWidget(self):
@@ -95,42 +96,55 @@ class LogicNodeAdapter:
     
     @staticmethod
     def to_entity_data(node_id, item, parse_func, defn):
-        data = copy.deepcopy(item.data(1, Qt.UserRole)) if item.data(1, Qt.UserRole) else {}
+        data = copy.deepcopy(item.params)
         
-        if node_id in ["PrimaryTargetFilter", "SecondaryTargetFilter"]:
-            main_query, add_query = None, None
-            for i in range(item.childCount()):
-                child_item = item.child(i)
-                if child_item.data(2, Qt.UserRole):
-                    continue
-                c_id = child_item.data(0, Qt.UserRole)
-                if c_id == "AdditionalTargetQuery":
-                    if child_item.childCount() > 0:
-                        add_query = parse_func(child_item.child(0))
-                else:
-                    if main_query is None:
-                        main_query = parse_func(child_item)
-            data["Query"] = main_query
-            data["AdditionalTargetQuery"] = add_query
-            return data
+        def put(key, value):
+            # Preserve absent, null and empty child slots when the tree still has no child.
+            if not value and key in item.child_defaults:
+                data.update(copy.deepcopy(item.child_defaults[key]))
+            else:
+                data[key] = value
 
-        if node_id == "QueryEntityCondition":
-            for i in range(item.childCount()):
-                child_item = item.child(i)
-                if child_item.data(2, Qt.UserRole):
-                    continue
-                c_id = child_item.data(0, Qt.UserRole)
-                if c_id == "FinderPlaceholder" and child_item.childCount() > 0:
-                    data["Finder"] = parse_func(child_item.child(0))
-                elif c_id == "QueryPlaceholder" and child_item.childCount() > 0:
-                    data["Query"] = parse_func(child_item.child(0))
+        children = [item.child(i) for i in range(item.childCount())
+                    if not item.child(i).data(2, Qt.UserRole)]
+        if node_id in ("PrimaryTargetFilter", "SecondaryTargetFilter", "QueryEntityCondition"):
+            slots = {}
+            for child in children:
+                cid = child.data(0, Qt.UserRole)
+                if cid in ("AdditionalTargetQuery", "FinderPlaceholder", "QueryPlaceholder"):
+                    key = cid.removesuffix("Placeholder")
+                    if child.childCount() > 1:
+                        raise ValueError(f"{key} accepts a single query")
+                    value = parse_func(child.child(0)) if child.childCount() else None
+                else:
+                    key, value = "Query", parse_func(child)
+                if key in slots:
+                    raise ValueError(f"Ambiguous {node_id}.{key}")
+                slots[key] = value
+            keys = LogicNodeAdapter.child_keys(node_id, defn)
+            if slots.keys() - set(keys):
+                raise ValueError(f"Unsupported child slot in {node_id}")
+            for key in keys:
+                put(key, slots.get(key))
             return data
 
         child_prop = defn.get("child_prop")
         if child_prop:
-            child_data = [res for i in range(item.childCount()) if (res := parse_func(item.child(i)))]
-            data[child_prop] = child_data if defn.get("is_list") else (child_data[0] if child_data else None)
+            child_data = [parse_func(child) for child in children]
+            if not defn.get("is_list") and len(child_data) > 1:
+                raise ValueError(f"{node_id}.{child_prop} accepts a single child")
+            put(child_prop, child_data if defn.get("is_list") else (child_data[0] if child_data else None))
+        elif children:
+            raise ValueError(f"{node_id} cannot store child nodes")
         return data
+
+    @staticmethod
+    def child_keys(node_id, defn):
+        if node_id in ("PrimaryTargetFilter", "SecondaryTargetFilter"):
+            return ("Query", "AdditionalTargetQuery")
+        if node_id == "QueryEntityCondition":
+            return ("Finder", "Query")
+        return (defn["child_prop"],) if defn.get("child_prop") else ()
 
     @staticmethod
     def extract_build_data(node_id, cdata, defn):
@@ -190,41 +204,18 @@ class LogicNodeAdapter:
 
     @staticmethod
     def to_snapshot_dict(node_id, item, parse_dict_func):
-        if node_id == "QueryEntityCondition":
-            finder_data, query_data = None, None
-            for i in range(item.childCount()):
-                child = item.child(i)
-                child_id = child.data(0, Qt.UserRole)
-                if child_id == "FinderPlaceholder" and child.childCount() > 0:
-                    finder_data = parse_dict_func(child.child(0))
-                elif child_id == "QueryPlaceholder" and child.childCount() > 0:
-                    query_data = parse_dict_func(child.child(0))
-            return {
-                "node_id": node_id,
-                "params": copy.deepcopy(item.data(1, Qt.UserRole)) if item.data(1, Qt.UserRole) else {},
-                "disabled": item.data(2, Qt.UserRole) or False,
-                "finder": finder_data, "query": query_data
-            }
-
-        if node_id == "EffectValueDescriptor":
-            params = copy.deepcopy(item.data(1, Qt.UserRole)) if item.data(1, Qt.UserRole) else {}
-            mapping_type = params.get("MappingType", "DamageToHeal")
-            dest_to_source_map = {"HealAmount": "DamageAmount"} if mapping_type == "DamageToHeal" else {"DamageAmount": "HealAmount"}
-            return {
-                "node_id": node_id, "params": {"DestToSourceMap": dest_to_source_map},
-                "disabled": item.data(2, Qt.UserRole) or False, "children": []
-            }
-
         return {
             "node_id": node_id,
-            "params": copy.deepcopy(item.data(1, Qt.UserRole)) if item.data(1, Qt.UserRole) else {},
+            "params": copy.deepcopy(item.params),
+            "envelope": copy.deepcopy(item.envelope),
+            "child_defaults": copy.deepcopy(item.child_defaults),
             "disabled": item.data(2, Qt.UserRole) or False,
             "children": [parse_dict_func(item.child(i)) for i in range(item.childCount())]
         }
 
     @staticmethod
     def restore_snapshot_children(node_id, child_item, data_dict, restore_func):
-        if node_id == "QueryEntityCondition":
+        if node_id == "QueryEntityCondition" and "children" not in data_dict:
             finder_item = LogicNodeItem(child_item, "FinderPlaceholder", {}, False)
             if data_dict.get("finder"):
                 restore_func(finder_item, data_dict["finder"])
@@ -639,8 +630,7 @@ class PanelLogic(QWidget):
             # 同步到卡牌 model（不写历史快照）
             state = self.tab_states.get(tree)
             if state and state.get("type") == "card":
-                if self.model is not None:
-                    self.model.logic_entities = self._parse_tree_to_entities(tree)
+                self._loading = False
                 self.data_changed.emit()
             elif state and state.get("type") == "preset":
                 self._auto_save_preset(tree, state.get("preset_name"))
@@ -818,7 +808,7 @@ class PanelLogic(QWidget):
         return cat in allowed or child_node_id in allowed
 
     def replace_node(self, item, new_node_id):
-        old_params = item.data(1, Qt.UserRole)
+        old_params = item.params
         new_defn = logic_library.NODE_DEF[new_node_id]
         new_params = copy.deepcopy(new_defn.get("default_data", {}))
         for k, v in old_params.items():
@@ -826,7 +816,9 @@ class PanelLogic(QWidget):
                 new_params[k] = v
         
         item.setData(0, Qt.UserRole, new_node_id)
-        item.setData(1, Qt.UserRole, new_params)
+        item.params = new_params
+        item.envelope = {}
+        item.child_defaults = {}
         item.refresh_text()
         
         self.inspector.load_node(item)
@@ -942,22 +934,24 @@ class PanelLogic(QWidget):
                 
             # 未知组件原样导出
             if node_id == "RawUnknownComponent":
-                params = item.data(1, Qt.UserRole) or {}
+                if item.envelope:
+                    return copy.deepcopy(item.envelope["raw"])
+                params = item.params
                 raw_type = params.get("_raw_type", "")
                 raw_data = params.get("_raw_data", {})
                 if not raw_type:
-                    return None
+                    raise ValueError("Missing raw component type")
                 return {"$type": raw_type, "$data": copy.deepcopy(raw_data)}
 
             defn = logic_library.NODE_DEF.get(node_id)
             if not defn:
-                return None
+                raise ValueError(f"Unsupported logic node {node_id}")
 
             data = LogicNodeAdapter.to_entity_data(node_id, item, parse_node, defn)
             type_str = defn["type"]
             if "EngineLib" not in type_str:
                 type_str = f"{type_str}, EngineLib, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null"
-            return {"$type": type_str, "$data": data}
+            return {"$type": type_str, **copy.deepcopy(item.envelope), "$data": data}
             
         for i in range(root.childCount()):
             top_item = root.child(i)
@@ -965,8 +959,9 @@ class PanelLogic(QWidget):
                 continue
             
             if top_item.data(0, Qt.UserRole) == "AbilityGroup":
-                components = [res for j in range(top_item.childCount()) if (res := parse_node(top_item.child(j)))]
-                logic_entities.append({"components": components})
+                components = [parse_node(top_item.child(j)) for j in range(top_item.childCount())
+                              if not top_item.child(j).data(2, Qt.UserRole)]
+                logic_entities.append({**copy.deepcopy(top_item.envelope), "components": components})
             else:
                 res = parse_node(top_item)
                 if res:
@@ -978,8 +973,8 @@ class PanelLogic(QWidget):
         tree = self.get_current_tree()
         if not tree:
             return
-        entities = self._parse_tree_to_entities(tree)
         try:
+            entities = self._parse_tree_to_entities(tree)
             self.desc_preview.setText(translate_entities_to_text(entities))
         except Exception as e:
             self.desc_preview.setText(i18n.t("logic.translate_fail", err=e))
@@ -995,44 +990,48 @@ class PanelLogic(QWidget):
 
                 for entity in (model.logic_entities or []):
                     group_item = LogicNodeItem(self.card_tree, "AbilityGroup", {}, False)
+                    group_item.envelope = {k: copy.deepcopy(v) for k, v in entity.items() if k != "components"}
                     for comp_dict in entity.get("components", []):
                         self._build_tree_node(group_item, comp_dict)
                 self.card_tree.expandAll()
 
+            if not same_json(self._parse_tree_to_entities(self.card_tree), model.logic_entities or []):
+                raise ValueError("Cannot represent this skill tree without changes")
             self.tab_states[self.card_tree]['history'].clear()
             self.tab_states[self.card_tree]['history'].save_snapshot()
 
             if self.get_current_tree() == self.card_tree:
                 self._update_desc_preview()
 
-        except Exception as e:
-            print(f"PanelLogic 解析异常: {e}")
         finally:
             self._loading = False
 
     def sync_to_model(self, model):
         if getattr(self, "_loading", False):
             return
-        model.logic_entities = self._parse_tree_to_entities(self.card_tree)
+        entities = self._parse_tree_to_entities(self.card_tree)
+        if not same_json(entities, model.logic_entities or []):
+            model.logic_entities = entities
 
     def _build_tree_node(self, parent_item, comp_dict):
-        full_type = comp_dict.get("$type", "")
-        cdata = comp_dict.get("$data", {}) or {}
-
-        node_id = logic_library.resolve_node_id_from_type(full_type, cdata)
-
-        # 未知类型：保留原始 JSON，避免导入时静默丢节点
-        if not node_id or node_id not in logic_library.NODE_DEF:
-            raw_params = {
-                "_raw_type": full_type,
-                "_raw_data": copy.deepcopy(cdata),
-            }
-            LogicNodeItem(parent_item, "RawUnknownComponent", raw_params, False)
+        full_type = comp_dict.get("$type", "") if isinstance(comp_dict, dict) else ""
+        cdata = comp_dict.get("$data") if isinstance(comp_dict, dict) else None
+        node_id = None
+        if (isinstance(full_type, str) and isinstance(cdata, dict)
+                and full_type.startswith(("PvZCards.Engine.Components.", "PvZCards.Engine.Queries."))):
+            node_id = logic_library.resolve_node_id_from_type(full_type, cdata)
+        defn = logic_library.NODE_DEF.get(node_id)
+        if not defn or defn.get("category") == "Virtual":
+            child = LogicNodeItem(parent_item, "RawUnknownComponent", {"_raw_type": str(full_type)})
+            child.envelope = {"raw": copy.deepcopy(comp_dict)}
             return
 
-        defn = logic_library.NODE_DEF[node_id]
         params, children = LogicNodeAdapter.extract_build_data(node_id, cdata, defn)
-        child = LogicNodeItem(parent_item, node_id, params, False)
+        child = LogicNodeItem(parent_item, node_id, params)
+        child.envelope = {k: copy.deepcopy(v) for k, v in comp_dict.items() if k != "$data"}
+        for key in LogicNodeAdapter.child_keys(node_id, defn):
+            if not cdata.get(key):
+                child.child_defaults[key] = {key: cdata[key]} if key in cdata else {}
         LogicNodeAdapter.build_special_children(child, children, self._build_tree_node)
 
     def _parse_node_to_dict(self, item):
@@ -1045,4 +1044,6 @@ class PanelLogic(QWidget):
         is_disabled = data_dict.get("disabled", False)
         
         child = LogicNodeItem(parent_item, node_id, params, is_disabled)
+        child.envelope = copy.deepcopy(data_dict.get("envelope", {}))
+        child.child_defaults = copy.deepcopy(data_dict.get("child_defaults", {}))
         LogicNodeAdapter.restore_snapshot_children(node_id, child, data_dict, self._restore_node_dict)

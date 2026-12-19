@@ -1,5 +1,4 @@
 # ui/tab_tags.py
-import re
 from PySide6.QtWidgets import (QWidget, QVBoxLayout, QGroupBox, QLineEdit,
                                QListWidget, QListWidgetItem, QPushButton, QCheckBox)
 from PySide6.QtCore import Qt, Signal
@@ -71,18 +70,9 @@ class TabTags(QWidget):
         self.btn_load_saved.setText(i18n.t("tags.load_lib"))
         self.btn_save_local.setText(i18n.t("tags.save_lib"))
 
-    def _get_raw_text(self, text):
-        return re.sub(r'^\d+\.\s*', '', text)
-
-    def _renumber_list(self, list_widget):
-        list_widget.blockSignals(True)
-        for i in range(list_widget.count()):
-            item = list_widget.item(i)
-            raw_text = self._get_raw_text(item.text())
-            item.setText(f"{i + 1}. {raw_text}")
-        list_widget.blockSignals(False)
-
     def create_editable_item(self, text):
+        if not isinstance(text, str):
+            raise ValueError("Expected a text tag")
         item = QListWidgetItem(text)
         item.setFlags(item.flags() | Qt.ItemIsEditable)
         return item
@@ -98,8 +88,6 @@ class TabTags(QWidget):
             self.logic_tag_input.clear()
             if self.sync_tags_cb.isChecked():
                 self.display_tag_list.addItem(self.create_editable_item(text))
-            self._renumber_list(self.logic_tag_list)
-            self._renumber_list(self.display_tag_list)
             self._emit_changed()
 
     def add_display_tag(self):
@@ -107,27 +95,23 @@ class TabTags(QWidget):
         if text:
             self.display_tag_list.addItem(self.create_editable_item(text))
             self.display_tag_input.clear()
-            self._renumber_list(self.display_tag_list)
             self._emit_changed()
 
     def on_logic_tag_changed(self, item):
         if self._loading:
             return
-        self._renumber_list(self.logic_tag_list)
         if self.sync_tags_cb.isChecked():
             self.display_tag_list.blockSignals(True)
             self.display_tag_list.clear()
             for i in range(self.logic_tag_list.count()):
-                raw = self._get_raw_text(self.logic_tag_list.item(i).text())
+                raw = self.logic_tag_list.item(i).text()
                 self.display_tag_list.addItem(self.create_editable_item(raw))
-            self._renumber_list(self.display_tag_list)
             self.display_tag_list.blockSignals(False)
         self._emit_changed()
 
     def on_display_tag_changed(self, item):
         if self._loading:
             return
-        self._renumber_list(self.display_tag_list)
         self._emit_changed()
 
     def delete_selected_tag(self):
@@ -135,15 +119,9 @@ class TabTags(QWidget):
             row = self.logic_tag_list.row(item)
             self.logic_tag_list.takeItem(row)
             if self.sync_tags_cb.isChecked():
-                raw_text = self._get_raw_text(item.text())
-                for i in range(self.display_tag_list.count()):
-                    if self._get_raw_text(self.display_tag_list.item(i).text()) == raw_text:
-                        self.display_tag_list.takeItem(i)
-                        break
+                self.display_tag_list.takeItem(row)
         for item in self.display_tag_list.selectedItems():
             self.display_tag_list.takeItem(self.display_tag_list.row(item))
-        self._renumber_list(self.logic_tag_list)
-        self._renumber_list(self.display_tag_list)
         self._emit_changed()
 
     def on_sync_tags_toggled(self, state):
@@ -154,9 +132,8 @@ class TabTags(QWidget):
         if is_sync:
             self.display_tag_list.clear()
             for i in range(self.logic_tag_list.count()):
-                raw_text = self._get_raw_text(self.logic_tag_list.item(i).text())
+                raw_text = self.logic_tag_list.item(i).text()
                 self.display_tag_list.addItem(self.create_editable_item(raw_text))
-            self._renumber_list(self.display_tag_list)
         self._emit_changed()
 
     def load_saved_tags(self):
@@ -165,14 +142,12 @@ class TabTags(QWidget):
             self.logic_tag_list.addItem(self.create_editable_item(tag))
         for tag in config.SAVED_DISPLAY_TAGS:
             self.display_tag_list.addItem(self.create_editable_item(tag))
-        self._renumber_list(self.logic_tag_list)
-        self._renumber_list(self.display_tag_list)
         self._emit_changed()
 
     def save_tags_local(self):
-        logic = [self._get_raw_text(self.logic_tag_list.item(i).text())
+        logic = [self.logic_tag_list.item(i).text()
                  for i in range(self.logic_tag_list.count())]
-        display = [self._get_raw_text(self.display_tag_list.item(i).text())
+        display = [self.display_tag_list.item(i).text()
                    for i in range(self.display_tag_list.count())]
         config.save_tags_to_local(logic, display)
 
@@ -180,11 +155,11 @@ class TabTags(QWidget):
         if self._loading:
             return
         model.logic_tags = [
-            self._get_raw_text(self.logic_tag_list.item(i).text())
+            self.logic_tag_list.item(i).text()
             for i in range(self.logic_tag_list.count())
         ]
         model.display_tags = [
-            self._get_raw_text(self.display_tag_list.item(i).text())
+            self.display_tag_list.item(i).text()
             for i in range(self.display_tag_list.count())
         ]
 
@@ -207,7 +182,5 @@ class TabTags(QWidget):
                 self.display_tag_list.clear()
                 for tag in display:
                     self.display_tag_list.addItem(self.create_editable_item(tag))
-                self._renumber_list(self.logic_tag_list)
-                self._renumber_list(self.display_tag_list)
         finally:
             self._loading = False

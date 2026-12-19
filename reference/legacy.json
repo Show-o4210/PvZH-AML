@@ -1,0 +1,13 @@
+{
+  "aliases": {},
+  "chapters": {
+    "04.贴图简单修改": "assets.bundle.references",
+    "05.贴图中级修改": "assets.bundle.references",
+    "06.动画修改": "animation.clip.curve",
+    "13.贴图资源拼接": "assets.sprite.pivot",
+    "14.动画资源提取": "animation.render.order"
+  },
+  "archive": [
+    "历史教程"
+  ]
+}

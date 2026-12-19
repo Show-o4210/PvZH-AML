@@ -1,5 +1,7 @@
 # 02. 卡牌数据说明 (card_data)
 
+> **旧版参考**　前四篇曾混用组件类型、攻血字段与种族映射。桌面编辑器请先看[局部编辑与往返验证](../../knowledge/cards/roundtrip.md)和[工程保护](../../guides/tool-safety.md)。其余历史模板仍需对照目标卡表。
+
 本章节深入解析《植物大战僵尸：英雄》（PVZH）核心数据包 `cards/card_data_X` 中保存的卡牌 JSON 数据结构、属性组件、技能逻辑树机制以及相关的开发维护指南。
 
 > 版本核对（2026-10-11）：以下人类教程和模板提供机制导航。实际导入前以用户原包完整类型、字段和枚举为准；例如本次原包是Teamup、Armor、Untrickable组件，不加Component后缀。Agent精确增量流程见 [基础示例](../08-basic-mod-walkthrough.md)，完整类型串陷阱见 [06章](../../agents/06-large-card-remix.md)。
@@ -12,7 +14,7 @@
 | :---: | :--- | :--- |
 | **01** | [01. 基础属性与元数据](01.基础属性与元数据.md) | 包含 GUID、baseId、阵营/职业 (faction/color)、稀有度 (rarity)、费用与基础攻防、Subtypes（类别标签）、Tags（UI标签）及 Affinities（关联权重）等。 |
 | **02** | [02. 底层 JSON 组件结构](02.底层JSON组件结构.md) | 详解 `entity.components` 数组机制、核心属性组件（Card, SunCost, Attack, Health, Rarity）、常见独立能力组件（Teamup, Armor, Untrickable, Strikethrough 等）及 Counters 计数器结构。 |
-| **03** | [03. 技能逻辑树与 EffectEntities](03.技能逻辑树与EffectEntities.md) | 详解 `EffectEntitiesDescriptor` 节点树、Triggers（触发器）、Filters（过滤器）、Targets（目标选择器）、Effects（效果节点）以及双轨/赋予型能力（GrantedTriggeredAbility）。 |
+| **03** | [03. 技能逻辑树与 EffectEntities](03.技能逻辑树与EffectEntities.md) | 详解 `EffectEntitiesDescriptor` 节点树、Triggers（触发器）、Filters（过滤器）、Targets（目标选择器）、Effects（效果节点）以及双轨/赋予型能力（GrantedTriggeredAbilities）。 |
 | **04** | [04. Card-Editor 与 JSON 映射指南](04.Card-Editor与JSON映射指南.md) | 结合社区工具 `PVZH-Card-Editor` 的架构设计，讲解图形化编辑器 `.phantom` 工程格式与游戏原生 JSON 数据之间的转换规范与校验注意要点。 |
 | **05** | [05. 手动修改最佳实践与新建卡牌指南](05.手动修改最佳实践与新建卡牌指南.md) | 从当前原包克隆；同步内外GUID，区分共享美术/文字、独立身份和收藏登记，结合第23章的资源映射实战。 |
 | **06** | [06. 技能效果 JSON 复制模板 (Effects)](06.技能效果JSON复制模板.md) | **纯代码模板库 (一)**：整理 Buff 增益/减益、关键字特质赋予、伤害/消灭/弹回/治疗及抽卡/费用/召唤纯净 JSON 复制模板。 |

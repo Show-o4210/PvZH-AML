@@ -1,102 +1,194 @@
-# project_manager.py
-import os
+"""Read .phantom files without changing them. Commit one checked revision at a time."""
+import copy
 import json
-from PySide6.QtCore import QSettings
-import config
+import os
+from pathlib import Path
+import re
+import tempfile
+
+
+def _unique(pairs):
+    obj = {}
+    for key, value in pairs:
+        if key in obj:
+            raise ValueError(f"Duplicate key: {key}")
+        obj[key] = value
+    return obj
+
+
+def _guid(value):
+    key = str(value)
+    if not re.fullmatch(r"[1-9][0-9]{0,9}", key) or int(key) > 2147483647:
+        raise ValueError("Invalid card GUID")
+    return key
+
+
+def _parse(content):
+    raw = json.loads(content.decode("utf-8-sig"), object_pairs_hook=_unique)
+    if not isinstance(raw, dict):
+        raise ValueError("Expected a project object")
+    cards = raw.get("cards", raw)
+    if not isinstance(cards, dict):
+        raise ValueError("Expected a card map")
+    for key, card in cards.items():
+        _guid(key)
+        if not isinstance(card, dict):
+            raise ValueError("Expected a card object")
+        # Older projects may omit the identity component. Never rebind one silently.
+        identities = [c["$data"]["Guid"] for c in card.get("entity", {}).get("components", [])
+                      if c.get("$type", "").split(",")[0].split(".")[-1] == "Card"]
+        if identities and (len(identities) != 1 or _guid(identities[0]) != key):
+            raise ValueError("Inconsistent card identity")
+    return cards, raw if "cards" in raw else None
+
+
+def _publish(path, content, expected):
+    """Stage beside the destination. Only an explicitly loaded revision can be replaced."""
+    file = tempfile.NamedTemporaryFile(dir=path.parent, suffix=".tmp", delete=False)
+    temp = Path(file.name)
+    try:
+        with file:
+            file.write(content)
+            file.flush()
+            os.fsync(file.fileno())
+        check = temp.read_bytes()
+        if check != content:
+            raise OSError("Incomplete project write")
+        result = _parse(check)
+        if expected is None:
+            # On Windows rename refuses existing targets. Unix rename would overwrite.
+            if os.name == "nt":
+                os.rename(temp, path)
+            else:
+                os.link(temp, path)
+        else:
+            if path.is_symlink() or not path.is_file() or path.read_bytes() != expected:
+                raise FileExistsError("Project changed outside the editor")
+            os.replace(temp, path)
+        return result
+    finally:
+        try:
+            temp.unlink(missing_ok=True)
+        except OSError as exc:
+            print(f"Could not remove temporary project: {exc}")
 
 
 class ProjectManager:
-    """幻影引擎 - 全局工程管理器"""
-
-    def __init__(self):
-        self.projects_dir = config.PROJECTS_DIR
-        os.makedirs(self.projects_dir, exist_ok=True)
-
+    def __init__(self, projects_dir=None, settings=None):
+        if projects_dir is None:
+            import config
+            projects_dir = config.PROJECTS_DIR
+        if settings is None:
+            from PySide6.QtCore import QSettings
+            settings = QSettings("ModdingTool", "PhantomEngine_Project")
+        self.settings = settings
+        self.projects_dir = Path(projects_dir).absolute()
+        self.projects_dir.mkdir(parents=True, exist_ok=True)
+        self._root = self.projects_dir.resolve(strict=True)
         self.current_project_name = None
-        self.project_cards = {}  # 结构: { "GUID(str)": {card_data_dict} }
-        self.settings = QSettings("ModdingTool", "PhantomEngine_Project")
-
+        self.project_cards = {}
+        self._wrapper = self._snapshot = None
+        self.last_error = None
         self.auto_load_last_project()
 
-    @staticmethod
-    def _norm_guid(guid) -> str:
-        return str(guid)
+    def _path(self, name):
+        if (not isinstance(name, str) or not name.strip() or name.endswith((" ", "."))
+                or re.search(r'[<>:"/\\|?*\x00-\x1f]', name)
+                or re.fullmatch(r"CON|PRN|AUX|NUL|CONIN\$|CONOUT\$|(?:COM|LPT)[0-9¹²³]",
+                                name.split(".")[0].rstrip(), re.I)):
+            raise ValueError("Invalid project name")
+        path = self.projects_dir / (name + ".phantom")
+        if (path.is_symlink() or path.parent.resolve(strict=True) != self._root
+                or path.resolve().parent != self._root):
+            raise ValueError("Unsafe project path")
+        return path
 
     def auto_load_last_project(self):
-        last_proj = self.settings.value("last_project", "")
-        if last_proj and self.load_project(last_proj):
-            return True
-        return False
+        last = self.settings.value("last_project", "")
+        return bool(last) and self.load_project(last)
 
     def get_all_projects(self):
-        """扫描 projects 目录下的所有 .phantom 工程"""
-        projects = []
-        if not os.path.isdir(self.projects_dir):
-            return projects
-        for file in os.listdir(self.projects_dir):
-            if file.endswith(".phantom"):
-                projects.append(file[:-8])
-        return sorted(projects)
+        return sorted(p.name[:-8] for p in self.projects_dir.glob("*.phantom")
+                      if p.is_file() and not p.is_symlink())
 
-    def create_project(self, name):
-        """新建一个空白工程"""
+    def _accept(self, name, parsed, content):
         self.current_project_name = name
-        self.project_cards = {}
-        self.settings.setValue("last_project", name)
-        self.save_current_project()
+        self.project_cards, self._wrapper = parsed
+        self._snapshot = content
+        self.last_error = None
         return True
 
-    def load_project(self, name):
-        """读取工程文件到内存"""
-        filepath = os.path.join(self.projects_dir, f"{name}.phantom")
-        if not os.path.exists(filepath):
-            return False
-
+    def _remember(self, name):
         try:
-            with open(filepath, 'r', encoding='utf-8') as f:
-                raw = json.load(f)
-            # 兼容未来版本包装格式
-            if isinstance(raw, dict) and "cards" in raw and isinstance(raw["cards"], dict):
-                self.project_cards = {self._norm_guid(k): v for k, v in raw["cards"].items()}
-            else:
-                self.project_cards = {self._norm_guid(k): v for k, v in raw.items()}
-            self.current_project_name = name
             self.settings.setValue("last_project", name)
-            return True
-        except Exception as e:
-            print(f"读取工程失败: {e}")
-            return False
+        except Exception as exc:
+            print(f"Could not remember project: {exc}")
+
+    def _fail(self, key, exc):
+        self.last_error = key
+        print(f"{key}: {exc}")
+        return False
+
+    def create_project(self, name):
+        try:
+            path = self._path(name)
+            if path.exists():
+                raise FileExistsError(name)
+            parsed = _publish(path, b"{}", None)
+        except Exception as exc:
+            return self._fail("proj.create_fail", exc)
+        self._remember(name)
+        return self._accept(name, parsed, b"{}")
+
+    def load_project(self, name):
+        try:
+            path = self._path(name)
+            if not path.is_file():
+                raise FileNotFoundError(name)
+            content = path.read_bytes()
+            parsed = _parse(content)
+        except Exception as exc:
+            return self._fail("proj.load_fail", exc)
+        self._remember(name)
+        return self._accept(name, parsed, content)
+
+    def _commit(self, cards):
+        try:
+            path = self._path(self.current_project_name)
+            if self._snapshot is None:
+                raise ValueError("No project loaded")
+            raw = {**self._wrapper, "cards": cards} if self._wrapper is not None else cards
+            content = json.dumps(raw, indent=4, ensure_ascii=False, allow_nan=False).encode("utf-8")
+            parsed = _publish(path, content, self._snapshot)
+        except FileExistsError as exc:
+            return self._fail("proj.changed", exc)
+        except Exception as exc:
+            return self._fail("dlg.save_fail_body", exc)
+        return self._accept(self.current_project_name, parsed, content)
 
     def save_current_project(self):
-        """将内存中的所有卡牌落盘保存到 .phantom 文件"""
-        if not self.current_project_name:
-            return False
+        return self._commit(self.project_cards)
 
-        filepath = os.path.join(self.projects_dir, f"{self.current_project_name}.phantom")
+    def add_or_update_card(self, card_model, original_guid=None):
+        """Only a card loaded from this project's roster may replace an existing key."""
         try:
-            os.makedirs(self.projects_dir, exist_ok=True)
-            with open(filepath, 'w', encoding='utf-8') as f:
-                json.dump(self.project_cards, f, indent=4, ensure_ascii=False)
-            return True
-        except Exception as e:
-            print(f"保存工程失败: {e}")
-            return False
-
-    def add_or_update_card(self, card_model):
-        """从工作台把卡牌保存进工程清单"""
-        if not self.current_project_name:
-            return False
-
-        card_dict = card_model.generate_json_dict()
-        guid_str = self._norm_guid(card_model.guid)
-        self.project_cards[guid_str] = card_dict[guid_str]
-        return self.save_current_project()
+            new = _guid(card_model.guid)
+            old = None if original_guid is None else _guid(original_guid)
+            if old is not None and old not in self.project_cards:
+                raise ValueError("Missing original GUID")
+            if new != old and new in self.project_cards:
+                return self._fail("proj.guid_conflict", new)
+            candidate = self.project_cards.copy()
+            if old is not None and old != new:
+                del candidate[old]
+            candidate[new] = copy.deepcopy(card_model.generate_json_dict()[new])
+        except Exception as exc:
+            return self._fail("dlg.save_fail_body", exc)
+        return self._commit(candidate)
 
     def delete_card(self, guid):
-        """从工程中删除某张卡的修改（guid 可为 int 或 str）"""
-        guid_str = self._norm_guid(guid)
-        if guid_str in self.project_cards:
-            del self.project_cards[guid_str]
-            self.save_current_project()
-            return True
-        return False
+        candidate = self.project_cards.copy()
+        if str(guid) not in candidate:
+            return self._fail("dlg.save_fail_body", "Missing GUID")
+        del candidate[str(guid)]
+        return self._commit(candidate)

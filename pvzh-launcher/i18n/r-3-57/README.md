@@ -27,7 +27,7 @@
 1. 在表中打开中、英或中、越两个文件，用相同的键找原文。例如 `editor.text.template.summon` 的中文为 `由{0}召唤`，这里的 `{0}` 会替换成卡名。
 2. 只改目标语言的值。举例，英语可以写成 `"editor.text.template.summon": "Summoned by {0}"`。保留占位符的编号和次数。词序可以按目标语言调整。
 3. 保持 UTF-8 JSON 有效。保留标记 `[teamup]`、`[+1a]`、`[+1h]`，以及原有的大小写、前后空格和换行。JSON 源文件中的 `\n` 表示实际换行，`\\n` 解码后是游戏文案使用的反斜杠和 n。牌组分享头 `PVZH1` 须保持大写。
-4. 提交 Pull Request，或在 [Issue](https://github.com/Show-o4210/PvZH-AML/issues/new) 中附上语言、相对路径、键、建议译文和出现位置。
+4. 提交 Pull Request，或在 [Issue](https://github.com/Show-o4210/PvZH-AML/issues/new) 中附上语言、相对路径、键、建议译文和出现位置。可用[手机操作示例](../../../Library-docs/24.启动器工作台与手机编辑/09.卡牌文本与自定义蓝字.md)核对语境。
 
 ## 词表范围
 

@@ -1,14 +1,20 @@
 # PvZ Heroes Advanced Modding Library
 
-[English](README.md) | [简体中文](README_zh_CN.md) | Tiếng Việt 
+[English](README.md) | [简体中文](README_zh_CN.md) | Tiếng Việt
 
 PvZ Heroes Advanced Modding Library (Thư viện Modding Nâng cao PvZ Heroes) là kho tư liệu, công cụ và kinh nghiệm dành cho các nhà phát triển mod của **Plants vs. Zombies Heroes (PVZH)**.
 
+**[Bản đồ Library 2.0](MAP.md)** · [Thay đổi trong bản 2.0](CHANGELOG.md) · [Bảo toàn dữ liệu thẻ](knowledge/cards/roundtrip.md) · [Đóng gói lại ngân hàng âm thanh](knowledge/audio/repack.md)
+
+Mỗi [chủ đề](reference/topics.json) có mã định danh, phạm vi và bằng chứng riêng. Kiểm thử trên máy tính chưa xác nhận hiệu ứng trong trận đấu hoặc việc phát âm thanh trong trò chơi. Xem [hướng dẫn kiểm thử](agents/knowledge.md), [lưu ý khi dùng công cụ](guides/tool-safety.md) và [bảo vệ dữ liệu lưu](guides/save-safety.md).
+
+Các chủ đề bằng tiếng Trung gồm [ghép Sprite](guides/graphics/sprites.md), [hoạt ảnh](guides/graphics/animation.md), [hình ảnh trong bộ sưu tập](knowledge/assets/references.md#collection), [mô tả thẻ và chú giải](knowledge/cards/text.md), [kiểm tra bản dịch trên giao diện](knowledge/localization/display.md) và [khởi động ngoại tuyến](knowledge/saves/offline.md).
+
 [Các bộ dữ liệu bản địa hóa](pvzh-launcher/README.md) được lưu theo phiên bản và gồm tiếng Trung giản thể, tiếng Anh và tiếng Việt, trong đó có các bản tiếng Việt đã được rà soát. Các hướng dẫn về tính năng và khắc phục sự cố ghi rõ phạm vi kiểm thử của từng phiên bản. Kho này tập hợp các hướng dẫn bằng tiếng Trung, công cụ công khai và bằng chứng đã được chọn lọc. Các đường dẫn được đánh dấu là “không gian làm việc” (工作区) dùng để truy lại hồ sơ bàn giao trong không gian làm việc đầy đủ.
 
-[Lịch sử cập nhật đến v6 (tiếng Anh)](pvzh-launcher/releases/v6/changelog-en.json) · [Tiến độ bản thử nghiệm R3-54 RC1](Library-docs/24.启动器工作台与手机编辑/05.当前版本能力.md#r3-54-development) · [Chơi ngoại tuyến và tài khoản cục bộ](Library-docs/27.离线游玩与本地账号/游玩指南.md)
+[Lịch sử cập nhật đến v6 (tiếng Anh)](pvzh-launcher/releases/v6/changelog-en.json) · [Tiến độ bản thử nghiệm R3-57 RC1](Library-docs/24.启动器工作台与手机编辑/05.当前版本能力.md#r3-57-development) · [Chơi ngoại tuyến và tài khoản cục bộ](Library-docs/27.离线游玩与本地账号/游玩指南.md)
 
-[Đóng góp bản dịch](pvzh-launcher/i18n/r-3-57/README.md)
+[Văn bản thẻ và từ khóa tùy chỉnh (tiếng Trung)](Library-docs/24.启动器工作台与手机编辑/09.卡牌文本与自定义蓝字.md) · [Đóng góp bản dịch](pvzh-launcher/i18n/r-3-57/README.md)
 
 > **Lưu ý về ngôn ngữ:** README này là hướng dẫn bằng tiếng Việt cho kho mã. Phần lớn tài liệu hiện được viết bằng tiếng Trung; các liên kết bên dưới dẫn đến tài liệu gốc, trừ khi có ghi rõ bản dịch.
 
@@ -22,7 +28,7 @@ PvZ Heroes Advanced Modding Library (Thư viện Modding Nâng cao PvZ Heroes) l
 | Tạo thẻ, chỉnh sửa hình ảnh, dùng AI và quản lý tài nguyên trên điện thoại | [Chương 24](Library-docs/24.启动器工作台与手机编辑/README.md) |
 | Tìm hiểu dự án trình khởi chạy hoặc tham gia dịch giao diện | [Trình khởi chạy PVZH](pvzh-launcher/README.md) |
 | Tạo mod lần đầu | [Lời mở đầu](Library-docs/前言.md) → [Bộ công cụ](Library-docs/01.工具链介绍/README.md) → [Ví dụ cơ bản độc lập](Library-docs/08-basic-mod-walkthrough.md) |
-| Thực hiện nhiệm vụ với vai trò Agent | [Quy tắc dành cho Agent](AGENTS.md) → [Hướng dẫn chọn tài liệu theo nhiệm vụ](agents/README.md) |
+| Thực hiện nhiệm vụ với vai trò Agent | [Quy tắc dành cho Agent](AGENTS.md) → [Hướng dẫn chọn tài liệu theo nhiệm vụ](MAP.md) |
 | Tra cứu dữ liệu thẻ, màn chơi hoặc bản địa hóa của trò chơi gốc | [Dữ liệu thẻ](Library-docs/02.卡牌数据说明/README.md) · [Mục lục màn chơi](Library-docs/09.关卡修改/INDEX.md) · [Bản địa hóa](Library-docs/03.本地化说明/README.md) |
 | Tra cứu giấy phép, tác giả và nguồn nhập tài liệu | [Mục lục giấy phép](LICENSES.md) · [Điều khoản sử dụng](许可与使用条款.md) · [Lịch sử chuyển vào kho](MIGRATION.md) |
 
@@ -44,9 +50,9 @@ Mỗi công cụ có các phụ thuộc, đầu vào, đầu ra và giấy phép
 
 ## Hướng dẫn và tài liệu tham khảo
 
-- [Mục lục hướng dẫn Library-docs](Library-docs/README.md) tập hợp các chương 00–24, ví dụ nhập môn và hướng dẫn cũ.
+- [Mục lục hướng dẫn Library-docs](Library-docs/README.md) tập hợp các chương 00–27, ví dụ nhập môn và hướng dẫn cũ.
 - [Tài nguyên](资源/) tập hợp các chỉ mục dữ liệu, tư liệu thực hành và ghi chú tham khảo cũ.
-- [Hướng dẫn làm việc cho Agent](agents/README.md) cung cấp cách chọn tài liệu theo nhiệm vụ, kiểm thử ngữ nghĩa và giới hạn của phạm vi kiểm chứng.
+- [Hướng dẫn làm việc cho Agent](MAP.md) cung cấp cách chọn tài liệu theo nhiệm vụ, kiểm thử ngữ nghĩa và giới hạn của phạm vi kiểm chứng.
 
 ## Hướng dẫn sử dụng
 

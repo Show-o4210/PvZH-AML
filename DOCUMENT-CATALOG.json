@@ -1,9 +1,7 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-12",
-  "generated_utc": "2026-12-12T15:35:31.338682+00:00",
   "product_context": {
-    "scope": "Public documentation through v6 and R3-54 RC1. The maintained revision window describes the five latest development numbers in this snapshot.",
+    "scope": "Public documentation through v6 and R3-57 RC1. The maintained revision window describes the five latest development numbers in this snapshot. Historical catalog snapshot only. For Library 2.0 start at MAP.md.",
     "stable_v4": {
       "public_version": "v4",
       "internal_revision": "r-2-60",
@@ -20,11 +18,11 @@
     "internal_revision": "r-3-42",
     "candidate": "RC2",
     "maintained_revision_window": [
-      "r-3-50",
-      "r-3-51",
-      "r-3-52",
       "r-3-53",
-      "r-3-54"
+      "r-3-54",
+      "r-3-55",
+      "r-3-56",
+      "r-3-57"
     ],
     "older_android_records": "historical knowledge and fault background, not current implementation or authority",
     "tutorial_index": "Library-docs/README.md",
@@ -97,14 +95,15 @@
       "apk_sha256": "ae418f274e8740351d0eb9411c1ad82fd6b3058426789320af9e428bf098fa9f"
     },
     "current_development_baseline": {
-      "internal_revision": "r-3-54",
+      "internal_revision": "r-3-57",
       "candidate": "RC1",
-      "baseline": "r-3-53 RC1",
+      "baseline": "r-3-56 RC2",
       "channel": "development",
-      "release_code": 100179,
+      "release_code": 100185,
       "official_manifest": 11066,
-      "entry": "Library-docs/24.启动器工作台与手机编辑/05.当前版本能力.md#r3-54-development",
-      "offline_guide": "Library-docs/27.离线游玩与本地账号/游玩指南.md"
+      "entry": "Library-docs/24.启动器工作台与手机编辑/05.当前版本能力.md#r3-57-development",
+      "offline_guide": "Library-docs/27.离线游玩与本地账号/游玩指南.md",
+      "card_text_guide": "Library-docs/24.启动器工作台与手机编辑/09.卡牌文本与自定义蓝字.md"
     },
     "stable_v6": {
       "public_version": "v6",
@@ -117,54 +116,27 @@
         "zh-CN": "pvzh-launcher/releases/v6/changelog-zh.json",
         "en-US": "pvzh-launcher/releases/v6/changelog-en.json"
       }
+    },
+    "launcher_localization_r_3_57": {
+      "internal_revision": "r-3-57",
+      "candidate": "RC1",
+      "baseline": "r-3-56 RC2",
+      "channel": "development",
+      "entry": "pvzh-launcher/i18n/r-3-57/README.md",
+      "catalogs": {
+        "zh-CN": "pvzh-launcher/i18n/r-3-57/zh-CN/",
+        "en-US": "pvzh-launcher/i18n/r-3-57/en-US/",
+        "vi-VN": "pvzh-launcher/i18n/r-3-57/vi-VN/"
+      },
+      "launcher_keys_per_locale": 6496,
+      "floating_tools_keys_per_locale": 417,
+      "floating_runtime_keys_per_locale": 412,
+      "floating_shared_launcher_keys_per_locale": 5,
+      "card_names_per_locale": 579,
+      "apk_sha256": "7ef3ace99ddad9268ad00e46673f330f11decea4bb8b64dbbb8436620b005491",
+      "proposed_keys_per_locale": 823,
+      "contribution_template": true
     }
-  },
-  "coverage": {
-    "eligible_markdown_count": 274,
-    "indexed_markdown_count": 274,
-    "missing": [],
-    "baseline_markdown_count": 248,
-    "previously_without_inbound_md_link_count": 15,
-    "previously_without_inbound_md_link": [
-      "AGENTS.md",
-      "agents/verification-2026-10-29-private-sync.md",
-      "mods/local-inventory/PLAN.md",
-      "mods/local-inventory/docs/architecture.md",
-      "mods/local-inventory/docs/patch_design.md",
-      "mods/local-inventory/docs/static_patch_points.md",
-      "mods/local-inventory/examples/demo_card/README.md",
-      "tools/natural-card-author/AGENTS.md",
-      "资源/旧参考/笔记/UUID-TEXTURE-AssetPathsManifest.md",
-      "资源/旧参考/笔记/frida经验.md",
-      "Library-docs/历史教程/PVZH-增加新资源办法 v2.md",
-      "Library-docs/历史教程/PVZH-增加新资源办法 注解.md",
-      "Library-docs/历史教程/Unity_2D_AssetBundle_Modding_Guide.md",
-      "Library-docs/历史教程/视频接入教程.md",
-      "资源/旧参考/笔记/旧/技能库统计.md"
-    ],
-    "previous_inbound_definition": "No inbound local Markdown/HTML link from another eligible MD; self links excluded. Not a claim that filenames were impossible to discover.",
-    "all_previous_no_inbound_paths_now_listed": true,
-    "follow_reparse_points": false,
-    "skipped_reparse_paths": [],
-    "excluded_directory_names": [
-      ".git",
-      ".mypy_cache",
-      ".pytest_cache",
-      ".venv",
-      "__pycache__",
-      "build",
-      "dependencies",
-      "deps",
-      "node_modules",
-      "private",
-      "site-packages",
-      "venv"
-    ],
-    "excluded_directories_observed": [
-      ".git",
-      "agents/examples/__pycache__",
-      "tools/natural-card-author/__pycache__"
-    ]
   },
   "scope_definitions": {
     "current_product": {
@@ -172,7 +144,7 @@
       "meaning": "分版本记录正式版和开发候选的能力、故障、操作入口及验收范围"
     },
     "recent_stage": {
-      "label": "近期阶段",
+      "label": "版本限定",
       "meaning": "分版本的功能、来源和界面参考，适用范围以各节为准"
     },
     "tool_contract": {
@@ -180,7 +152,7 @@
       "meaning": "所属公开工具的代码／schema／README合同，不能与Android产品互换"
     },
     "data_method": {
-      "label": "原版方法",
+      "label": "旧版方法",
       "meaning": "原版结构与制作方法；实际字段、版本、输入仍需核对"
     },
     "historical_reference": {
@@ -206,270 +178,82 @@
     "history": {
       "label": "项目历史",
       "meaning": "迁移／计划／变更历史，非新的执行指令"
+    },
+    "topic": {
+      "label": "正式知识",
+      "meaning": "以主题页所列状态、范围和证据为准"
+    },
+    "guide": {
+      "label": "操作指南",
+      "meaning": "按具体输入、工具和限制使用"
     }
   },
-  "groups": [
-    {
-      "id": "root",
-      "title": "导航、入门与许可",
-      "anchor": "root",
-      "count": 11
-    },
-    {
-      "id": "pvzh-launcher",
-      "title": "PVZH 启动器",
-      "anchor": "pvzh-launcher",
-      "count": 6
-    },
-    {
-      "id": "24.启动器工作台与手机编辑",
-      "title": "24.启动器工作台与手机编辑",
-      "anchor": "chapter-24",
-      "count": 9
-    },
-    {
-      "id": "25.游戏语言资源与双包分发",
-      "title": "25.游戏语言资源与双包分发",
-      "anchor": "chapter-25",
-      "count": 1
-    },
-    {
-      "id": "26.Unity整卡调色的依赖排查",
-      "title": "26.Unity整卡调色的依赖排查",
-      "anchor": "chapter-26",
-      "count": 2
-    },
-    {
-      "id": "27.离线游玩与本地账号",
-      "title": "27.离线游玩与本地账号",
-      "anchor": "chapter-27",
-      "count": 1
-    },
-    {
-      "id": "00.游戏介绍",
-      "title": "00.游戏介绍",
-      "anchor": "chapter-00",
-      "count": 1
-    },
-    {
-      "id": "01.工具链介绍",
-      "title": "01.工具链介绍",
-      "anchor": "chapter-01",
-      "count": 3
-    },
-    {
-      "id": "02.卡牌数据说明",
-      "title": "02.卡牌数据说明",
-      "anchor": "chapter-02",
-      "count": 10
-    },
-    {
-      "id": "03.本地化说明",
-      "title": "03.本地化说明",
-      "anchor": "chapter-03",
-      "count": 6
-    },
-    {
-      "id": "04.贴图简单修改",
-      "title": "04.贴图简单修改",
-      "anchor": "chapter-04",
-      "count": 6
-    },
-    {
-      "id": "05.贴图中级修改",
-      "title": "05.贴图中级修改",
-      "anchor": "chapter-05",
-      "count": 5
-    },
-    {
-      "id": "06.动画修改",
-      "title": "06.动画修改",
-      "anchor": "chapter-06",
-      "count": 6
-    },
-    {
-      "id": "07.音频修改",
-      "title": "07.音频修改",
-      "anchor": "chapter-07",
-      "count": 12
-    },
-    {
-      "id": "08.加入新组件-视频",
-      "title": "08.加入新组件-视频",
-      "anchor": "chapter-08",
-      "count": 5
-    },
-    {
-      "id": "09.关卡修改",
-      "title": "09.关卡修改",
-      "anchor": "chapter-09",
-      "count": 11
-    },
-    {
-      "id": "10.卡组与AI构筑修改",
-      "title": "10.卡组与AI构筑修改",
-      "anchor": "chapter-10",
-      "count": 5
-    },
-    {
-      "id": "11.静态高级实战",
-      "title": "11.静态高级实战",
-      "anchor": "chapter-11",
-      "count": 5
-    },
-    {
-      "id": "12.静态高级实战2",
-      "title": "12.静态高级实战2",
-      "anchor": "chapter-12",
-      "count": 5
-    },
-    {
-      "id": "13.贴图资源拼接",
-      "title": "13.贴图资源拼接",
-      "anchor": "chapter-13",
-      "count": 4
-    },
-    {
-      "id": "14.动画资源提取",
-      "title": "14.动画资源提取",
-      "anchor": "chapter-14",
-      "count": 4
-    },
-    {
-      "id": "15.动态运行时初探",
-      "title": "15.动态运行时初探",
-      "anchor": "chapter-15",
-      "count": 5
-    },
-    {
-      "id": "16.免Root移动端落地",
-      "title": "16.免Root移动端落地",
-      "anchor": "chapter-16",
-      "count": 5
-    },
-    {
-      "id": "17.Unity引擎动态交互",
-      "title": "17.Unity引擎动态交互",
-      "anchor": "chapter-17",
-      "count": 1
-    },
-    {
-      "id": "18.现代原生浮窗UI混合开发",
-      "title": "18.现代原生浮窗UI混合开发",
-      "anchor": "chapter-18",
-      "count": 5
-    },
-    {
-      "id": "19.良性Mod实战-离线卡组分享",
-      "title": "19.良性Mod实战-离线卡组分享",
-      "anchor": "chapter-19",
-      "count": 5
-    },
-    {
-      "id": "20.工程体验跃迁-资源门卫与教程跳过",
-      "title": "20.工程体验跃迁-资源门卫与教程跳过",
-      "anchor": "chapter-20",
-      "count": 12
-    },
-    {
-      "id": "21.语义调试与技能扩展实战",
-      "title": "21.语义调试与技能扩展实战",
-      "anchor": "chapter-21",
-      "count": 39
-    },
-    {
-      "id": "22.自然语言原版制卡",
-      "title": "22.自然语言原版制卡",
-      "anchor": "chapter-22",
-      "count": 12
-    },
-    {
-      "id": "23.卡牌身份与资源映射",
-      "title": "23.卡牌身份与资源映射",
-      "anchor": "chapter-23",
-      "count": 9
-    },
-    {
-      "id": "agents",
-      "title": "Agent任务指南",
-      "anchor": "agents",
-      "count": 22
-    },
-    {
-      "id": "agent_checks",
-      "title": "历史归档检查记录",
-      "anchor": "agent_checks",
-      "count": 11
-    },
-    {
-      "id": "tools/card-editor",
-      "title": "Card Editor公开工具",
-      "anchor": "tools-card-editor",
-      "count": 1
-    },
-    {
-      "id": "tools/pvzh-uabe",
-      "title": "PVZH-UABE 历史工具",
-      "anchor": "tools-pvzh-uabe",
-      "count": 1
-    },
-    {
-      "id": "tools/level-editor",
-      "title": "Level Editor公开工具",
-      "anchor": "tools-level-editor",
-      "count": 1
-    },
-    {
-      "id": "tools/audio-tool",
-      "title": "Audio Tool公开工具",
-      "anchor": "tools-audio-tool",
-      "count": 1
-    },
-    {
-      "id": "tools/auto-paper-doll",
-      "title": "纸片人资源工具",
-      "anchor": "tools-auto-paper-doll",
-      "count": 1
-    },
-    {
-      "id": "tools/natural-card-author",
-      "title": "自然语言原版制卡公开核心",
-      "anchor": "tools-natural-card-author",
-      "count": 3
-    },
-    {
-      "id": "mods/local-inventory",
-      "title": "Local Inventory独立模块",
-      "anchor": "mods-local-inventory",
-      "count": 15
-    },
-    {
-      "id": "legacy_notes",
-      "title": "历史教程与旧参考",
-      "anchor": "legacy_notes",
-      "count": 7
-    }
+  "limits": [
+    "Indexing is navigation work only; no new model/device/gameplay verification.",
+    "Android launcher capabilities do not change public Python/static-tool contracts.",
+    "All document paths are repository-internal relative paths; source revision mentions are detected text, not claims of completed implementation.",
+    "No APK, full runtime, credential, account or signing material is copied into this catalog.",
+    "Historical authorizations, deadlines and shutdown records are not current instructions.",
+    "Older physical artifacts follow user-approved retirement and dependency decoupling; this catalog does not delete originals."
   ],
+  "coverage": {
+    "baseline_markdown_count": 248,
+    "previously_without_inbound_md_link_count": 15,
+    "previously_without_inbound_md_link": [
+      "AGENTS.md",
+      "agents/verification-2026-10-29-private-sync.md",
+      "mods/local-inventory/PLAN.md",
+      "mods/local-inventory/docs/architecture.md",
+      "mods/local-inventory/docs/patch_design.md",
+      "mods/local-inventory/docs/static_patch_points.md",
+      "mods/local-inventory/examples/demo_card/README.md",
+      "tools/natural-card-author/AGENTS.md",
+      "资源/旧参考/笔记/UUID-TEXTURE-AssetPathsManifest.md",
+      "资源/旧参考/笔记/frida经验.md",
+      "Library-docs/历史教程/PVZH-增加新资源办法 v2.md",
+      "Library-docs/历史教程/PVZH-增加新资源办法 注解.md",
+      "Library-docs/历史教程/Unity_2D_AssetBundle_Modding_Guide.md",
+      "Library-docs/历史教程/视频接入教程.md",
+      "资源/旧参考/笔记/旧/技能库统计.md"
+    ],
+    "previous_inbound_definition": "No inbound local Markdown/HTML link from another eligible MD; self links excluded. Not a claim that filenames were impossible to discover.",
+    "eligible_markdown_count": 302,
+    "indexed_markdown_count": 302,
+    "missing": [],
+    "follow_reparse_points": false,
+    "excluded_directory_names": [
+      ".git",
+      ".gradle",
+      ".kotlin",
+      ".mypy_cache",
+      ".pytest_cache",
+      ".venv",
+      "__pycache__",
+      "build",
+      "dependencies",
+      "deps",
+      "node_modules",
+      "private",
+      "runs",
+      "site-packages",
+      "venv"
+    ],
+    "all_previous_no_inbound_paths_now_listed": true
+  },
   "documents": [
     {
       "path": "AGENTS.md",
-      "title": "Agent入口与维护规则",
+      "title": "PVZH-Library 2.0 协作规则",
       "group": "root",
       "scope": "maintenance",
       "scope_label": "维护导航",
       "applicability": "当前导航、协作或许可入口；发布授权不从历史文档继承",
-      "revision_mentions": [
-        "R42",
-        "R51",
-        "v3.1",
-        "r-2-22",
-        "r-2-30"
-      ],
+      "revision_mentions": [],
       "previously_without_inbound_md_link": true
     },
     {
-      "path": "LICENSES.md",
-      "title": "许可证索引",
+      "path": "CHANGELOG.md",
+      "title": "PVZH-Library 更新记录",
       "group": "root",
       "scope": "maintenance",
       "scope_label": "维护导航",
@@ -478,11 +262,24 @@
       "previously_without_inbound_md_link": false
     },
     {
+      "path": "LICENSES.md",
+      "title": "许可证索引",
+      "group": "root",
+      "scope": "maintenance",
+      "scope_label": "维护导航",
+      "applicability": "当前导航、协作或许可入口；发布授权不从历史文档继承",
+      "revision_mentions": [
+        "R73",
+        "r73"
+      ],
+      "previously_without_inbound_md_link": false
+    },
+    {
       "path": "Library-docs/00.游戏介绍/README.md",
       "title": "00. 游戏介绍",
       "group": "00.游戏介绍",
       "scope": "data_method",
-      "scope_label": "原版方法",
+      "scope_label": "旧版方法",
       "applicability": "原版结构与制作方法；实际字段、版本、输入仍需核对",
       "revision_mentions": [],
       "previously_without_inbound_md_link": false
@@ -492,7 +289,7 @@
       "title": "01. 社区专属工具集（休切尔工具链）",
       "group": "01.工具链介绍",
       "scope": "data_method",
-      "scope_label": "原版方法",
+      "scope_label": "旧版方法",
       "applicability": "原版结构与制作方法；实际字段、版本、输入仍需核对",
       "revision_mentions": [],
       "previously_without_inbound_md_link": false
@@ -502,7 +299,7 @@
       "title": "02. UABEA 基础使用指南",
       "group": "01.工具链介绍",
       "scope": "data_method",
-      "scope_label": "原版方法",
+      "scope_label": "旧版方法",
       "applicability": "原版结构与制作方法；实际字段、版本、输入仍需核对",
       "revision_mentions": [],
       "previously_without_inbound_md_link": false
@@ -512,7 +309,7 @@
       "title": "01. 工具链介绍",
       "group": "01.工具链介绍",
       "scope": "data_method",
-      "scope_label": "原版方法",
+      "scope_label": "旧版方法",
       "applicability": "原版结构与制作方法；实际字段、版本、输入仍需核对",
       "revision_mentions": [],
       "previously_without_inbound_md_link": false
@@ -522,9 +319,15 @@
       "title": "01. 基础属性与元数据",
       "group": "02.卡牌数据说明",
       "scope": "data_method",
-      "scope_label": "原版方法",
+      "scope_label": "旧版方法",
       "applicability": "原版结构与制作方法；实际字段、版本、输入仍需核对",
-      "revision_mentions": [],
+      "revision_mentions": [
+        "R0",
+        "R1",
+        "R2",
+        "R3",
+        "R4"
+      ],
       "previously_without_inbound_md_link": false
     },
     {
@@ -532,14 +335,10 @@
       "title": "02. 底层 JSON 组件结构",
       "group": "02.卡牌数据说明",
       "scope": "data_method",
-      "scope_label": "原版方法",
+      "scope_label": "旧版方法",
       "applicability": "原版结构与制作方法；实际字段、版本、输入仍需核对",
       "revision_mentions": [
-        "R1",
-        "R2",
-        "R3",
-        "R4",
-        "R5"
+        "R4"
       ],
       "previously_without_inbound_md_link": false
     },
@@ -548,7 +347,7 @@
       "title": "03. 技能逻辑树与 EffectEntities",
       "group": "02.卡牌数据说明",
       "scope": "data_method",
-      "scope_label": "原版方法",
+      "scope_label": "旧版方法",
       "applicability": "原版结构与制作方法；实际字段、版本、输入仍需核对",
       "revision_mentions": [],
       "previously_without_inbound_md_link": false
@@ -558,7 +357,7 @@
       "title": "04. Card-Editor 与 JSON 映射指南",
       "group": "02.卡牌数据说明",
       "scope": "data_method",
-      "scope_label": "原版方法",
+      "scope_label": "旧版方法",
       "applicability": "原版结构与制作方法；实际字段、版本、输入仍需核对",
       "revision_mentions": [],
       "previously_without_inbound_md_link": false
@@ -568,10 +367,11 @@
       "title": "05. 手动修改最佳实践与新建卡牌指南",
       "group": "02.卡牌数据说明",
       "scope": "data_method",
-      "scope_label": "原版方法",
+      "scope_label": "旧版方法",
       "applicability": "原版结构与制作方法；实际字段、版本、输入仍需核对",
       "revision_mentions": [
-        "R9"
+        "R9",
+        "v1"
       ],
       "previously_without_inbound_md_link": false
     },
@@ -580,7 +380,7 @@
       "title": "06. 技能效果 JSON 复制模板 (Effects)",
       "group": "02.卡牌数据说明",
       "scope": "data_method",
-      "scope_label": "原版方法",
+      "scope_label": "旧版方法",
       "applicability": "原版结构与制作方法；实际字段、版本、输入仍需核对",
       "revision_mentions": [],
       "previously_without_inbound_md_link": false
@@ -590,7 +390,7 @@
       "title": "07. 检测与判定逻辑 JSON 复制模板 (Queries & Filters)",
       "group": "02.卡牌数据说明",
       "scope": "data_method",
-      "scope_label": "原版方法",
+      "scope_label": "旧版方法",
       "applicability": "原版结构与制作方法；实际字段、版本、输入仍需核对",
       "revision_mentions": [],
       "previously_without_inbound_md_link": false
@@ -600,7 +400,7 @@
       "title": "08. 触发条件与时机 JSON 复制模板 (Triggers)",
       "group": "02.卡牌数据说明",
       "scope": "data_method",
-      "scope_label": "原版方法",
+      "scope_label": "旧版方法",
       "applicability": "原版结构与制作方法；实际字段、版本、输入仍需核对",
       "revision_mentions": [],
       "previously_without_inbound_md_link": false
@@ -610,7 +410,7 @@
       "title": "09. 目标选择器 JSON 复制模板 (Targets)",
       "group": "02.卡牌数据说明",
       "scope": "data_method",
-      "scope_label": "原版方法",
+      "scope_label": "旧版方法",
       "applicability": "原版结构与制作方法；实际字段、版本、输入仍需核对",
       "revision_mentions": [],
       "previously_without_inbound_md_link": false
@@ -620,7 +420,7 @@
       "title": "02. 卡牌数据说明 (card_data)",
       "group": "02.卡牌数据说明",
       "scope": "data_method",
-      "scope_label": "原版方法",
+      "scope_label": "旧版方法",
       "applicability": "原版结构与制作方法；实际字段、版本、输入仍需核对",
       "revision_mentions": [],
       "previously_without_inbound_md_link": false
@@ -630,7 +430,7 @@
       "title": "01. 文件结构与 UABEA 导出",
       "group": "03.本地化说明",
       "scope": "data_method",
-      "scope_label": "原版方法",
+      "scope_label": "旧版方法",
       "applicability": "原版结构与制作方法；实际字段、版本、输入仍需核对",
       "revision_mentions": [],
       "previously_without_inbound_md_link": false
@@ -640,7 +440,7 @@
       "title": "02. 键名规范与后缀索引",
       "group": "03.本地化说明",
       "scope": "data_method",
-      "scope_label": "原版方法",
+      "scope_label": "旧版方法",
       "applicability": "原版结构与制作方法；实际字段、版本、输入仍需核对",
       "revision_mentions": [
         "R9"
@@ -652,7 +452,7 @@
       "title": "03. 富文本与图标标记语法",
       "group": "03.本地化说明",
       "scope": "data_method",
-      "scope_label": "原版方法",
+      "scope_label": "旧版方法",
       "applicability": "原版结构与制作方法；实际字段、版本、输入仍需核对",
       "revision_mentions": [],
       "previously_without_inbound_md_link": false
@@ -662,7 +462,7 @@
       "title": "04. 复用引用与批量翻译工作流",
       "group": "03.本地化说明",
       "scope": "data_method",
-      "scope_label": "原版方法",
+      "scope_label": "旧版方法",
       "applicability": "原版结构与制作方法；实际字段、版本、输入仍需核对",
       "revision_mentions": [],
       "previously_without_inbound_md_link": false
@@ -672,9 +472,12 @@
       "title": "05. 文言中文包实战与验收",
       "group": "03.本地化说明",
       "scope": "data_method",
-      "scope_label": "原版方法",
+      "scope_label": "旧版方法",
       "applicability": "原版结构与制作方法；实际字段、版本、输入仍需核对",
-      "revision_mentions": [],
+      "revision_mentions": [
+        "v1",
+        "v2"
+      ],
       "previously_without_inbound_md_link": false
     },
     {
@@ -682,7 +485,7 @@
       "title": "03. 本地化说明 (Localization)",
       "group": "03.本地化说明",
       "scope": "data_method",
-      "scope_label": "原版方法",
+      "scope_label": "旧版方法",
       "applicability": "原版结构与制作方法；实际字段、版本、输入仍需核对",
       "revision_mentions": [],
       "previously_without_inbound_md_link": false
@@ -691,9 +494,9 @@
       "path": "Library-docs/04.贴图简单修改/01.定位卡牌贴图AssetBundle.md",
       "title": "01. 定位卡牌贴图 AssetBundle",
       "group": "04.贴图简单修改",
-      "scope": "data_method",
-      "scope_label": "原版方法",
-      "applicability": "原版结构与制作方法；实际字段、版本、输入仍需核对",
+      "scope": "historical_reference",
+      "scope_label": "历史专题",
+      "applicability": "版本化Android实现／研究知识，不作为现行实现或操作授权",
       "revision_mentions": [],
       "previously_without_inbound_md_link": false
     },
@@ -701,9 +504,9 @@
       "path": "Library-docs/04.贴图简单修改/02.贴图Bundle解构与实例分析.md",
       "title": "02. 贴图 Bundle 解构与实例分析",
       "group": "04.贴图简单修改",
-      "scope": "data_method",
-      "scope_label": "原版方法",
-      "applicability": "原版结构与制作方法；实际字段、版本、输入仍需核对",
+      "scope": "historical_reference",
+      "scope_label": "历史专题",
+      "applicability": "版本化Android实现／研究知识，不作为现行实现或操作授权",
       "revision_mentions": [],
       "previously_without_inbound_md_link": false
     },
@@ -711,9 +514,9 @@
       "path": "Library-docs/04.贴图简单修改/03.UABEA贴图导出与替换教程.md",
       "title": "03. UABEA 贴图导出与替换教程",
       "group": "04.贴图简单修改",
-      "scope": "data_method",
-      "scope_label": "原版方法",
-      "applicability": "原版结构与制作方法；实际字段、版本、输入仍需核对",
+      "scope": "historical_reference",
+      "scope_label": "历史专题",
+      "applicability": "版本化Android实现／研究知识，不作为现行实现或操作授权",
       "revision_mentions": [],
       "previously_without_inbound_md_link": false
     },
@@ -721,9 +524,19 @@
       "path": "Library-docs/04.贴图简单修改/04.规格尺寸与避坑指南.md",
       "title": "04. 规格尺寸与避坑指南",
       "group": "04.贴图简单修改",
-      "scope": "data_method",
-      "scope_label": "原版方法",
-      "applicability": "原版结构与制作方法；实际字段、版本、输入仍需核对",
+      "scope": "historical_reference",
+      "scope_label": "历史专题",
+      "applicability": "版本化Android实现／研究知识，不作为现行实现或操作授权",
+      "revision_mentions": [],
+      "previously_without_inbound_md_link": false
+    },
+    {
+      "path": "Library-docs/04.贴图简单修改/README.md",
+      "title": "04. 贴图简单修改",
+      "group": "04.贴图简单修改",
+      "scope": "historical_reference",
+      "scope_label": "历史专题",
+      "applicability": "版本化Android实现／研究知识，不作为现行实现或操作授权",
       "revision_mentions": [],
       "previously_without_inbound_md_link": false
     },
@@ -733,32 +546,23 @@
       "group": "04.贴图简单修改",
       "scope": "historical_reference",
       "scope_label": "历史专题",
-      "applicability": "R3-13、R3-14 历史与 R3-32 原版贴图覆盖的设计边界、验收方法及未验证项",
+      "applicability": "版本化Android实现／研究知识，不作为现行实现或操作授权",
       "revision_mentions": [
-        "R3-13",
-        "R3-14",
-        "R3-32",
+        "R3-13 RC1",
+        "R3-13 RC2",
+        "R3-14 RC1",
+        "R3-32 RC2",
         "v1.1"
       ],
-      "previously_without_inbound_md_link": false
-    },
-    {
-      "path": "Library-docs/04.贴图简单修改/README.md",
-      "title": "04. 贴图简单修改",
-      "group": "04.贴图简单修改",
-      "scope": "data_method",
-      "scope_label": "原版方法",
-      "applicability": "原版结构与制作方法；实际字段、版本、输入仍需核对",
-      "revision_mentions": [],
       "previously_without_inbound_md_link": false
     },
     {
       "path": "Library-docs/05.贴图中级修改/01.A包与B包及指针重定向机制.md",
       "title": "01. A包与B包及指针重定向机制",
       "group": "05.贴图中级修改",
-      "scope": "data_method",
-      "scope_label": "原版方法",
-      "applicability": "原版结构与制作方法；实际字段、版本、输入仍需核对",
+      "scope": "historical_reference",
+      "scope_label": "历史专题",
+      "applicability": "版本化Android实现／研究知识，不作为现行实现或操作授权",
       "revision_mentions": [],
       "previously_without_inbound_md_link": false
     },
@@ -766,9 +570,9 @@
       "path": "Library-docs/05.贴图中级修改/02.三位一体结构与Dump安全扩容.md",
       "title": "02. 三位一体结构与 Dump 安全扩容",
       "group": "05.贴图中级修改",
-      "scope": "data_method",
-      "scope_label": "原版方法",
-      "applicability": "原版结构与制作方法；实际字段、版本、输入仍需核对",
+      "scope": "historical_reference",
+      "scope_label": "历史专题",
+      "applicability": "版本化Android实现／研究知识，不作为现行实现或操作授权",
       "revision_mentions": [],
       "previously_without_inbound_md_link": false
     },
@@ -776,9 +580,9 @@
       "path": "Library-docs/05.贴图中级修改/03.普通卡牌节点插入实战教程.md",
       "title": "03. 普通卡牌节点插入实战教程",
       "group": "05.贴图中级修改",
-      "scope": "data_method",
-      "scope_label": "原版方法",
-      "applicability": "原版结构与制作方法；实际字段、版本、输入仍需核对",
+      "scope": "historical_reference",
+      "scope_label": "历史专题",
+      "applicability": "版本化Android实现／研究知识，不作为现行实现或操作授权",
       "revision_mentions": [],
       "previously_without_inbound_md_link": false
     },
@@ -786,9 +590,9 @@
       "path": "Library-docs/05.贴图中级修改/04.进阶异常排查与故障诊断.md",
       "title": "04. 进阶异常排查与故障诊断",
       "group": "05.贴图中级修改",
-      "scope": "data_method",
-      "scope_label": "原版方法",
-      "applicability": "原版结构与制作方法；实际字段、版本、输入仍需核对",
+      "scope": "historical_reference",
+      "scope_label": "历史专题",
+      "applicability": "版本化Android实现／研究知识，不作为现行实现或操作授权",
       "revision_mentions": [],
       "previously_without_inbound_md_link": false
     },
@@ -796,9 +600,9 @@
       "path": "Library-docs/05.贴图中级修改/README.md",
       "title": "05. 贴图中级修改",
       "group": "05.贴图中级修改",
-      "scope": "data_method",
-      "scope_label": "原版方法",
-      "applicability": "原版结构与制作方法；实际字段、版本、输入仍需核对",
+      "scope": "historical_reference",
+      "scope_label": "历史专题",
+      "applicability": "版本化Android实现／研究知识，不作为现行实现或操作授权",
       "revision_mentions": [],
       "previously_without_inbound_md_link": false
     },
@@ -806,9 +610,9 @@
       "path": "Library-docs/06.动画修改/01.Unity2D动画机制与核心组件.md",
       "title": "01. Unity 2D 动画机制与核心组件",
       "group": "06.动画修改",
-      "scope": "data_method",
-      "scope_label": "原版方法",
-      "applicability": "原版结构与制作方法；实际字段、版本、输入仍需核对",
+      "scope": "historical_reference",
+      "scope_label": "历史专题",
+      "applicability": "版本化Android实现／研究知识，不作为现行实现或操作授权",
       "revision_mentions": [],
       "previously_without_inbound_md_link": false
     },
@@ -816,40 +620,50 @@
       "path": "Library-docs/06.动画修改/02.耀斑花娘化Mod架构深度剖析.md",
       "title": "02. 耀斑花娘化 Mod 架构深度剖析",
       "group": "06.动画修改",
-      "scope": "data_method",
-      "scope_label": "原版方法",
-      "applicability": "原版结构与制作方法；实际字段、版本、输入仍需核对",
-      "revision_mentions": [],
+      "scope": "historical_reference",
+      "scope_label": "历史专题",
+      "applicability": "版本化Android实现／研究知识，不作为现行实现或操作授权",
+      "revision_mentions": [
+        "v1.1"
+      ],
       "previously_without_inbound_md_link": false
     },
     {
       "path": "Library-docs/06.动画修改/03.17组核心动作序列与重定向实战.md",
       "title": "03. 17 组核心动作序列与重定向实战",
       "group": "06.动画修改",
-      "scope": "data_method",
-      "scope_label": "原版方法",
-      "applicability": "原版结构与制作方法；实际字段、版本、输入仍需核对",
-      "revision_mentions": [],
+      "scope": "historical_reference",
+      "scope_label": "历史专题",
+      "applicability": "版本化Android实现／研究知识，不作为现行实现或操作授权",
+      "revision_mentions": [
+        "v1.1"
+      ],
       "previously_without_inbound_md_link": false
     },
     {
       "path": "Library-docs/06.动画修改/04.关键帧Dump与动画避坑指南.md",
       "title": "04. 关键帧 Dump 与动画避坑指南",
       "group": "06.动画修改",
-      "scope": "data_method",
-      "scope_label": "原版方法",
-      "applicability": "原版结构与制作方法；实际字段、版本、输入仍需核对",
-      "revision_mentions": [],
+      "scope": "historical_reference",
+      "scope_label": "历史专题",
+      "applicability": "版本化Android实现／研究知识，不作为现行实现或操作授权",
+      "revision_mentions": [
+        "v1.1"
+      ],
       "previously_without_inbound_md_link": false
     },
     {
       "path": "Library-docs/06.动画修改/README.md",
       "title": "06. 动画修改",
       "group": "06.动画修改",
-      "scope": "data_method",
-      "scope_label": "原版方法",
-      "applicability": "原版结构与制作方法；实际字段、版本、输入仍需核对",
-      "revision_mentions": [],
+      "scope": "historical_reference",
+      "scope_label": "历史专题",
+      "applicability": "版本化Android实现／研究知识，不作为现行实现或操作授权",
+      "revision_mentions": [
+        "R3-28 RC1",
+        "R3-28-RC1",
+        "v1.1"
+      ],
       "previously_without_inbound_md_link": false
     },
     {
@@ -858,11 +672,17 @@
       "group": "06.动画修改",
       "scope": "historical_reference",
       "scope_label": "历史专题",
-      "applicability": "R3-18 至 R3-21；Pixel 6 离线动作、贴图与 WAV 的分阶段实机记录",
+      "applicability": "版本化Android实现／研究知识，不作为现行实现或操作授权",
       "revision_mentions": [
-        "R3-18",
+        "R3-19",
         "R3-20",
-        "R3-21"
+        "R3-20 RC6",
+        "R3-20 RC7",
+        "R3-20 RC8",
+        "R3-20 RC9",
+        "R3-21 RC1",
+        "R3-28 RC1",
+        "R3-28-RC1"
       ],
       "previously_without_inbound_md_link": false
     },
@@ -871,7 +691,7 @@
       "title": "01. 音频双重存储路径解析",
       "group": "07.音频修改",
       "scope": "data_method",
-      "scope_label": "原版方法",
+      "scope_label": "旧版方法",
       "applicability": "原版结构与制作方法；实际字段、版本、输入仍需核对",
       "revision_mentions": [],
       "previously_without_inbound_md_link": false
@@ -881,7 +701,7 @@
       "title": "02. 明文 WEM 音频与 Wwise 软件替换",
       "group": "07.音频修改",
       "scope": "data_method",
-      "scope_label": "原版方法",
+      "scope_label": "旧版方法",
       "applicability": "原版结构与制作方法；实际字段、版本、输入仍需核对",
       "revision_mentions": [],
       "previously_without_inbound_md_link": false
@@ -891,7 +711,7 @@
       "title": "03. AB 包内 BKHD SoundBank 解构与手改警告",
       "group": "07.音频修改",
       "scope": "data_method",
-      "scope_label": "原版方法",
+      "scope_label": "旧版方法",
       "applicability": "原版结构与制作方法；实际字段、版本、输入仍需核对",
       "revision_mentions": [],
       "previously_without_inbound_md_link": false
@@ -901,7 +721,7 @@
       "title": "04. QuickBMS 与社区工具自动化替换",
       "group": "07.音频修改",
       "scope": "data_method",
-      "scope_label": "原版方法",
+      "scope_label": "旧版方法",
       "applicability": "原版结构与制作方法；实际字段、版本、输入仍需核对",
       "revision_mentions": [],
       "previously_without_inbound_md_link": false
@@ -911,7 +731,7 @@
       "title": "05. 背景音乐结构与完整提取",
       "group": "07.音频修改",
       "scope": "data_method",
-      "scope_label": "原版方法",
+      "scope_label": "旧版方法",
       "applicability": "原版结构与制作方法；实际字段、版本、输入仍需核对",
       "revision_mentions": [],
       "previously_without_inbound_md_link": false
@@ -921,10 +741,12 @@
       "title": "06. wwiser 与 vgmstream 音乐编排导出",
       "group": "07.音频修改",
       "scope": "data_method",
-      "scope_label": "原版方法",
+      "scope_label": "旧版方法",
       "applicability": "原版结构与制作方法；实际字段、版本、输入仍需核对",
       "revision_mentions": [
-        "R2"
+        "R2",
+        "r2117",
+        "v20250928"
       ],
       "previously_without_inbound_md_link": false
     },
@@ -933,7 +755,7 @@
       "title": "07. 动态音频追踪与导出质量核对",
       "group": "07.音频修改",
       "scope": "data_method",
-      "scope_label": "原版方法",
+      "scope_label": "旧版方法",
       "applicability": "原版结构与制作方法；实际字段、版本、输入仍需核对",
       "revision_mentions": [],
       "previously_without_inbound_md_link": false
@@ -943,9 +765,12 @@
       "title": "07. 音频修改与背景音乐提取",
       "group": "07.音频修改",
       "scope": "data_method",
-      "scope_label": "原版方法",
+      "scope_label": "旧版方法",
       "applicability": "原版结构与制作方法；实际字段、版本、输入仍需核对",
-      "revision_mentions": [],
+      "revision_mentions": [
+        "R3-28 RC1",
+        "R3-28-RC1"
+      ],
       "previously_without_inbound_md_link": false
     },
     {
@@ -954,10 +779,14 @@
       "group": "07.音频修改",
       "scope": "historical_reference",
       "scope_label": "历史专题",
-      "applicability": "R3-15 RC1 与 R3-16 RC1；PVZH 1.67.8 Android arm64 离线实机验收与排障",
+      "applicability": "版本化Android实现／研究知识，不作为现行实现或操作授权",
       "revision_mentions": [
+        "R3-14 RC2",
         "R3-15",
-        "R3-16"
+        "R3-15 RC1",
+        "R3-16",
+        "R3-16 RC1",
+        "r57"
       ],
       "previously_without_inbound_md_link": false
     },
@@ -967,9 +796,11 @@
       "group": "07.音频修改",
       "scope": "historical_reference",
       "scope_label": "历史专题",
-      "applicability": "R3-18 RC1；PVZH 1.67.8 Android arm64 离线攻击与受击音效实测",
+      "applicability": "版本化Android实现／研究知识，不作为现行实现或操作授权",
       "revision_mentions": [
-        "R3-18"
+        "R3-18",
+        "R3-18 RC1",
+        "R3-19"
       ],
       "previously_without_inbound_md_link": false
     },
@@ -979,9 +810,9 @@
       "group": "07.音频修改",
       "scope": "historical_reference",
       "scope_label": "历史专题",
-      "applicability": "R3-17 RC1；PVZH 1.67.8 Android arm64 离线关键帧与 WAV 实测",
+      "applicability": "版本化Android实现／研究知识，不作为现行实现或操作授权",
       "revision_mentions": [
-        "R3-17"
+        "R3-17 RC1"
       ],
       "previously_without_inbound_md_link": false
     },
@@ -991,9 +822,9 @@
       "group": "07.音频修改",
       "scope": "historical_reference",
       "scope_label": "历史专题",
-      "applicability": "R3-24 RC1；官方资源清单 11066 下复制卡独立时长、原声与 WAV 实测",
+      "applicability": "版本化Android实现／研究知识，不作为现行实现或操作授权",
       "revision_mentions": [
-        "R3-24"
+        "R3-24 RC1"
       ],
       "previously_without_inbound_md_link": false
     },
@@ -1004,7 +835,9 @@
       "scope": "agent_reference",
       "scope_label": "任务方法",
       "applicability": "基础制作／验收方法与案例，具体输入和版本按文内边界核对",
-      "revision_mentions": [],
+      "revision_mentions": [
+        "v1"
+      ],
       "previously_without_inbound_md_link": false
     },
     {
@@ -1012,7 +845,7 @@
       "title": "01. 视频播放原理与 Unity 模板生成",
       "group": "08.加入新组件-视频",
       "scope": "data_method",
-      "scope_label": "原版方法",
+      "scope_label": "旧版方法",
       "applicability": "原版结构与制作方法；实际字段、版本、输入仍需核对",
       "revision_mentions": [],
       "previously_without_inbound_md_link": false
@@ -1022,7 +855,7 @@
       "title": "02. UABEA 组件注入与 PPtr 链路重绑",
       "group": "08.加入新组件-视频",
       "scope": "data_method",
-      "scope_label": "原版方法",
+      "scope_label": "旧版方法",
       "applicability": "原版结构与制作方法；实际字段、版本、输入仍需核对",
       "revision_mentions": [],
       "previously_without_inbound_md_link": false
@@ -1032,7 +865,7 @@
       "title": "03. 网格 FullRect 化与声音处理避坑指南",
       "group": "08.加入新组件-视频",
       "scope": "data_method",
-      "scope_label": "原版方法",
+      "scope_label": "旧版方法",
       "applicability": "原版结构与制作方法；实际字段、版本、输入仍需核对",
       "revision_mentions": [],
       "previously_without_inbound_md_link": false
@@ -1042,9 +875,11 @@
       "title": "PVZH 视频挂载：英雄 vs 普通卡牌 — 实战差异总结",
       "group": "08.加入新组件-视频",
       "scope": "data_method",
-      "scope_label": "原版方法",
+      "scope_label": "旧版方法",
       "applicability": "原版结构与制作方法；实际字段、版本、输入仍需核对",
-      "revision_mentions": [],
+      "revision_mentions": [
+        "v3"
+      ],
       "previously_without_inbound_md_link": false
     },
     {
@@ -1052,7 +887,7 @@
       "title": "08. 加入新组件-视频 (视频卡牌接入)",
       "group": "08.加入新组件-视频",
       "scope": "data_method",
-      "scope_label": "原版方法",
+      "scope_label": "旧版方法",
       "applicability": "原版结构与制作方法；实际字段、版本、输入仍需核对",
       "revision_mentions": [],
       "previously_without_inbound_md_link": false
@@ -1062,7 +897,7 @@
       "title": "01. 关卡存储路径与中文映射查找",
       "group": "09.关卡修改",
       "scope": "data_method",
-      "scope_label": "原版方法",
+      "scope_label": "旧版方法",
       "applicability": "原版结构与制作方法；实际字段、版本、输入仍需核对",
       "revision_mentions": [],
       "previously_without_inbound_md_link": false
@@ -1072,7 +907,7 @@
       "title": "02. 关卡 JSON 数据结构详解",
       "group": "09.关卡修改",
       "scope": "data_method",
-      "scope_label": "原版方法",
+      "scope_label": "旧版方法",
       "applicability": "原版结构与制作方法；实际字段、版本、输入仍需核对",
       "revision_mentions": [
         "R30"
@@ -1084,7 +919,7 @@
       "title": "03. 剧情与解密发牌事件配置",
       "group": "09.关卡修改",
       "scope": "data_method",
-      "scope_label": "原版方法",
+      "scope_label": "旧版方法",
       "applicability": "原版结构与制作方法；实际字段、版本、输入仍需核对",
       "revision_mentions": [],
       "previously_without_inbound_md_link": false
@@ -1094,7 +929,7 @@
       "title": "04. PVZH-Level-Editor 工具使用指南",
       "group": "09.关卡修改",
       "scope": "data_method",
-      "scope_label": "原版方法",
+      "scope_label": "旧版方法",
       "applicability": "原版结构与制作方法；实际字段、版本、输入仍需核对",
       "revision_mentions": [],
       "previously_without_inbound_md_link": false
@@ -1104,7 +939,7 @@
       "title": "关卡资料纠错与按需调用规则",
       "group": "09.关卡修改",
       "scope": "data_method",
-      "scope_label": "原版方法",
+      "scope_label": "旧版方法",
       "applicability": "原版结构与制作方法；实际字段、版本、输入仍需核对",
       "revision_mentions": [
         "R30",
@@ -1117,7 +952,7 @@
       "title": "关卡组件语义与时序边界",
       "group": "09.关卡修改",
       "scope": "data_method",
-      "scope_label": "原版方法",
+      "scope_label": "旧版方法",
       "applicability": "原版结构与制作方法；实际字段、版本、输入仍需核对",
       "revision_mentions": [
         "R30"
@@ -1132,8 +967,9 @@
       "scope_label": "历史专题",
       "applicability": "版本化Android实现／研究知识，不作为现行实现或操作授权",
       "revision_mentions": [
+        "R33",
         "R7",
-        "R33"
+        "v2"
       ],
       "previously_without_inbound_md_link": false
     },
@@ -1145,8 +981,9 @@
       "scope_label": "历史专题",
       "applicability": "版本化Android实现／研究知识，不作为现行实现或操作授权",
       "revision_mentions": [
+        "R33",
         "R7",
-        "R33"
+        "v2"
       ],
       "previously_without_inbound_md_link": false
     },
@@ -1155,7 +992,7 @@
       "title": "原版场景能力目录",
       "group": "09.关卡修改",
       "scope": "data_method",
-      "scope_label": "原版方法",
+      "scope_label": "旧版方法",
       "applicability": "原版结构与制作方法；实际字段、版本、输入仍需核对",
       "revision_mentions": [
         "R34"
@@ -1167,7 +1004,7 @@
       "title": "关卡资料索引与使用边界",
       "group": "09.关卡修改",
       "scope": "data_method",
-      "scope_label": "原版方法",
+      "scope_label": "旧版方法",
       "applicability": "原版结构与制作方法；实际字段、版本、输入仍需核对",
       "revision_mentions": [
         "R10",
@@ -1176,7 +1013,8 @@
         "R31",
         "R32",
         "R33",
-        "R34"
+        "R34",
+        "r33"
       ],
       "previously_without_inbound_md_link": false
     },
@@ -1185,7 +1023,7 @@
       "title": "09. 关卡修改",
       "group": "09.关卡修改",
       "scope": "data_method",
-      "scope_label": "原版方法",
+      "scope_label": "旧版方法",
       "applicability": "原版结构与制作方法；实际字段、版本、输入仍需核对",
       "revision_mentions": [
         "R33"
@@ -1197,7 +1035,7 @@
       "title": "01. 卡组存储位置与 decks.json 解析",
       "group": "10.卡组与AI构筑修改",
       "scope": "data_method",
-      "scope_label": "原版方法",
+      "scope_label": "旧版方法",
       "applicability": "原版结构与制作方法；实际字段、版本、输入仍需核对",
       "revision_mentions": [
         "R2",
@@ -1210,7 +1048,7 @@
       "title": "02. 卡组 JSON 数据结构与 40 张构筑规则",
       "group": "10.卡组与AI构筑修改",
       "scope": "data_method",
-      "scope_label": "原版方法",
+      "scope_label": "旧版方法",
       "applicability": "原版结构与制作方法；实际字段、版本、输入仍需核对",
       "revision_mentions": [
         "R3"
@@ -1222,7 +1060,7 @@
       "title": "03. AI 构筑逻辑与策略推荐卡组修改",
       "group": "10.卡组与AI构筑修改",
       "scope": "data_method",
-      "scope_label": "原版方法",
+      "scope_label": "旧版方法",
       "applicability": "原版结构与制作方法；实际字段、版本、输入仍需核对",
       "revision_mentions": [
         "R3"
@@ -1234,7 +1072,7 @@
       "title": "04. 全卡牌解锁与本地存档调试",
       "group": "10.卡组与AI构筑修改",
       "scope": "data_method",
-      "scope_label": "原版方法",
+      "scope_label": "旧版方法",
       "applicability": "原版结构与制作方法；实际字段、版本、输入仍需核对",
       "revision_mentions": [],
       "previously_without_inbound_md_link": false
@@ -1244,7 +1082,7 @@
       "title": "10. 卡组与 AI 构筑修改",
       "group": "10.卡组与AI构筑修改",
       "scope": "data_method",
-      "scope_label": "原版方法",
+      "scope_label": "旧版方法",
       "applicability": "原版结构与制作方法；实际字段、版本、输入仍需核对",
       "revision_mentions": [],
       "previously_without_inbound_md_link": false
@@ -1286,7 +1124,10 @@
       "scope": "historical_reference",
       "scope_label": "历史专题",
       "applicability": "版本化Android实现／研究知识，不作为现行实现或操作授权",
-      "revision_mentions": [],
+      "revision_mentions": [
+        "V2",
+        "V3"
+      ],
       "previously_without_inbound_md_link": false
     },
     {
@@ -1336,7 +1177,11 @@
       "scope": "historical_reference",
       "scope_label": "历史专题",
       "applicability": "版本化Android实现／研究知识，不作为现行实现或操作授权",
-      "revision_mentions": [],
+      "revision_mentions": [
+        "v1",
+        "v2",
+        "v3"
+      ],
       "previously_without_inbound_md_link": false
     },
     {
@@ -1355,9 +1200,9 @@
       "path": "Library-docs/13.贴图资源拼接/01.从Unity部件到完整角色.md",
       "title": "01. 从 Unity 部件到完整角色",
       "group": "13.贴图资源拼接",
-      "scope": "data_method",
-      "scope_label": "原版方法",
-      "applicability": "原版结构与制作方法；实际字段、版本、输入仍需核对",
+      "scope": "historical_reference",
+      "scope_label": "历史专题",
+      "applicability": "版本化Android实现／研究知识，不作为现行实现或操作授权",
       "revision_mentions": [],
       "previously_without_inbound_md_link": false
     },
@@ -1365,9 +1210,9 @@
       "path": "Library-docs/13.贴图资源拼接/02.批量拼接脚本使用指南.md",
       "title": "02. 批量拼接脚本使用指南",
       "group": "13.贴图资源拼接",
-      "scope": "data_method",
-      "scope_label": "原版方法",
-      "applicability": "原版结构与制作方法；实际字段、版本、输入仍需核对",
+      "scope": "historical_reference",
+      "scope_label": "历史专题",
+      "applicability": "版本化Android实现／研究知识，不作为现行实现或操作授权",
       "revision_mentions": [],
       "previously_without_inbound_md_link": false
     },
@@ -1375,9 +1220,9 @@
       "path": "Library-docs/13.贴图资源拼接/03.显隐规则与异常排查.md",
       "title": "03. 显隐规则与异常排查",
       "group": "13.贴图资源拼接",
-      "scope": "data_method",
-      "scope_label": "原版方法",
-      "applicability": "原版结构与制作方法；实际字段、版本、输入仍需核对",
+      "scope": "historical_reference",
+      "scope_label": "历史专题",
+      "applicability": "版本化Android实现／研究知识，不作为现行实现或操作授权",
       "revision_mentions": [],
       "previously_without_inbound_md_link": false
     },
@@ -1385,9 +1230,9 @@
       "path": "Library-docs/13.贴图资源拼接/README.md",
       "title": "13. 贴图资源拼接",
       "group": "13.贴图资源拼接",
-      "scope": "data_method",
-      "scope_label": "原版方法",
-      "applicability": "原版结构与制作方法；实际字段、版本、输入仍需核对",
+      "scope": "historical_reference",
+      "scope_label": "历史专题",
+      "applicability": "版本化Android实现／研究知识，不作为现行实现或操作授权",
       "revision_mentions": [],
       "previously_without_inbound_md_link": false
     },
@@ -1395,9 +1240,9 @@
       "path": "Library-docs/14.动画资源提取/01.从idle首帧到完整动画.md",
       "title": "01. 从 idle 首帧到完整动画",
       "group": "14.动画资源提取",
-      "scope": "data_method",
-      "scope_label": "原版方法",
-      "applicability": "原版结构与制作方法；实际字段、版本、输入仍需核对",
+      "scope": "historical_reference",
+      "scope_label": "历史专题",
+      "applicability": "版本化Android实现／研究知识，不作为现行实现或操作授权",
       "revision_mentions": [],
       "previously_without_inbound_md_link": false
     },
@@ -1405,9 +1250,9 @@
       "path": "Library-docs/14.动画资源提取/02.动画提取脚本使用指南.md",
       "title": "02. 动画提取脚本使用指南",
       "group": "14.动画资源提取",
-      "scope": "data_method",
-      "scope_label": "原版方法",
-      "applicability": "原版结构与制作方法；实际字段、版本、输入仍需核对",
+      "scope": "historical_reference",
+      "scope_label": "历史专题",
+      "applicability": "版本化Android实现／研究知识，不作为现行实现或操作授权",
       "revision_mentions": [],
       "previously_without_inbound_md_link": false
     },
@@ -1415,9 +1260,9 @@
       "path": "Library-docs/14.动画资源提取/03.渲染质量与异常排查.md",
       "title": "03. 渲染质量与异常排查",
       "group": "14.动画资源提取",
-      "scope": "data_method",
-      "scope_label": "原版方法",
-      "applicability": "原版结构与制作方法；实际字段、版本、输入仍需核对",
+      "scope": "historical_reference",
+      "scope_label": "历史专题",
+      "applicability": "版本化Android实现／研究知识，不作为现行实现或操作授权",
       "revision_mentions": [],
       "previously_without_inbound_md_link": false
     },
@@ -1425,9 +1270,9 @@
       "path": "Library-docs/14.动画资源提取/README.md",
       "title": "14. 动画资源提取",
       "group": "14.动画资源提取",
-      "scope": "data_method",
-      "scope_label": "原版方法",
-      "applicability": "原版结构与制作方法；实际字段、版本、输入仍需核对",
+      "scope": "historical_reference",
+      "scope_label": "历史专题",
+      "applicability": "版本化Android实现／研究知识，不作为现行实现或操作授权",
       "revision_mentions": [],
       "previously_without_inbound_md_link": false
     },
@@ -1508,7 +1353,9 @@
       "scope": "historical_reference",
       "scope_label": "历史专题",
       "applicability": "版本化Android实现／研究知识，不作为现行实现或操作授权",
-      "revision_mentions": [],
+      "revision_mentions": [
+        "v0"
+      ],
       "previously_without_inbound_md_link": false
     },
     {
@@ -1518,7 +1365,13 @@
       "scope": "historical_reference",
       "scope_label": "历史专题",
       "applicability": "版本化Android实现／研究知识，不作为现行实现或操作授权",
-      "revision_mentions": [],
+      "revision_mentions": [
+        "v1",
+        "v1.0",
+        "v1.1",
+        "v2",
+        "v3"
+      ],
       "previously_without_inbound_md_link": false
     },
     {
@@ -1528,7 +1381,9 @@
       "scope": "historical_reference",
       "scope_label": "历史专题",
       "applicability": "版本化Android实现／研究知识，不作为现行实现或操作授权",
-      "revision_mentions": [],
+      "revision_mentions": [
+        "V8"
+      ],
       "previously_without_inbound_md_link": false
     },
     {
@@ -1704,7 +1559,9 @@
       "scope_label": "历史专题",
       "applicability": "版本化Android实现／研究知识，不作为现行实现或操作授权",
       "revision_mentions": [
-        "R19"
+        "R19",
+        "r1",
+        "r19"
       ],
       "previously_without_inbound_md_link": false
     },
@@ -1716,7 +1573,8 @@
       "scope_label": "历史专题",
       "applicability": "版本化Android实现／研究知识，不作为现行实现或操作授权",
       "revision_mentions": [
-        "R19"
+        "R19",
+        "r1"
       ],
       "previously_without_inbound_md_link": false
     },
@@ -1742,7 +1600,8 @@
       "revision_mentions": [
         "R10",
         "R11",
-        "R19"
+        "R19",
+        "r10"
       ],
       "previously_without_inbound_md_link": false
     },
@@ -1755,7 +1614,8 @@
       "applicability": "版本化Android实现／研究知识，不作为现行实现或操作授权",
       "revision_mentions": [
         "R30",
-        "R31"
+        "R31",
+        "r31"
       ],
       "previously_without_inbound_md_link": false
     },
@@ -1768,7 +1628,8 @@
       "applicability": "版本化Android实现／研究知识，不作为现行实现或操作授权",
       "revision_mentions": [
         "R31",
-        "R32"
+        "R32",
+        "r32"
       ],
       "previously_without_inbound_md_link": false
     },
@@ -1823,7 +1684,8 @@
         "R16",
         "R17",
         "R18",
-        "R19"
+        "R19",
+        "r16"
       ],
       "previously_without_inbound_md_link": false
     },
@@ -1847,13 +1709,13 @@
       "scope_label": "历史专题",
       "applicability": "版本化Android实现／研究知识，不作为现行实现或操作授权",
       "revision_mentions": [
-        "R6",
         "R12",
         "R13",
         "R14",
         "R15",
         "R16",
-        "R19"
+        "R19",
+        "R6"
       ],
       "previously_without_inbound_md_link": false
     },
@@ -1865,13 +1727,16 @@
       "scope_label": "历史专题",
       "applicability": "版本化Android实现／研究知识，不作为现行实现或操作授权",
       "revision_mentions": [
-        "R5",
-        "R8",
         "R12",
         "R16",
         "R17",
         "R18",
-        "R19"
+        "R19",
+        "R5",
+        "R8",
+        "r15",
+        "v1",
+        "v3"
       ],
       "previously_without_inbound_md_link": false
     },
@@ -1886,7 +1751,8 @@
         "R14",
         "R15",
         "R16",
-        "R19"
+        "R19",
+        "r14"
       ],
       "previously_without_inbound_md_link": false
     },
@@ -1938,7 +1804,10 @@
         "R14",
         "R15",
         "R16",
-        "R19"
+        "R19",
+        "r12",
+        "r5",
+        "r6"
       ],
       "previously_without_inbound_md_link": false
     },
@@ -1962,11 +1831,11 @@
       "scope_label": "历史专题",
       "applicability": "版本化Android实现／研究知识，不作为现行实现或操作授权",
       "revision_mentions": [
+        "R19",
         "R5",
         "R6",
         "R7",
-        "R8",
-        "R19"
+        "R8"
       ],
       "previously_without_inbound_md_link": false
     },
@@ -1982,7 +1851,8 @@
         "R16",
         "R17",
         "R18",
-        "R19"
+        "R19",
+        "r14"
       ],
       "previously_without_inbound_md_link": false
     },
@@ -2047,7 +1917,8 @@
       "scope_label": "历史专题",
       "applicability": "版本化Android实现／研究知识，不作为现行实现或操作授权",
       "revision_mentions": [
-        "R19"
+        "R19",
+        "r6"
       ],
       "previously_without_inbound_md_link": false
     },
@@ -2079,7 +1950,9 @@
         "R15",
         "R16",
         "R17",
-        "R19"
+        "R19",
+        "r12",
+        "r14"
       ],
       "previously_without_inbound_md_link": false
     },
@@ -2108,7 +1981,26 @@
         "R16",
         "R17",
         "R18",
-        "R19"
+        "R19",
+        "r1",
+        "r10",
+        "r11",
+        "r12",
+        "r13",
+        "r14",
+        "r16",
+        "r18",
+        "r19",
+        "r2",
+        "r3",
+        "r4",
+        "r5",
+        "r6",
+        "r7",
+        "r9",
+        "v2",
+        "v3",
+        "v6"
       ],
       "previously_without_inbound_md_link": false
     },
@@ -2120,7 +2012,10 @@
       "scope_label": "历史专题",
       "applicability": "版本化Android实现／研究知识，不作为现行实现或操作授权",
       "revision_mentions": [
-        "R19"
+        "R19",
+        "r19",
+        "v3",
+        "v6"
       ],
       "previously_without_inbound_md_link": false
     },
@@ -2144,14 +2039,15 @@
       "scope_label": "历史专题",
       "applicability": "版本化Android实现／研究知识，不作为现行实现或操作授权",
       "revision_mentions": [
-        "R5",
         "R12",
         "R14",
         "R15",
         "R16",
         "R17",
         "R18",
-        "R19"
+        "R19",
+        "R5",
+        "v3"
       ],
       "previously_without_inbound_md_link": false
     },
@@ -2162,7 +2058,16 @@
       "scope": "historical_reference",
       "scope_label": "历史专题",
       "applicability": "版本化Android实现／研究知识，不作为现行实现或操作授权",
-      "revision_mentions": [],
+      "revision_mentions": [
+        "r12",
+        "r14",
+        "r15",
+        "r16",
+        "r17",
+        "r18",
+        "r19",
+        "r5"
+      ],
       "previously_without_inbound_md_link": false
     },
     {
@@ -2214,7 +2119,8 @@
       "revision_mentions": [
         "R12",
         "R19",
-        "R25"
+        "R25",
+        "r12"
       ],
       "previously_without_inbound_md_link": false
     },
@@ -2239,7 +2145,9 @@
       "scope_label": "历史专题",
       "applicability": "版本化Android实现／研究知识，不作为现行实现或操作授权",
       "revision_mentions": [
-        "R12"
+        "R12",
+        "r12",
+        "v1"
       ],
       "previously_without_inbound_md_link": false
     },
@@ -2251,11 +2159,13 @@
       "scope_label": "历史专题",
       "applicability": "版本化Android实现／研究知识，不作为现行实现或操作授权",
       "revision_mentions": [
-        "R9",
         "R11",
         "R12",
         "R19",
-        "R25"
+        "R25",
+        "R9",
+        "r12",
+        "v1"
       ],
       "previously_without_inbound_md_link": false
     },
@@ -2267,7 +2177,11 @@
       "scope_label": "历史专题",
       "applicability": "版本化Android实现／研究知识，不作为现行实现或操作授权",
       "revision_mentions": [
-        "R24"
+        "R24",
+        "r24",
+        "v1",
+        "v2",
+        "v6"
       ],
       "previously_without_inbound_md_link": false
     },
@@ -2280,7 +2194,8 @@
       "applicability": "版本化Android实现／研究知识，不作为现行实现或操作授权",
       "revision_mentions": [
         "R24",
-        "R25"
+        "R25",
+        "r25"
       ],
       "previously_without_inbound_md_link": false
     },
@@ -2293,7 +2208,9 @@
       "applicability": "版本化Android实现／研究知识，不作为现行实现或操作授权",
       "revision_mentions": [
         "R25",
-        "R26"
+        "R26",
+        "r25",
+        "v1"
       ],
       "previously_without_inbound_md_link": false
     },
@@ -2307,7 +2224,9 @@
       "revision_mentions": [
         "R12",
         "R28",
-        "R29"
+        "R29",
+        "r2",
+        "r29"
       ],
       "previously_without_inbound_md_link": false
     },
@@ -2346,11 +2265,12 @@
       "scope_label": "历史专题",
       "applicability": "版本化Android实现／研究知识，不作为现行实现或操作授权",
       "revision_mentions": [
-        "R9",
         "R11",
         "R12",
         "R19",
-        "R25"
+        "R25",
+        "R9",
+        "v1"
       ],
       "previously_without_inbound_md_link": false
     },
@@ -2361,7 +2281,9 @@
       "scope": "historical_reference",
       "scope_label": "历史专题",
       "applicability": "版本化Android实现／研究知识，不作为现行实现或操作授权",
-      "revision_mentions": [],
+      "revision_mentions": [
+        "v1"
+      ],
       "previously_without_inbound_md_link": false
     },
     {
@@ -2372,7 +2294,8 @@
       "scope_label": "历史专题",
       "applicability": "版本化Android实现／研究知识，不作为现行实现或操作授权",
       "revision_mentions": [
-        "R25"
+        "R25",
+        "r1"
       ],
       "previously_without_inbound_md_link": false
     },
@@ -2384,9 +2307,11 @@
       "scope_label": "历史专题",
       "applicability": "版本化Android实现／研究知识，不作为现行实现或操作授权",
       "revision_mentions": [
-        "R9",
         "R12",
-        "R13"
+        "R13",
+        "R9",
+        "r13",
+        "v1"
       ],
       "previously_without_inbound_md_link": false
     },
@@ -2399,7 +2324,9 @@
       "applicability": "版本化Android实现／研究知识，不作为现行实现或操作授权",
       "revision_mentions": [
         "R12",
-        "R14"
+        "R14",
+        "r14",
+        "v1"
       ],
       "previously_without_inbound_md_link": false
     },
@@ -2411,7 +2338,9 @@
       "scope_label": "历史专题",
       "applicability": "版本化Android实现／研究知识，不作为现行实现或操作授权",
       "revision_mentions": [
-        "R15"
+        "R15",
+        "r15",
+        "v1"
       ],
       "previously_without_inbound_md_link": false
     },
@@ -2425,7 +2354,8 @@
       "revision_mentions": [
         "R14",
         "R15",
-        "R16"
+        "R16",
+        "v1"
       ],
       "previously_without_inbound_md_link": false
     },
@@ -2438,7 +2368,9 @@
       "applicability": "版本化Android实现／研究知识，不作为现行实现或操作授权",
       "revision_mentions": [
         "R16",
-        "R17"
+        "R17",
+        "r17",
+        "v1"
       ],
       "previously_without_inbound_md_link": false
     },
@@ -2451,7 +2383,9 @@
       "applicability": "版本化Android实现／研究知识，不作为现行实现或操作授权",
       "revision_mentions": [
         "R17",
-        "R23"
+        "R23",
+        "r23",
+        "v1"
       ],
       "previously_without_inbound_md_link": false
     },
@@ -2463,12 +2397,15 @@
       "scope_label": "历史专题",
       "applicability": "版本化Android实现／研究知识，不作为现行实现或操作授权",
       "revision_mentions": [
+        "R0",
         "R1",
         "R2",
+        "R23",
+        "R24",
         "R3",
         "R4",
-        "R23",
-        "R24"
+        "r24",
+        "v1"
       ],
       "previously_without_inbound_md_link": false
     },
@@ -2480,7 +2417,6 @@
       "scope_label": "历史专题",
       "applicability": "版本化Android实现／研究知识，不作为现行实现或操作授权",
       "revision_mentions": [
-        "R9",
         "R11",
         "R12",
         "R13",
@@ -2491,7 +2427,9 @@
         "R19",
         "R23",
         "R24",
-        "R25"
+        "R25",
+        "R9",
+        "v1"
       ],
       "previously_without_inbound_md_link": false
     },
@@ -2528,7 +2466,8 @@
       "applicability": "版本化Android实现／研究知识，不作为现行实现或操作授权",
       "revision_mentions": [
         "R8",
-        "R9"
+        "R9",
+        "v1"
       ],
       "previously_without_inbound_md_link": false
     },
@@ -2542,7 +2481,9 @@
       "revision_mentions": [
         "R7",
         "R8",
-        "R9"
+        "R9",
+        "r9",
+        "v1"
       ],
       "previously_without_inbound_md_link": false
     },
@@ -2554,9 +2495,12 @@
       "scope_label": "历史专题",
       "applicability": "版本化Android实现／研究知识，不作为现行实现或操作授权",
       "revision_mentions": [
-        "R9",
         "R10",
-        "R11"
+        "R11",
+        "R9",
+        "r10",
+        "r11",
+        "v1"
       ],
       "previously_without_inbound_md_link": false
     },
@@ -2568,8 +2512,11 @@
       "scope_label": "历史专题",
       "applicability": "版本化Android实现／研究知识，不作为现行实现或操作授权",
       "revision_mentions": [
+        "R0",
         "R25",
-        "R26"
+        "R26",
+        "r26",
+        "v1"
       ],
       "previously_without_inbound_md_link": false
     },
@@ -2581,7 +2528,9 @@
       "scope_label": "历史专题",
       "applicability": "版本化Android实现／研究知识，不作为现行实现或操作授权",
       "revision_mentions": [
-        "R28"
+        "R28",
+        "r28",
+        "v1"
       ],
       "previously_without_inbound_md_link": false
     },
@@ -2595,7 +2544,9 @@
       "revision_mentions": [
         "R26",
         "R28",
-        "R29"
+        "R29",
+        "r2",
+        "r29"
       ],
       "previously_without_inbound_md_link": false
     },
@@ -2607,13 +2558,15 @@
       "scope_label": "历史专题",
       "applicability": "版本化Android实现／研究知识，不作为现行实现或操作授权",
       "revision_mentions": [
-        "R9",
         "R10",
         "R11",
         "R12",
         "R26",
         "R28",
-        "R29"
+        "R29",
+        "R9",
+        "r-2-28 RC1",
+        "v1"
       ],
       "previously_without_inbound_md_link": false
     },
@@ -2622,15 +2575,16 @@
       "title": "手机手动卡牌与组件块",
       "group": "24.启动器工作台与手机编辑",
       "scope": "recent_stage",
-      "scope_label": "近期阶段",
+      "scope_label": "版本限定",
       "applicability": "分版本的功能、来源和界面参考，适用范围以各节为准",
       "revision_mentions": [
+        "R3-56",
         "R44",
-        "R45",
         "R48",
-        "v3.1",
         "r-2-27",
-        "r-2-28"
+        "r-2-28",
+        "r-2-28 RC1",
+        "v3.1"
       ],
       "previously_without_inbound_md_link": false
     },
@@ -2639,15 +2593,18 @@
       "title": "AI模式与创作边界",
       "group": "24.启动器工作台与手机编辑",
       "scope": "recent_stage",
-      "scope_label": "近期阶段",
+      "scope_label": "版本限定",
       "applicability": "分版本的功能、来源和界面参考，适用范围以各节为准",
       "revision_mentions": [
         "R35",
         "R40",
         "R42",
         "R48",
+        "r-2-03 RC2",
+        "r-2-04",
+        "r-2-04 RC1",
         "r-2-27",
-        "r-2-28"
+        "r-2-28 RC1"
       ],
       "previously_without_inbound_md_link": false
     },
@@ -2656,31 +2613,40 @@
       "title": "资源检查、交互媒体与文字包",
       "group": "24.启动器工作台与手机编辑",
       "scope": "recent_stage",
-      "scope_label": "近期阶段",
+      "scope_label": "版本限定",
       "applicability": "分版本的功能、来源和界面参考，适用范围以各节为准",
       "revision_mentions": [
         "R43",
         "R45",
         "R46",
         "R47",
-        "R48"
+        "R48",
+        "r-2-57 RC2",
+        "v2"
       ],
       "previously_without_inbound_md_link": false
     },
     {
       "path": "Library-docs/24.启动器工作台与手机编辑/04.界面命名与定位.md",
-      "title": "R48 参考界面命名目录",
+      "title": "启动器界面命名与定位",
       "group": "24.启动器工作台与手机编辑",
       "scope": "recent_stage",
-      "scope_label": "近期阶段",
+      "scope_label": "版本限定",
       "applicability": "分版本的功能、来源和界面参考，适用范围以各节为准",
       "revision_mentions": [
+        "R3-56",
+        "R3-57",
         "R45",
         "R46",
-        "R47",
         "R48",
+        "R58",
+        "R59",
+        "R60",
         "r-2-27",
-        "r-2-28"
+        "r-2-28 RC1",
+        "r-2-55 RC1",
+        "r-2-57 RC2",
+        "v4.1"
       ],
       "previously_without_inbound_md_link": false
     },
@@ -2692,7 +2658,28 @@
       "scope_label": "版本验收与排障",
       "applicability": "分版本记录正式版和开发候选的能力、故障、操作入口及验收范围",
       "revision_mentions": [
+        "R3-27 RC2",
+        "R3-28 RC1",
+        "R3-28-RC1",
+        "R3-29",
+        "R3-42",
+        "R3-42 RC2",
+        "R3-44",
+        "R3-48",
+        "R3-48 RC5",
+        "R3-49",
+        "R3-50 RC1",
+        "R3-51",
+        "R3-51 RC2",
+        "R3-52 RC2",
+        "R3-53",
+        "R3-53 RC1",
+        "R3-54 RC1",
+        "R3-55",
+        "R3-56",
+        "R3-57 RC1",
         "R35",
+        "R4",
         "R40",
         "R42",
         "R44",
@@ -2700,29 +2687,51 @@
         "R48",
         "R51",
         "R52",
-        "v3.1",
+        "R53",
+        "R55",
+        "R56",
+        "R57",
+        "R60",
+        "R61",
+        "R74",
+        "R75",
+        "R76",
+        "R77",
+        "R96",
+        "r-2-01",
+        "r-2-03 RC2",
+        "r-2-04",
+        "r-2-04 RC1",
         "r-2-22",
+        "r-2-22 RC1",
         "r-2-27",
+        "r-2-27 RC2",
         "r-2-28",
-        "R3-28",
-        "R3-54",
-        "R3-53",
-        "v6",
-        "R3-29",
-        "R3-42",
-        "R3-44",
-        "R3-48",
-        "R3-49",
-        "R3-50",
-        "R3-51",
-        "R3-52",
+        "r-2-28 RC1",
+        "r-2-28-rc1",
+        "r-2-60 RC17",
+        "r-2-62 RC1",
+        "r-3-57",
+        "r25",
+        "r3-28",
+        "r3-54",
+        "r3-57",
+        "r52",
+        "r53",
+        "r56",
+        "r57",
+        "r60",
+        "r74",
+        "r77",
+        "v1",
+        "v2",
+        "v3.1",
+        "v4",
+        "v4.1",
         "v5",
         "v5.1",
-        "R3-27",
-        "v4.1",
-        "v4",
-        "v1",
-        "v2"
+        "v6",
+        "v6.1"
       ],
       "previously_without_inbound_md_link": false
     },
@@ -2740,24 +2749,33 @@
         "R24",
         "R28",
         "R29",
+        "R3-50 RC1",
+        "R3-54 RC1",
         "R31",
         "R32",
         "R35",
         "R36",
+        "R4",
         "R40",
         "R42",
         "R45",
         "R46",
         "R48",
         "R51",
-        "v3.1",
-        "r-2-27",
+        "R53",
+        "R57",
+        "R60",
+        "r-2-04",
+        "r-2-27 RC2",
         "r-2-28",
-        "R3-54",
-        "R3-50",
-        "v4",
+        "r-2-28 RC1",
+        "r53",
+        "r57",
+        "r60",
         "v1",
-        "v2"
+        "v2",
+        "v4",
+        "v6"
       ],
       "previously_without_inbound_md_link": false
     },
@@ -2767,13 +2785,16 @@
       "group": "24.启动器工作台与手机编辑",
       "scope": "current_product",
       "scope_label": "版本验收与排障",
-      "applicability": "R3-28 RC1 development ARM64；官方资源清单 11066 下旧 Mod 编辑、导出和离线实战验收",
+      "applicability": "分版本记录正式版和开发候选的能力、故障、操作入口及验收范围",
       "revision_mentions": [
         "R3-24",
-        "R3-25",
-        "R3-26",
         "R3-27",
-        "R3-28"
+        "R3-27 RC2",
+        "R3-28 RC1",
+        "r-3-27-rc2",
+        "r-3-28-rc1",
+        "r3-28",
+        "v2"
       ],
       "previously_without_inbound_md_link": false
     },
@@ -2783,9 +2804,25 @@
       "group": "24.启动器工作台与手机编辑",
       "scope": "historical_reference",
       "scope_label": "历史专题",
-      "applicability": "独立 Android 工具的开发记录、卡牌 Bundle 变长写回与验证范围",
+      "applicability": "版本化Android实现／研究知识，不作为现行实现或操作授权",
       "revision_mentions": [
         "R9"
+      ],
+      "previously_without_inbound_md_link": false
+    },
+    {
+      "path": "Library-docs/24.启动器工作台与手机编辑/09.卡牌文本与自定义蓝字.md",
+      "title": "在手机上写卡牌文本与自定义蓝字",
+      "group": "24.启动器工作台与手机编辑",
+      "scope": "recent_stage",
+      "scope_label": "版本限定",
+      "applicability": "分版本的功能、来源和界面参考，适用范围以各节为准",
+      "revision_mentions": [
+        "R3-57 RC1",
+        "r-3-57",
+        "r3-57",
+        "v6",
+        "v6.1"
       ],
       "previously_without_inbound_md_link": false
     },
@@ -2797,6 +2834,9 @@
       "scope_label": "版本验收与排障",
       "applicability": "分版本记录正式版和开发候选的能力、故障、操作入口及验收范围",
       "revision_mentions": [
+        "R3-28 RC1",
+        "R3-28-RC1",
+        "R3-57 RC1",
         "R42",
         "R43",
         "R44",
@@ -2807,16 +2847,13 @@
         "R49",
         "R50",
         "R51",
-        "v3.1",
-        "r-2-22",
         "r-2-27",
-        "r-2-28",
-        "r-2-29",
-        "R3-54",
-        "v6",
-        "R3-28",
+        "r-2-28-rc1",
+        "r-3-57",
+        "r3-57",
+        "v1",
         "v4",
-        "v1"
+        "v6"
       ],
       "previously_without_inbound_md_link": false
     },
@@ -2826,10 +2863,12 @@
       "group": "25.游戏语言资源与双包分发",
       "scope": "current_product",
       "scope_label": "版本验收与排障",
-      "applicability": "R75／R76 越南语复拷、官方 11066、两包首装与覆盖验收",
+      "applicability": "分版本记录正式版和开发候选的能力、故障、操作入口及验收范围",
       "revision_mentions": [
         "R75",
-        "R76"
+        "R76",
+        "r74",
+        "r77"
       ],
       "previously_without_inbound_md_link": false
     },
@@ -2839,7 +2878,7 @@
       "group": "26.Unity整卡调色的依赖排查",
       "scope": "current_product",
       "scope_label": "版本验收与排障",
-      "applicability": "R66 整表覆盖触发牌组与库存清理、事务恢复和保留卡牌身份复验",
+      "applicability": "分版本记录正式版和开发候选的能力、故障、操作入口及验收范围",
       "revision_mentions": [
         "R66"
       ],
@@ -2851,7 +2890,7 @@
       "group": "26.Unity整卡调色的依赖排查",
       "scope": "current_product",
       "scope_label": "版本验收与排障",
-      "applicability": "R65–R72 共享动画、外部 Sprite、ETC2 与材质依赖排查和复验",
+      "applicability": "分版本记录正式版和开发候选的能力、故障、操作入口及验收范围",
       "revision_mentions": [
         "R65",
         "R66",
@@ -2860,19 +2899,69 @@
         "R69",
         "R70",
         "R71",
-        "R72"
+        "R72",
+        "r72"
+      ],
+      "previously_without_inbound_md_link": false
+    },
+    {
+      "path": "Library-docs/27.离线游玩与本地账号/01.离线启动链依赖什么.md",
+      "title": "01. 离线启动链依赖什么",
+      "group": "27.离线游玩与本地账号",
+      "scope": "current_product",
+      "scope_label": "版本验收与排障",
+      "applicability": "分版本记录正式版和开发候选的能力、故障、操作入口及验收范围",
+      "revision_mentions": [
+        "R3-48"
+      ],
+      "previously_without_inbound_md_link": false
+    },
+    {
+      "path": "Library-docs/27.离线游玩与本地账号/02.零依赖启动的三处失败.md",
+      "title": "02. 零依赖启动的三处失败",
+      "group": "27.离线游玩与本地账号",
+      "scope": "current_product",
+      "scope_label": "版本验收与排障",
+      "applicability": "分版本记录正式版和开发候选的能力、故障、操作入口及验收范围",
+      "revision_mentions": [
+        "R3-48"
+      ],
+      "previously_without_inbound_md_link": false
+    },
+    {
+      "path": "Library-docs/27.离线游玩与本地账号/03.内置种子与构建验收.md",
+      "title": "03. 内置种子与构建验收",
+      "group": "27.离线游玩与本地账号",
+      "scope": "current_product",
+      "scope_label": "版本验收与排障",
+      "applicability": "分版本记录正式版和开发候选的能力、故障、操作入口及验收范围",
+      "revision_mentions": [
+        "R3-48"
+      ],
+      "previously_without_inbound_md_link": false
+    },
+    {
+      "path": "Library-docs/27.离线游玩与本地账号/README.md",
+      "title": "27. 离线游玩与本地账号",
+      "group": "27.离线游玩与本地账号",
+      "scope": "current_product",
+      "scope_label": "版本验收与排障",
+      "applicability": "分版本记录正式版和开发候选的能力、故障、操作入口及验收范围",
+      "revision_mentions": [
+        "R3-48"
       ],
       "previously_without_inbound_md_link": false
     },
     {
       "path": "Library-docs/27.离线游玩与本地账号/游玩指南.md",
-      "title": "离线游玩与本地账号",
+      "title": "27 · 离线游玩与本地账号",
       "group": "27.离线游玩与本地账号",
       "scope": "current_product",
       "scope_label": "版本验收与排障",
-      "applicability": "选择游玩方式、换回个人档和排查首次启动问题",
+      "applicability": "分版本记录正式版和开发候选的能力、故障、操作入口及验收范围",
       "revision_mentions": [
-        "R3-54",
+        "R3-54 RC1",
+        "r3-54",
         "v6"
       ],
       "previously_without_inbound_md_link": false
@@ -2885,6 +2974,9 @@
       "scope_label": "维护导航",
       "applicability": "当前导航、协作或许可入口；发布授权不从历史文档继承",
       "revision_mentions": [
+        "R19",
+        "R3-48",
+        "R9",
         "v2"
       ],
       "previously_without_inbound_md_link": false
@@ -2894,7 +2986,7 @@
       "title": "PVZH 资料图书馆 - 前言",
       "group": "root",
       "scope": "data_method",
-      "scope_label": "原版方法",
+      "scope_label": "旧版方法",
       "applicability": "原版结构与制作方法；实际字段、版本、输入仍需核对",
       "revision_mentions": [],
       "previously_without_inbound_md_link": false
@@ -2940,6 +3032,19 @@
       "previously_without_inbound_md_link": true
     },
     {
+      "path": "MAP.md",
+      "title": "PVZH-Library 2.0 任务地图",
+      "group": "root",
+      "scope": "maintenance",
+      "scope_label": "维护导航",
+      "applicability": "当前导航、协作或许可入口；发布授权不从历史文档继承",
+      "revision_mentions": [
+        "R3-57",
+        "v6"
+      ],
+      "previously_without_inbound_md_link": false
+    },
+    {
       "path": "MIGRATION.md",
       "title": "项目迁移记录",
       "group": "root",
@@ -2957,32 +3062,13 @@
       "scope_label": "维护导航",
       "applicability": "当前导航、协作或许可入口；发布授权不从历史文档继承",
       "revision_mentions": [
-        "R9",
         "R19",
-        "v3.1",
-        "r-2-22",
-        "r-2-28",
-        "r-2-32",
-        "v6",
-        "R3-54",
-        "v1"
-      ],
-      "previously_without_inbound_md_link": false
-    },
-    {
-      "path": "README_zh_CN.md",
-      "title": "PvZ Heroes Advanced Modding Library",
-      "group": "root",
-      "scope": "maintenance",
-      "scope_label": "维护导航",
-      "applicability": "当前导航、协作或许可入口；发布授权不从历史文档继承",
-      "revision_mentions": [
-        "v3.1",
-        "r-2-22",
-        "r-2-28",
-        "r-2-32",
-        "v6",
-        "R3-54"
+        "R3-57 RC1",
+        "R9",
+        "r-3-57",
+        "r3-57",
+        "v1",
+        "v6"
       ],
       "previously_without_inbound_md_link": false
     },
@@ -2994,13 +3080,27 @@
       "scope_label": "维护导航",
       "applicability": "当前导航、协作或许可入口；发布授权不从历史文档继承",
       "revision_mentions": [
-        "v3.1",
-        "r-2-22",
-        "r-2-28",
-        "r-2-32",
-        "v6",
-        "R3-54",
-        "v1"
+        "R3-57 RC1",
+        "r-3-57",
+        "r3-57",
+        "v1",
+        "v6"
+      ],
+      "previously_without_inbound_md_link": false
+    },
+    {
+      "path": "README_zh_CN.md",
+      "title": "PvZ Heroes Advanced Modding Library",
+      "group": "root",
+      "scope": "maintenance",
+      "scope_label": "维护导航",
+      "applicability": "当前导航、协作或许可入口；发布授权不从历史文档继承",
+      "revision_mentions": [
+        "R3-57 RC1",
+        "r-3-57",
+        "r3-57",
+        "v1",
+        "v6"
       ],
       "previously_without_inbound_md_link": false
     },
@@ -3055,7 +3155,8 @@
       "scope_label": "任务方法",
       "applicability": "基础制作／验收方法与案例，具体输入和版本按文内边界核对",
       "revision_mentions": [
-        "R19"
+        "R19",
+        "v1"
       ],
       "previously_without_inbound_md_link": false
     },
@@ -3067,7 +3168,9 @@
       "scope_label": "任务方法",
       "applicability": "基础制作／验收方法与案例，具体输入和版本按文内边界核对",
       "revision_mentions": [
-        "R19"
+        "R19",
+        "v1.67.8",
+        "v2"
       ],
       "previously_without_inbound_md_link": false
     },
@@ -3079,7 +3182,8 @@
       "scope_label": "任务方法",
       "applicability": "基础制作／验收方法与案例，具体输入和版本按文内边界核对",
       "revision_mentions": [
-        "R19"
+        "R19",
+        "v3"
       ],
       "previously_without_inbound_md_link": false
     },
@@ -3091,11 +3195,12 @@
       "scope_label": "任务方法",
       "applicability": "基础制作／验收方法与案例，具体输入和版本按文内边界核对",
       "revision_mentions": [
-        "R9",
         "R10",
         "R11",
         "R12",
-        "R19"
+        "R19",
+        "R9",
+        "v1"
       ],
       "previously_without_inbound_md_link": false
     },
@@ -3146,7 +3251,6 @@
       "scope_label": "历史专题",
       "applicability": "版本化Android实现／研究知识，不作为现行实现或操作授权",
       "revision_mentions": [
-        "R9",
         "R11",
         "R12",
         "R14",
@@ -3154,7 +3258,9 @@
         "R16",
         "R17",
         "R19",
-        "R25"
+        "R25",
+        "R9",
+        "v1"
       ],
       "previously_without_inbound_md_link": false
     },
@@ -3166,10 +3272,11 @@
       "scope_label": "历史专题",
       "applicability": "版本化Android实现／研究知识，不作为现行实现或操作授权",
       "revision_mentions": [
-        "R9",
         "R10",
         "R11",
-        "R28"
+        "R28",
+        "R9",
+        "v1"
       ],
       "previously_without_inbound_md_link": false
     },
@@ -3181,12 +3288,13 @@
       "scope_label": "历史专题",
       "applicability": "版本化Android实现／研究知识，不作为现行实现或操作授权",
       "revision_mentions": [
-        "R9",
         "R10",
         "R11",
         "R26",
         "R28",
-        "R29"
+        "R29",
+        "R9",
+        "v1"
       ],
       "previously_without_inbound_md_link": false
     },
@@ -3201,7 +3309,8 @@
         "R12",
         "R25",
         "R28",
-        "R29"
+        "R29",
+        "r29"
       ],
       "previously_without_inbound_md_link": false
     },
@@ -3214,7 +3323,8 @@
       "applicability": "版本化Android实现／研究知识，不作为现行实现或操作授权",
       "revision_mentions": [
         "R12",
-        "R13"
+        "R13",
+        "v1"
       ],
       "previously_without_inbound_md_link": false
     },
@@ -3226,7 +3336,8 @@
       "scope_label": "历史专题",
       "applicability": "版本化Android实现／研究知识，不作为现行实现或操作授权",
       "revision_mentions": [
-        "R23"
+        "R23",
+        "v1"
       ],
       "previously_without_inbound_md_link": false
     },
@@ -3238,9 +3349,10 @@
       "scope_label": "历史专题",
       "applicability": "版本化Android实现／研究知识，不作为现行实现或操作授权",
       "revision_mentions": [
-        "R4",
+        "R0",
         "R23",
-        "R24"
+        "R24",
+        "R4"
       ],
       "previously_without_inbound_md_link": false
     },
@@ -3252,7 +3364,10 @@
       "scope_label": "历史专题",
       "applicability": "版本化Android实现／研究知识，不作为现行实现或操作授权",
       "revision_mentions": [
-        "R24"
+        "R24",
+        "v1",
+        "v2",
+        "v6"
       ],
       "previously_without_inbound_md_link": false
     },
@@ -3265,7 +3380,8 @@
       "applicability": "版本化Android实现／研究知识，不作为现行实现或操作授权",
       "revision_mentions": [
         "R25",
-        "R26"
+        "R26",
+        "v1"
       ],
       "previously_without_inbound_md_link": false
     },
@@ -3277,16 +3393,17 @@
       "scope_label": "版本验收与排障",
       "applicability": "分版本记录正式版和开发候选的能力、故障、操作入口及验收范围",
       "revision_mentions": [
-        "R42",
         "R43",
         "R45",
         "R48",
         "R49",
         "R50",
         "R51",
-        "v3.1",
-        "r-2-22",
-        "r-2-28"
+        "R53",
+        "r-2-03 RC2",
+        "r-2-04",
+        "r53",
+        "v1"
       ],
       "previously_without_inbound_md_link": false
     },
@@ -3299,13 +3416,22 @@
       "applicability": "当前导航、协作或许可入口；发布授权不从历史文档继承",
       "revision_mentions": [
         "R25",
-        "R42",
-        "R48",
-        "R51",
-        "v3.1",
-        "r-2-22",
-        "r-2-28"
+        "R3-48",
+        "R53",
+        "r-2-04",
+        "r-2-04 RC1",
+        "r53"
       ],
+      "previously_without_inbound_md_link": false
+    },
+    {
+      "path": "agents/knowledge.md",
+      "title": "知识登记与增量检查",
+      "group": "agents",
+      "scope": "historical_reference",
+      "scope_label": "历史专题",
+      "applicability": "版本化Android实现／研究知识，不作为现行实现或操作授权",
+      "revision_mentions": [],
       "previously_without_inbound_md_link": false
     },
     {
@@ -3360,7 +3486,9 @@
       "scope_label": "历史检查",
       "applicability": "该日期归档／检查结果，不能当作当前重新实测",
       "revision_mentions": [
-        "R25"
+        "R25",
+        "r1",
+        "r2"
       ],
       "previously_without_inbound_md_link": false
     },
@@ -3398,7 +3526,8 @@
       "scope_label": "历史检查",
       "applicability": "该日期归档／检查结果，不能当作当前重新实测",
       "revision_mentions": [
-        "R9"
+        "R9",
+        "v1"
       ],
       "previously_without_inbound_md_link": false
     },
@@ -3410,11 +3539,11 @@
       "scope_label": "历史检查",
       "applicability": "该日期归档／检查结果，不能当作当前重新实测",
       "revision_mentions": [
-        "R9",
         "R11",
         "R12",
         "R19",
-        "R25"
+        "R25",
+        "R9"
       ],
       "previously_without_inbound_md_link": false
     },
@@ -3426,9 +3555,9 @@
       "scope_label": "历史检查",
       "applicability": "该日期归档／检查结果，不能当作当前重新实测",
       "revision_mentions": [
-        "R9",
         "R10",
-        "R11"
+        "R11",
+        "R9"
       ],
       "previously_without_inbound_md_link": false
     },
@@ -3443,6 +3572,230 @@
         "R48"
       ],
       "previously_without_inbound_md_link": true
+    },
+    {
+      "path": "guides/graphics/animation.md",
+      "title": "提取、预览与导出一个动作",
+      "group": "topics",
+      "scope": "guide",
+      "scope_label": "操作指南",
+      "applicability": "按具体输入、工具和限制使用",
+      "revision_mentions": [],
+      "previously_without_inbound_md_link": false
+    },
+    {
+      "path": "guides/graphics/sprites.md",
+      "title": "从一个角色导出静态拼图",
+      "group": "topics",
+      "scope": "guide",
+      "scope_label": "操作指南",
+      "applicability": "按具体输入、工具和限制使用",
+      "revision_mentions": [],
+      "previously_without_inbound_md_link": false
+    },
+    {
+      "path": "guides/graphics/textures.md",
+      "title": "定位、导出和替换一张贴图",
+      "group": "topics",
+      "scope": "guide",
+      "scope_label": "操作指南",
+      "applicability": "按具体输入、工具和限制使用",
+      "revision_mentions": [],
+      "previously_without_inbound_md_link": false
+    },
+    {
+      "path": "guides/save-safety.md",
+      "title": "存档异常时先保护进度",
+      "group": "topics",
+      "scope": "guide",
+      "scope_label": "操作指南",
+      "applicability": "按具体输入、工具和限制使用",
+      "revision_mentions": [],
+      "previously_without_inbound_md_link": false
+    },
+    {
+      "path": "guides/tool-safety.md",
+      "title": "编辑前核对输入和输出",
+      "group": "topics",
+      "scope": "guide",
+      "scope_label": "操作指南",
+      "applicability": "按具体输入、工具和限制使用",
+      "revision_mentions": [],
+      "previously_without_inbound_md_link": false
+    },
+    {
+      "path": "knowledge/animation/clip.md",
+      "title": "AnimationClip 的曲线、时间与 Sprite 换帧",
+      "group": "topics",
+      "scope": "topic",
+      "scope_label": "正式知识",
+      "applicability": "以主题页所列状态、范围和证据为准",
+      "revision_mentions": [
+        "v7"
+      ],
+      "previously_without_inbound_md_link": false
+    },
+    {
+      "path": "knowledge/animation/matrix.md",
+      "title": "父子节点矩阵与局部坐标",
+      "group": "topics",
+      "scope": "topic",
+      "scope_label": "正式知识",
+      "applicability": "以主题页所列状态、范围和证据为准",
+      "revision_mentions": [],
+      "previously_without_inbound_md_link": false
+    },
+    {
+      "path": "knowledge/animation/render.md",
+      "title": "SpriteRenderer 显隐、层序与固定画布",
+      "group": "topics",
+      "scope": "topic",
+      "scope_label": "正式知识",
+      "applicability": "以主题页所列状态、范围和证据为准",
+      "revision_mentions": [],
+      "previously_without_inbound_md_link": false
+    },
+    {
+      "path": "knowledge/animation/support.md",
+      "title": "AM、公开 Python 和原引擎分别能证明什么",
+      "group": "topics",
+      "scope": "topic",
+      "scope_label": "正式知识",
+      "applicability": "以主题页所列状态、范围和证据为准",
+      "revision_mentions": [
+        "R3-20",
+        "R3-58",
+        "R3-58 RC1",
+        "R3-58 RC4",
+        "R3-59 RC1",
+        "R3-59 RC3",
+        "R3-60 RC1",
+        "R3-8 RC1",
+        "v7"
+      ],
+      "previously_without_inbound_md_link": false
+    },
+    {
+      "path": "knowledge/assets/atlas.md",
+      "title": "图集旋转、UV 与 Tight Mesh 的适用限制",
+      "group": "topics",
+      "scope": "topic",
+      "scope_label": "正式知识",
+      "applicability": "以主题页所列状态、范围和证据为准",
+      "revision_mentions": [],
+      "previously_without_inbound_md_link": false
+    },
+    {
+      "path": "knowledge/assets/pivot.md",
+      "title": "Sprite 轴心与非对称裁剪",
+      "group": "topics",
+      "scope": "topic",
+      "scope_label": "正式知识",
+      "applicability": "以主题页所列状态、范围和证据为准",
+      "revision_mentions": [],
+      "previously_without_inbound_md_link": false
+    },
+    {
+      "path": "knowledge/assets/rect.md",
+      "title": "判定 Sprite 的原始矩形和解码画布",
+      "group": "topics",
+      "scope": "topic",
+      "scope_label": "正式知识",
+      "applicability": "以主题页所列状态、范围和证据为准",
+      "revision_mentions": [],
+      "previously_without_inbound_md_link": false
+    },
+    {
+      "path": "knowledge/assets/references.md",
+      "title": "从卡牌身份找到实际绘制的 Sprite",
+      "group": "topics",
+      "scope": "topic",
+      "scope_label": "正式知识",
+      "applicability": "以主题页所列状态、范围和证据为准",
+      "revision_mentions": [
+        "R3-58"
+      ],
+      "previously_without_inbound_md_link": false
+    },
+    {
+      "path": "knowledge/audio/repack.md",
+      "title": "BNK 区块、媒体引用与安全回包",
+      "group": "topics",
+      "scope": "topic",
+      "scope_label": "正式知识",
+      "applicability": "以主题页所列状态、范围和证据为准",
+      "revision_mentions": [
+        "v132",
+        "v7"
+      ],
+      "previously_without_inbound_md_link": false
+    },
+    {
+      "path": "knowledge/cards/roundtrip.md",
+      "title": "卡牌组件的保留、局部编辑与往返验证",
+      "group": "topics",
+      "scope": "topic",
+      "scope_label": "正式知识",
+      "applicability": "以主题页所列状态、范围和证据为准",
+      "revision_mentions": [],
+      "previously_without_inbound_md_link": false
+    },
+    {
+      "path": "knowledge/cards/text.md",
+      "title": "卡牌文字、生成来源与蓝字的引用",
+      "group": "topics",
+      "scope": "topic",
+      "scope_label": "正式知识",
+      "applicability": "以主题页所列状态、范围和证据为准",
+      "revision_mentions": [
+        "R3-55",
+        "R3-56 RC1",
+        "R3-57",
+        "R3-57 RC1",
+        "R3-65"
+      ],
+      "previously_without_inbound_md_link": false
+    },
+    {
+      "path": "knowledge/localization/display.md",
+      "title": "语言资源齐全后如何核对实际显示",
+      "group": "topics",
+      "scope": "topic",
+      "scope_label": "正式知识",
+      "applicability": "以主题页所列状态、范围和证据为准",
+      "revision_mentions": [
+        "R3-64",
+        "R3-64 RC4",
+        "R3-65",
+        "R3-65 RC3",
+        "R3-66 RC2",
+        "r-3-57",
+        "v7"
+      ],
+      "previously_without_inbound_md_link": false
+    },
+    {
+      "path": "knowledge/saves/offline.md",
+      "title": "离线启动的分段判断与首次使用",
+      "group": "topics",
+      "scope": "topic",
+      "scope_label": "正式知识",
+      "applicability": "以主题页所列状态、范围和证据为准",
+      "revision_mentions": [
+        "R3-49 RC2",
+        "R3-60",
+        "R3-60 RC1",
+        "R3-61",
+        "R3-61 RC1",
+        "R3-62",
+        "R3-62 RC1",
+        "R3-67",
+        "R3-67 RC2",
+        "v6",
+        "v6.1",
+        "v7"
+      ],
+      "previously_without_inbound_md_link": false
     },
     {
       "path": "mods/local-inventory/GITHUB_SCOPE.md",
@@ -3461,12 +3814,14 @@
       "scope": "history",
       "scope_label": "项目历史",
       "applicability": "迁移／计划／变更历史，非新的执行指令",
-      "revision_mentions": [],
+      "revision_mentions": [
+        "v1"
+      ],
       "previously_without_inbound_md_link": true
     },
     {
       "path": "mods/local-inventory/README.md",
-      "title": "PVZH Local Inventory Mod Base",
+      "title": "PvZH AM: Local Inventory Mod Base",
       "group": "mods/local-inventory",
       "scope": "tool_contract",
       "scope_label": "工具合同",
@@ -3481,7 +3836,11 @@
       "scope": "history",
       "scope_label": "项目历史",
       "applicability": "迁移／计划／变更历史，非新的执行指令",
-      "revision_mentions": [],
+      "revision_mentions": [
+        "v1",
+        "v2",
+        "v3"
+      ],
       "previously_without_inbound_md_link": false
     },
     {
@@ -3491,7 +3850,9 @@
       "scope": "tool_contract",
       "scope_label": "工具合同",
       "applicability": "所属公开工具的代码／schema／README合同，不能与Android产品互换",
-      "revision_mentions": [],
+      "revision_mentions": [
+        "v1"
+      ],
       "previously_without_inbound_md_link": true
     },
     {
@@ -3501,7 +3862,12 @@
       "scope": "tool_contract",
       "scope_label": "工具合同",
       "applicability": "所属公开工具的代码／schema／README合同，不能与Android产品互换",
-      "revision_mentions": [],
+      "revision_mentions": [
+        "r2",
+        "v1",
+        "v2",
+        "v3"
+      ],
       "previously_without_inbound_md_link": false
     },
     {
@@ -3531,7 +3897,11 @@
       "scope": "tool_contract",
       "scope_label": "工具合同",
       "applicability": "所属公开工具的代码／schema／README合同，不能与Android产品互换",
-      "revision_mentions": [],
+      "revision_mentions": [
+        "v1",
+        "v2",
+        "v3"
+      ],
       "previously_without_inbound_md_link": false
     },
     {
@@ -3541,7 +3911,9 @@
       "scope": "tool_contract",
       "scope_label": "工具合同",
       "applicability": "所属公开工具的代码／schema／README合同，不能与Android产品互换",
-      "revision_mentions": [],
+      "revision_mentions": [
+        "v1"
+      ],
       "previously_without_inbound_md_link": false
     },
     {
@@ -3551,7 +3923,11 @@
       "scope": "tool_contract",
       "scope_label": "工具合同",
       "applicability": "所属公开工具的代码／schema／README合同，不能与Android产品互换",
-      "revision_mentions": [],
+      "revision_mentions": [
+        "v1",
+        "v2",
+        "v3"
+      ],
       "previously_without_inbound_md_link": true
     },
     {
@@ -3561,7 +3937,10 @@
       "scope": "tool_contract",
       "scope_label": "工具合同",
       "applicability": "所属公开工具的代码／schema／README合同，不能与Android产品互换",
-      "revision_mentions": [],
+      "revision_mentions": [
+        "r2",
+        "v1"
+      ],
       "previously_without_inbound_md_link": true
     },
     {
@@ -3571,7 +3950,11 @@
       "scope": "tool_contract",
       "scope_label": "工具合同",
       "applicability": "所属公开工具的代码／schema／README合同，不能与Android产品互换",
-      "revision_mentions": [],
+      "revision_mentions": [
+        "v1",
+        "v2",
+        "v3"
+      ],
       "previously_without_inbound_md_link": false
     },
     {
@@ -3581,7 +3964,11 @@
       "scope": "history",
       "scope_label": "项目历史",
       "applicability": "迁移／计划／变更历史，非新的执行指令",
-      "revision_mentions": [],
+      "revision_mentions": [
+        "v1",
+        "v2",
+        "v3"
+      ],
       "previously_without_inbound_md_link": false
     },
     {
@@ -3595,76 +3982,78 @@
       "previously_without_inbound_md_link": true
     },
     {
-      "path": "pvzh-launcher/source-preview/README.md",
-      "title": "PvZH AM 公开源码预览授权",
+      "path": "pvzh-launcher/README.md",
+      "title": "PvZ Heroes Advanced Modding Library",
       "group": "pvzh-launcher",
-      "scope": "maintenance",
-      "scope_label": "维护导航",
-      "applicability": "公开预览的许可范围与第三方声明",
+      "scope": "recent_stage",
+      "scope_label": "版本限定",
+      "applicability": "分版本的功能、来源和界面参考，适用范围以各节为准",
       "revision_mentions": [
-        "R73"
+        "R3-28 RC1",
+        "R3-28-RC1",
+        "R3-54 RC1",
+        "R3-57 RC1",
+        "R44",
+        "R64",
+        "R73",
+        "R74",
+        "R75",
+        "R76",
+        "R77",
+        "r-2-44",
+        "r-2-44 RC1",
+        "r-2-64",
+        "r-2-64 RC1",
+        "r-3-57",
+        "r3-57",
+        "r73",
+        "r74",
+        "r77",
+        "v4",
+        "v5",
+        "v5.1",
+        "v6",
+        "v6.1"
       ],
       "previously_without_inbound_md_link": false
     },
     {
-      "path": "pvzh-launcher/README.md",
-      "title": "PVZH 启动器",
+      "path": "pvzh-launcher/i18n/r-3-57/README.md",
+      "title": "R3-57 RC1 界面翻译贡献指南",
       "group": "pvzh-launcher",
-      "scope": "recent_stage",
-      "scope_label": "近期阶段",
-      "applicability": "v6 更新日志、R3-54 RC1 开发进度、公开源码预览与分版本语言资料",
+      "scope": "maintenance",
+      "scope_label": "维护导航",
+      "applicability": "当前导航、协作或许可入口；发布授权不从历史文档继承",
       "revision_mentions": [
-        "r-2-29",
-        "r-2-30",
-        "r-2-32",
-        "r-2-44",
+        "R3-57 RC1",
         "r-2-64",
-        "R3-28",
-        "v6",
-        "R3-54",
-        "v5.1",
-        "v5",
-        "v4"
+        "v6.1"
+      ],
+      "previously_without_inbound_md_link": false
+    },
+    {
+      "path": "pvzh-launcher/source-preview/README.md",
+      "title": "PvZH AM 公开源码预览 / Public source previews",
+      "group": "pvzh-launcher",
+      "scope": "maintenance",
+      "scope_label": "维护导航",
+      "applicability": "当前导航、协作或许可入口；发布授权不从历史文档继承",
+      "revision_mentions": [
+        "R73",
+        "r73"
       ],
       "previously_without_inbound_md_link": false
     },
     {
       "path": "pvzh-launcher/source-preview/r73-rc1/README.md",
-      "title": "R73 RC1 源码预览",
+      "title": "R73 RC1 Source Preview",
       "group": "pvzh-launcher",
       "scope": "recent_stage",
-      "scope_label": "近期阶段",
-      "applicability": "R73 RC1 离线源码，涵盖 ZIP 校验、卡牌与关卡编辑、Unity 美术读取及非官方 Mod 声明",
+      "scope_label": "版本限定",
+      "applicability": "分版本的功能、来源和界面参考，适用范围以各节为准",
       "revision_mentions": [
-        "r-2-73"
-      ],
-      "previously_without_inbound_md_link": false
-    },
-    {
-      "path": "pvzh-launcher/translation-fixes/ISSUES.md",
-      "title": "翻译问题清单",
-      "group": "pvzh-launcher",
-      "scope": "maintenance",
-      "scope_label": "维护导航",
-      "applicability": "R44 社区修正与重建条件建议的交接；FIX-001 至 FIX-039 见 R73 RC1 编辑器采纳记录",
-      "revision_mentions": [
-        "r-2-44",
-        "r-2-64",
-        "r-2-73"
-      ],
-      "previously_without_inbound_md_link": false
-    },
-    {
-      "path": "pvzh-launcher/translation-fixes/README.md",
-      "title": "翻译修正交接包",
-      "group": "pvzh-launcher",
-      "scope": "maintenance",
-      "scope_label": "维护导航",
-      "applicability": "R44 社区修正、条件建议和 R73 RC1 编辑器采纳；签名 APK DEX 核对通过，设备 UI 未验",
-      "revision_mentions": [
-        "r-2-44",
-        "r-2-64",
-        "r-2-73"
+        "R73",
+        "v22"
       ],
       "previously_without_inbound_md_link": false
     },
@@ -3674,10 +4063,72 @@
       "group": "pvzh-launcher",
       "scope": "maintenance",
       "scope_label": "维护导航",
-      "applicability": "贡献提交署名、R44/R64 词条状态与文档来源；PVZH1 文件头必须精确保留；实际 APK 采纳未验证",
+      "applicability": "当前导航、协作或许可入口；发布授权不从历史文档继承",
       "revision_mentions": [
-        "r-2-44",
+        "R44",
+        "R64",
         "r-2-64"
+      ],
+      "previously_without_inbound_md_link": false
+    },
+    {
+      "path": "pvzh-launcher/translation-fixes/ISSUES.md",
+      "title": "翻译问题清单 / Correction index",
+      "group": "pvzh-launcher",
+      "scope": "maintenance",
+      "scope_label": "维护导航",
+      "applicability": "当前导航、协作或许可入口；发布授权不从历史文档继承",
+      "revision_mentions": [
+        "R44",
+        "R64",
+        "R73",
+        "r73"
+      ],
+      "previously_without_inbound_md_link": false
+    },
+    {
+      "path": "pvzh-launcher/translation-fixes/README.md",
+      "title": "翻译修正交接包 / Translation correction handoff",
+      "group": "pvzh-launcher",
+      "scope": "maintenance",
+      "scope_label": "维护导航",
+      "applicability": "当前导航、协作或许可入口；发布授权不从历史文档继承",
+      "revision_mentions": [
+        "R44",
+        "R64",
+        "R72",
+        "R73",
+        "r73"
+      ],
+      "previously_without_inbound_md_link": false
+    },
+    {
+      "path": "reference/am-observations.md",
+      "title": "AM 候选的匿名对照记录",
+      "group": "topics",
+      "scope": "maintenance",
+      "scope_label": "维护导航",
+      "applicability": "当前导航、协作或许可入口；发布授权不从历史文档继承",
+      "revision_mentions": [
+        "R3-49 RC2",
+        "R3-55 RC1",
+        "R3-56 RC1",
+        "R3-57 RC1",
+        "R3-58 RC1",
+        "R3-58 RC4",
+        "R3-59 RC1",
+        "R3-59 RC3",
+        "R3-60 RC1",
+        "R3-61 RC1",
+        "R3-61 RC2",
+        "R3-62 RC1",
+        "R3-64 RC4",
+        "R3-65",
+        "R3-65 RC1",
+        "R3-65 RC3",
+        "R3-66 RC2",
+        "R3-67",
+        "v7"
       ],
       "previously_without_inbound_md_link": false
     },
@@ -3693,12 +4144,14 @@
     },
     {
       "path": "tools/auto-paper-doll/README.md",
-      "title": "纸片人资源工具",
+      "title": "Unity 纸片人资源重构工具",
       "group": "tools/auto-paper-doll",
       "scope": "tool_contract",
       "scope_label": "工具合同",
       "applicability": "所属公开工具的代码／schema／README合同，不能与Android产品互换",
-      "revision_mentions": [],
+      "revision_mentions": [
+        "v2.6"
+      ],
       "previously_without_inbound_md_link": false
     },
     {
@@ -3708,7 +4161,9 @@
       "scope": "tool_contract",
       "scope_label": "工具合同",
       "applicability": "所属公开工具的代码／schema／README合同，不能与Android产品互换",
-      "revision_mentions": [],
+      "revision_mentions": [
+        "v2.1"
+      ],
       "previously_without_inbound_md_link": false
     },
     {
@@ -3718,7 +4173,9 @@
       "scope": "tool_contract",
       "scope_label": "工具合同",
       "applicability": "所属公开工具的代码／schema／README合同，不能与Android产品互换",
-      "revision_mentions": [],
+      "revision_mentions": [
+        "v3.0"
+      ],
       "previously_without_inbound_md_link": false
     },
     {
@@ -3738,7 +4195,9 @@
       "scope": "tool_contract",
       "scope_label": "工具合同",
       "applicability": "所属公开工具的代码／schema／README合同，不能与Android产品互换",
-      "revision_mentions": [],
+      "revision_mentions": [
+        "v1"
+      ],
       "previously_without_inbound_md_link": false
     },
     {
@@ -3748,7 +4207,9 @@
       "scope": "tool_contract",
       "scope_label": "工具合同",
       "applicability": "所属公开工具的代码／schema／README合同，不能与Android产品互换",
-      "revision_mentions": [],
+      "revision_mentions": [
+        "v1"
+      ],
       "previously_without_inbound_md_link": false
     },
     {
@@ -3757,8 +4218,10 @@
       "group": "tools/pvzh-uabe",
       "scope": "tool_contract",
       "scope_label": "工具合同",
-      "applicability": "独立 Android 历史工具的构建、操作流程和 GPL 许可范围",
-      "revision_mentions": [],
+      "applicability": "所属公开工具的代码／schema／README合同，不能与Android产品互换",
+      "revision_mentions": [
+        "v1.15.0"
+      ],
       "previously_without_inbound_md_link": false
     },
     {
@@ -3769,21 +4232,32 @@
       "scope_label": "维护导航",
       "applicability": "当前导航、协作或许可入口；发布授权不从历史文档继承",
       "revision_mentions": [
-        "R9",
+        "R12",
         "R19",
         "R25",
-        "R42",
-        "R48",
-        "R51",
-        "r-2-28",
-        "r-2-30",
-        "R3-28",
-        "R3-48",
         "R3-15",
         "R3-16",
-        "R3-18",
         "R3-17",
-        "R3-24"
+        "R3-18",
+        "R3-24",
+        "R3-28",
+        "R3-28 RC1",
+        "R3-28-RC1",
+        "R3-57 RC1",
+        "R44",
+        "R64",
+        "R65",
+        "R66",
+        "R72",
+        "R73",
+        "R75",
+        "R76",
+        "R9",
+        "r-3-57",
+        "r3-57",
+        "r73",
+        "v1",
+        "v6"
       ],
       "previously_without_inbound_md_link": false
     },
@@ -3828,12 +4302,255 @@
       "previously_without_inbound_md_link": true
     }
   ],
-  "limits": [
-    "Indexing is navigation work only; no new model/device/gameplay verification.",
-    "Android launcher capabilities do not change public Python/static-tool contracts.",
-    "All document paths are repository-internal relative paths; source revision mentions are detected text, not claims of completed implementation.",
-    "No APK, full runtime, credential, account or signing material is copied into this catalog.",
-    "Historical authorizations, deadlines and shutdown records are not current instructions.",
-    "Older physical artifacts follow user-approved retirement and dependency decoupling; this catalog does not delete originals."
-  ]
+  "groups": [
+    {
+      "id": "topics",
+      "anchor": "topics",
+      "title": "Library 2.0 知识与指南",
+      "count": 19
+    },
+    {
+      "id": "root",
+      "title": "导航、入门与许可",
+      "anchor": "root",
+      "count": 13
+    },
+    {
+      "id": "pvzh-launcher",
+      "title": "PVZH 启动器",
+      "anchor": "pvzh-launcher",
+      "count": 7
+    },
+    {
+      "id": "24.启动器工作台与手机编辑",
+      "title": "24.启动器工作台与手机编辑",
+      "anchor": "chapter-24",
+      "count": 10
+    },
+    {
+      "id": "25.游戏语言资源与双包分发",
+      "title": "25.游戏语言资源与双包分发",
+      "anchor": "chapter-25",
+      "count": 1
+    },
+    {
+      "id": "26.Unity整卡调色的依赖排查",
+      "title": "26.Unity整卡调色的依赖排查",
+      "anchor": "chapter-26",
+      "count": 2
+    },
+    {
+      "id": "27.离线游玩与本地账号",
+      "title": "27.离线游玩与本地账号",
+      "anchor": "chapter-27",
+      "count": 5
+    },
+    {
+      "id": "00.游戏介绍",
+      "title": "00.游戏介绍",
+      "anchor": "chapter-00",
+      "count": 1
+    },
+    {
+      "id": "01.工具链介绍",
+      "title": "01.工具链介绍",
+      "anchor": "chapter-01",
+      "count": 3
+    },
+    {
+      "id": "02.卡牌数据说明",
+      "title": "02.卡牌数据说明",
+      "anchor": "chapter-02",
+      "count": 10
+    },
+    {
+      "id": "03.本地化说明",
+      "title": "03.本地化说明",
+      "anchor": "chapter-03",
+      "count": 6
+    },
+    {
+      "id": "04.贴图简单修改",
+      "title": "04.贴图简单修改",
+      "anchor": "chapter-04",
+      "count": 6
+    },
+    {
+      "id": "05.贴图中级修改",
+      "title": "05.贴图中级修改",
+      "anchor": "chapter-05",
+      "count": 5
+    },
+    {
+      "id": "06.动画修改",
+      "title": "06.动画修改",
+      "anchor": "chapter-06",
+      "count": 6
+    },
+    {
+      "id": "07.音频修改",
+      "title": "07.音频修改",
+      "anchor": "chapter-07",
+      "count": 12
+    },
+    {
+      "id": "08.加入新组件-视频",
+      "title": "08.加入新组件-视频",
+      "anchor": "chapter-08",
+      "count": 5
+    },
+    {
+      "id": "09.关卡修改",
+      "title": "09.关卡修改",
+      "anchor": "chapter-09",
+      "count": 11
+    },
+    {
+      "id": "10.卡组与AI构筑修改",
+      "title": "10.卡组与AI构筑修改",
+      "anchor": "chapter-10",
+      "count": 5
+    },
+    {
+      "id": "11.静态高级实战",
+      "title": "11.静态高级实战",
+      "anchor": "chapter-11",
+      "count": 5
+    },
+    {
+      "id": "12.静态高级实战2",
+      "title": "12.静态高级实战2",
+      "anchor": "chapter-12",
+      "count": 5
+    },
+    {
+      "id": "13.贴图资源拼接",
+      "title": "13.贴图资源拼接",
+      "anchor": "chapter-13",
+      "count": 4
+    },
+    {
+      "id": "14.动画资源提取",
+      "title": "14.动画资源提取",
+      "anchor": "chapter-14",
+      "count": 4
+    },
+    {
+      "id": "15.动态运行时初探",
+      "title": "15.动态运行时初探",
+      "anchor": "chapter-15",
+      "count": 5
+    },
+    {
+      "id": "16.免Root移动端落地",
+      "title": "16.免Root移动端落地",
+      "anchor": "chapter-16",
+      "count": 5
+    },
+    {
+      "id": "17.Unity引擎动态交互",
+      "title": "17.Unity引擎动态交互",
+      "anchor": "chapter-17",
+      "count": 1
+    },
+    {
+      "id": "18.现代原生浮窗UI混合开发",
+      "title": "18.现代原生浮窗UI混合开发",
+      "anchor": "chapter-18",
+      "count": 5
+    },
+    {
+      "id": "19.良性Mod实战-离线卡组分享",
+      "title": "19.良性Mod实战-离线卡组分享",
+      "anchor": "chapter-19",
+      "count": 5
+    },
+    {
+      "id": "20.工程体验跃迁-资源门卫与教程跳过",
+      "title": "20.工程体验跃迁-资源门卫与教程跳过",
+      "anchor": "chapter-20",
+      "count": 12
+    },
+    {
+      "id": "21.语义调试与技能扩展实战",
+      "title": "21.语义调试与技能扩展实战",
+      "anchor": "chapter-21",
+      "count": 39
+    },
+    {
+      "id": "22.自然语言原版制卡",
+      "title": "22.自然语言原版制卡",
+      "anchor": "chapter-22",
+      "count": 12
+    },
+    {
+      "id": "23.卡牌身份与资源映射",
+      "title": "23.卡牌身份与资源映射",
+      "anchor": "chapter-23",
+      "count": 9
+    },
+    {
+      "id": "agents",
+      "title": "Agent任务指南",
+      "anchor": "agents",
+      "count": 23
+    },
+    {
+      "id": "agent_checks",
+      "title": "历史归档检查记录",
+      "anchor": "agent_checks",
+      "count": 11
+    },
+    {
+      "id": "tools/card-editor",
+      "title": "Card Editor公开工具",
+      "anchor": "tools-card-editor",
+      "count": 1
+    },
+    {
+      "id": "tools/pvzh-uabe",
+      "title": "PVZH-UABE 历史工具",
+      "anchor": "tools-pvzh-uabe",
+      "count": 1
+    },
+    {
+      "id": "tools/level-editor",
+      "title": "Level Editor公开工具",
+      "anchor": "tools-level-editor",
+      "count": 1
+    },
+    {
+      "id": "tools/audio-tool",
+      "title": "Audio Tool公开工具",
+      "anchor": "tools-audio-tool",
+      "count": 1
+    },
+    {
+      "id": "tools/auto-paper-doll",
+      "title": "纸片人资源工具",
+      "anchor": "tools-auto-paper-doll",
+      "count": 1
+    },
+    {
+      "id": "tools/natural-card-author",
+      "title": "自然语言原版制卡公开核心",
+      "anchor": "tools-natural-card-author",
+      "count": 3
+    },
+    {
+      "id": "mods/local-inventory",
+      "title": "Local Inventory独立模块",
+      "anchor": "mods-local-inventory",
+      "count": 15
+    },
+    {
+      "id": "legacy_notes",
+      "title": "历史教程与旧参考",
+      "anchor": "legacy_notes",
+      "count": 7
+    }
+  ],
+  "updated_at": "2026-12-20",
+  "generated_utc": "2026-12-19T18:53:09.019614+00:00",
+  "topics": "reference/topics.json"
 }

@@ -1,0 +1,3026 @@
+{
+  "topics": [
+    {
+      "id": "animation.clip.curve",
+      "status": "partial",
+      "scope": [
+        "pvzh-generic-2d",
+        "AnimationClip",
+        "AM-v7"
+      ],
+      "evidence": [
+        "Library-docs/14.动画资源提取/examples/extract_animation_mov.py",
+        "examples/graphics/sprites.py",
+        "Library-docs/06.动画修改/开发记录/2026-12-04-新卡音画实验结论与后续验收.md"
+      ],
+      "related": [
+        "animation.transform.matrix",
+        "animation.render.order",
+        "animation.tools.support"
+      ],
+      "path": "knowledge/animation/clip.md",
+      "title": "AnimationClip 的曲线、时间与 Sprite 换帧"
+    },
+    {
+      "id": "animation.transform.matrix",
+      "status": "partial",
+      "scope": [
+        "2d-affine",
+        "column-vectors"
+      ],
+      "evidence": [
+        "examples/graphics/sprites.py",
+        "tests/test_graphics.py"
+      ],
+      "related": [
+        "assets.sprite.pivot",
+        "animation.clip.curve",
+        "animation.render.order"
+      ],
+      "path": "knowledge/animation/matrix.md",
+      "title": "父子节点矩阵与局部坐标"
+    },
+    {
+      "id": "animation.render.order",
+      "status": "partial",
+      "scope": [
+        "sprite-renderer",
+        "python-preview"
+      ],
+      "evidence": [
+        "examples/graphics/sprites.py",
+        "Library-docs/14.动画资源提取/examples/extract_animation_mov.py",
+        "tests/test_graphics.py"
+      ],
+      "related": [
+        "animation.transform.matrix",
+        "animation.clip.curve",
+        "assets.sprite.pivot"
+      ],
+      "path": "knowledge/animation/render.md",
+      "title": "SpriteRenderer 显隐、层序与固定画布"
+    },
+    {
+      "id": "animation.tools.support",
+      "status": "partial",
+      "scope": [
+        "pvzh-1.67.8",
+        "python",
+        "AM-v7",
+        "historical-tests",
+        "R3-58–60 收藏"
+      ],
+      "evidence": [
+        "examples/graphics/sprites.py",
+        "Library-docs/14.动画资源提取/examples/extract_animation_mov.py",
+        "Library-docs/06.动画修改/开发记录/2026-12-04-新卡音画实验结论与后续验收.md",
+        "Library-docs/04.贴图简单修改/开发记录/2026-12-05-原版贴图覆盖与防坏Mod.md",
+        "tools/auto-paper-doll/README.md",
+        "reference/am-observations.md#art"
+      ],
+      "related": [
+        "assets.bundle.references",
+        "animation.clip.curve",
+        "animation.render.order"
+      ],
+      "path": "knowledge/animation/support.md",
+      "title": "AM、公开 Python 和原引擎分别能证明什么"
+    },
+    {
+      "id": "assets.sprite.atlas",
+      "status": "partial",
+      "scope": [
+        "UnityPy 1.25.0",
+        "python-preview"
+      ],
+      "evidence": [
+        "examples/graphics/geometry.py",
+        "tests/test_graphics.py"
+      ],
+      "related": [
+        "assets.sprite.rect",
+        "assets.sprite.pivot"
+      ],
+      "path": "knowledge/assets/atlas.md",
+      "title": "图集旋转、UV 与 Tight Mesh 的适用限制"
+    },
+    {
+      "id": "assets.sprite.pivot",
+      "status": "partial",
+      "scope": [
+        "unity-sprite",
+        "unrotated-1x",
+        "top-left-image"
+      ],
+      "evidence": [
+        "examples/graphics/geometry.py",
+        "tests/test_graphics.py"
+      ],
+      "related": [
+        "assets.sprite.rect",
+        "assets.sprite.atlas",
+        "animation.transform.matrix"
+      ],
+      "path": "knowledge/assets/pivot.md",
+      "title": "Sprite 轴心与非对称裁剪"
+    },
+    {
+      "id": "assets.sprite.rect",
+      "status": "partial",
+      "scope": [
+        "unity-sprite",
+        "UnityPy 1.25.0"
+      ],
+      "evidence": [
+        "examples/graphics/geometry.py",
+        "examples/graphics/sprites.py"
+      ],
+      "related": [
+        "assets.bundle.references",
+        "assets.sprite.pivot",
+        "assets.sprite.atlas"
+      ],
+      "path": "knowledge/assets/rect.md",
+      "title": "判定 Sprite 的原始矩形和解码画布"
+    },
+    {
+      "id": "assets.bundle.references",
+      "status": "partial",
+      "scope": [
+        "pvzh-1.67.8",
+        "serialized-file",
+        "AM",
+        "R3-58–60 收藏"
+      ],
+      "evidence": [
+        "examples/graphics/sprites.py",
+        "Library-docs/04.贴图简单修改/开发记录/2026-12-05-原版贴图覆盖与防坏Mod.md",
+        "tools/auto-paper-doll/README.md",
+        "reference/am-observations.md#art"
+      ],
+      "related": [
+        "assets.sprite.rect",
+        "animation.clip.curve",
+        "animation.tools.support"
+      ],
+      "path": "knowledge/assets/references.md",
+      "title": "从卡牌身份找到实际绘制的 Sprite"
+    },
+    {
+      "id": "audio.bnk.repack",
+      "status": "partial",
+      "scope": [
+        "Wwise 媒体银行",
+        "BKHD v132 三块布局",
+        "UnityFS TextAsset",
+        "本地结构验证"
+      ],
+      "evidence": [
+        "tools/audio-tool/repack_bnk.py",
+        "tools/audio-tool/pipeline.py",
+        "tests/test_audio_integrity.py",
+        "tools/audio-tool/README.md",
+        "Library-docs/07.音频修改/03.AB包内BKHD SoundBank解构与手改警告.md"
+      ],
+      "related": [],
+      "path": "knowledge/audio/repack.md",
+      "title": "BNK 区块、媒体引用与安全回包"
+    },
+    {
+      "id": "cards.model.roundtrip",
+      "status": "partial",
+      "scope": [
+        "桌面 CardModel 与 .phantom",
+        "1.67.8 卡表 11070",
+        "UnityFS cards TextAsset"
+      ],
+      "evidence": [
+        "tools/card-editor/card_model.py",
+        "tools/card-editor/project_manager.py",
+        "tools/card-editor/bundle_packer.py",
+        "tests/test_card_roundtrip.py",
+        "tests/test_card_bundle.py",
+        "tests/test_card_ui.py",
+        "tools/card-editor/ui/logic/panel_main.py",
+        "tests/test_project_safety.py"
+      ],
+      "related": [
+        "cards.text.references",
+        "assets.bundle.references"
+      ],
+      "path": "knowledge/cards/roundtrip.md",
+      "title": "卡牌组件的保留、局部编辑与往返验证"
+    },
+    {
+      "id": "cards.text.references",
+      "status": "partial",
+      "scope": [
+        "pvzh-1.67.8",
+        "AM-R3-55–57 简中手动编辑",
+        "R3-65 英文读回"
+      ],
+      "evidence": [
+        "Library-docs/03.本地化说明/README.md",
+        "Library-docs/24.启动器工作台与手机编辑/09.卡牌文本与自定义蓝字.md",
+        "reference/am-observations.md#text"
+      ],
+      "related": [
+        "assets.bundle.references",
+        "localization.display.review"
+      ],
+      "path": "knowledge/cards/text.md",
+      "title": "卡牌文字、生成来源与蓝字的引用"
+    },
+    {
+      "id": "localization.display.review",
+      "status": "partial",
+      "scope": [
+        "AM-R3-64–66",
+        "AM-v7 本地词典",
+        "Android 英文界面"
+      ],
+      "evidence": [
+        "reference/am-observations.md#text",
+        "pvzh-launcher/i18n/r-3-57/README.md"
+      ],
+      "related": [
+        "cards.text.references"
+      ],
+      "path": "knowledge/localization/display.md",
+      "title": "语言资源齐全后如何核对实际显示"
+    },
+    {
+      "id": "saves.offline.start",
+      "status": "partial",
+      "scope": [
+        "pvzh-1.67.8 arm64",
+        "AM-R3-60–62",
+        "v7 覆盖安装",
+        "R3-67 开发候选异常保护"
+      ],
+      "evidence": [
+        "reference/am-observations.md#offline",
+        "reference/am-observations.md#interruption",
+        "guides/save-safety.md"
+      ],
+      "related": [],
+      "path": "knowledge/saves/offline.md",
+      "title": "离线启动的分段判断与首次使用"
+    }
+  ],
+  "mapping": {
+    "aliases": {},
+    "chapters": {
+      "04.贴图简单修改": "assets.bundle.references",
+      "05.贴图中级修改": "assets.bundle.references",
+      "06.动画修改": "animation.clip.curve",
+      "13.贴图资源拼接": "assets.sprite.pivot",
+      "14.动画资源提取": "animation.render.order"
+    },
+    "archive": [
+      "历史教程"
+    ]
+  },
+  "legacy_paths": {
+    "Library-docs/04.贴图简单修改/01.定位卡牌贴图AssetBundle.md": "assets.bundle.references",
+    "Library-docs/04.贴图简单修改/02.贴图Bundle解构与实例分析.md": "assets.bundle.references",
+    "Library-docs/04.贴图简单修改/03.UABEA贴图导出与替换教程.md": "assets.bundle.references",
+    "Library-docs/04.贴图简单修改/04.规格尺寸与避坑指南.md": "assets.bundle.references",
+    "Library-docs/04.贴图简单修改/README.md": "assets.bundle.references",
+    "Library-docs/04.贴图简单修改/开发记录/2026-12-05-原版贴图覆盖与防坏Mod.md": "assets.bundle.references",
+    "Library-docs/05.贴图中级修改/01.A包与B包及指针重定向机制.md": "assets.bundle.references",
+    "Library-docs/05.贴图中级修改/02.三位一体结构与Dump安全扩容.md": "assets.bundle.references",
+    "Library-docs/05.贴图中级修改/03.普通卡牌节点插入实战教程.md": "assets.bundle.references",
+    "Library-docs/05.贴图中级修改/04.进阶异常排查与故障诊断.md": "assets.bundle.references",
+    "Library-docs/05.贴图中级修改/README.md": "assets.bundle.references",
+    "Library-docs/06.动画修改/01.Unity2D动画机制与核心组件.md": "animation.clip.curve",
+    "Library-docs/06.动画修改/02.耀斑花娘化Mod架构深度剖析.md": "animation.clip.curve",
+    "Library-docs/06.动画修改/03.17组核心动作序列与重定向实战.md": "animation.clip.curve",
+    "Library-docs/06.动画修改/04.关键帧Dump与动画避坑指南.md": "animation.clip.curve",
+    "Library-docs/06.动画修改/README.md": "animation.clip.curve",
+    "Library-docs/06.动画修改/开发记录/2026-12-04-新卡音画实验结论与后续验收.md": "animation.clip.curve",
+    "Library-docs/13.贴图资源拼接/01.从Unity部件到完整角色.md": "assets.sprite.pivot",
+    "Library-docs/13.贴图资源拼接/02.批量拼接脚本使用指南.md": "assets.sprite.pivot",
+    "Library-docs/13.贴图资源拼接/03.显隐规则与异常排查.md": "assets.sprite.pivot",
+    "Library-docs/13.贴图资源拼接/README.md": "assets.sprite.pivot",
+    "Library-docs/14.动画资源提取/01.从idle首帧到完整动画.md": "animation.render.order",
+    "Library-docs/14.动画资源提取/02.动画提取脚本使用指南.md": "animation.render.order",
+    "Library-docs/14.动画资源提取/03.渲染质量与异常排查.md": "animation.render.order",
+    "Library-docs/14.动画资源提取/README.md": "animation.render.order"
+  },
+  "pending": [
+    "00.游戏介绍",
+    "01.工具链介绍",
+    "02.卡牌数据说明",
+    "03.本地化说明",
+    "07.音频修改",
+    "08.加入新组件-视频",
+    "09.关卡修改",
+    "10.卡组与AI构筑修改",
+    "11.静态高级实战",
+    "12.静态高级实战2",
+    "15.动态运行时初探",
+    "16.免Root移动端落地",
+    "17.Unity引擎动态交互",
+    "18.现代原生浮窗UI混合开发",
+    "19.良性Mod实战-离线卡组分享",
+    "20.工程体验跃迁-资源门卫与教程跳过",
+    "21.语义调试与技能扩展实战",
+    "22.自然语言原版制卡",
+    "23.卡牌身份与资源映射",
+    "24.启动器工作台与手机编辑",
+    "25.游戏语言资源与双包分发",
+    "26.Unity整卡调色的依赖排查",
+    "27.离线游玩与本地账号"
+  ],
+  "counts": {
+    "migrated": 5,
+    "pending": 23,
+    "archive_groups": 1
+  },
+  "inbound": {
+    "AGENTS.md": [
+      "CHANGELOG.md",
+      "Library-docs/24.启动器工作台与手机编辑/07.R3-28-RC1动画基线.md",
+      "README.md",
+      "README_vi_VN.md",
+      "README_zh_CN.md",
+      "agents/README.md",
+      "文档总索引.md"
+    ],
+    "CHANGELOG.md": [
+      "README.md",
+      "README_vi_VN.md",
+      "README_zh_CN.md",
+      "文档总索引.md"
+    ],
+    "DOCUMENT-CATALOG.json": [
+      "MIGRATION.md",
+      "README.md",
+      "README_vi_VN.md",
+      "README_zh_CN.md",
+      "文档总索引.md"
+    ],
+    "LICENSE": [
+      "LICENSES.md",
+      "Library-docs/前言.md",
+      "README.md",
+      "README_vi_VN.md",
+      "README_zh_CN.md",
+      "许可与使用条款.md"
+    ],
+    "LICENSES.md": [
+      "AGENTS.md",
+      "Library-docs/01.工具链介绍/01.社区专属工具集.md",
+      "README.md",
+      "README_vi_VN.md",
+      "README_zh_CN.md",
+      "agents/knowledge.md",
+      "pvzh-launcher/README.md",
+      "pvzh-launcher/source-preview/README.md",
+      "tools/card-editor/README.md",
+      "tools/pvzh-uabe/README.md",
+      "文档总索引.md",
+      "许可与使用条款.md"
+    ],
+    "Library-docs/00.游戏介绍/README.md": [
+      "Library-docs/10.卡组与AI构筑修改/01.卡组存储位置与decks.json解析.md",
+      "Library-docs/README.md",
+      "Library-docs/前言.md",
+      "README.md",
+      "文档总索引.md"
+    ],
+    "Library-docs/01.工具链介绍/01.社区专属工具集.md": [
+      "Library-docs/01.工具链介绍/README.md",
+      "Library-docs/07.音频修改/04.QuickBMS与社区工具自动化替换.md",
+      "文档总索引.md"
+    ],
+    "Library-docs/01.工具链介绍/02.UABEA基础使用指南.md": [
+      "Library-docs/01.工具链介绍/README.md",
+      "文档总索引.md"
+    ],
+    "Library-docs/01.工具链介绍/README.md": [
+      "Library-docs/10.卡组与AI构筑修改/01.卡组存储位置与decks.json解析.md",
+      "Library-docs/10.卡组与AI构筑修改/02.卡组JSON数据结构与40张构筑规则.md",
+      "Library-docs/10.卡组与AI构筑修改/03.AI构筑逻辑与策略推荐卡组修改.md",
+      "Library-docs/10.卡组与AI构筑修改/README.md",
+      "Library-docs/README.md",
+      "Library-docs/前言.md",
+      "README.md",
+      "README_vi_VN.md",
+      "README_zh_CN.md",
+      "文档总索引.md"
+    ],
+    "Library-docs/02.卡牌数据说明/01.基础属性与元数据.md": [
+      "Library-docs/02.卡牌数据说明/02.底层JSON组件结构.md",
+      "Library-docs/02.卡牌数据说明/README.md",
+      "文档总索引.md"
+    ],
+    "Library-docs/02.卡牌数据说明/02.底层JSON组件结构.md": [
+      "Library-docs/02.卡牌数据说明/README.md",
+      "文档总索引.md"
+    ],
+    "Library-docs/02.卡牌数据说明/03.技能逻辑树与EffectEntities.md": [
+      "Library-docs/02.卡牌数据说明/05.手动修改最佳实践与新建卡牌指南.md",
+      "Library-docs/02.卡牌数据说明/README.md",
+      "文档总索引.md"
+    ],
+    "Library-docs/02.卡牌数据说明/04.Card-Editor与JSON映射指南.md": [
+      "Library-docs/02.卡牌数据说明/README.md",
+      "文档总索引.md"
+    ],
+    "Library-docs/02.卡牌数据说明/05.手动修改最佳实践与新建卡牌指南.md": [
+      "Library-docs/02.卡牌数据说明/01.基础属性与元数据.md",
+      "Library-docs/02.卡牌数据说明/README.md",
+      "Library-docs/11.静态高级实战/04.自动化Patch构建与真机部署实战.md",
+      "文档总索引.md"
+    ],
+    "Library-docs/02.卡牌数据说明/06.技能效果JSON复制模板.md": [
+      "Library-docs/02.卡牌数据说明/README.md",
+      "文档总索引.md"
+    ],
+    "Library-docs/02.卡牌数据说明/07.检测与判定逻辑JSON复制模板.md": [
+      "Library-docs/02.卡牌数据说明/README.md",
+      "文档总索引.md"
+    ],
+    "Library-docs/02.卡牌数据说明/08.触发条件与时机JSON复制模板.md": [
+      "Library-docs/02.卡牌数据说明/README.md",
+      "文档总索引.md"
+    ],
+    "Library-docs/02.卡牌数据说明/09.目标选择器JSON复制模板.md": [
+      "Library-docs/02.卡牌数据说明/README.md",
+      "文档总索引.md"
+    ],
+    "Library-docs/02.卡牌数据说明/README.md": [
+      "Library-docs/10.卡组与AI构筑修改/03.AI构筑逻辑与策略推荐卡组修改.md",
+      "Library-docs/10.卡组与AI构筑修改/04.全卡牌解锁与本地存档调试.md",
+      "Library-docs/10.卡组与AI构筑修改/README.md",
+      "Library-docs/23.卡牌身份与资源映射/README.md",
+      "Library-docs/24.启动器工作台与手机编辑/README.md",
+      "Library-docs/README.md",
+      "Library-docs/前言.md",
+      "README.md",
+      "README_vi_VN.md",
+      "README_zh_CN.md",
+      "agents/22-mobile-workbench-and-release-scope.md",
+      "文档总索引.md"
+    ],
+    "Library-docs/03.本地化说明/01.文件结构与UABEA导出.md": [
+      "Library-docs/03.本地化说明/README.md",
+      "文档总索引.md"
+    ],
+    "Library-docs/03.本地化说明/02.键名规范与后缀索引.md": [
+      "Library-docs/03.本地化说明/README.md",
+      "文档总索引.md"
+    ],
+    "Library-docs/03.本地化说明/03.富文本与图标标记语法.md": [
+      "Library-docs/03.本地化说明/01.文件结构与UABEA导出.md",
+      "Library-docs/03.本地化说明/04.复用引用与批量翻译工作流.md",
+      "Library-docs/03.本地化说明/README.md",
+      "文档总索引.md"
+    ],
+    "Library-docs/03.本地化说明/04.复用引用与批量翻译工作流.md": [
+      "Library-docs/03.本地化说明/01.文件结构与UABEA导出.md",
+      "Library-docs/03.本地化说明/03.富文本与图标标记语法.md",
+      "Library-docs/03.本地化说明/05.文言中文包实战与验收.md",
+      "Library-docs/03.本地化说明/README.md",
+      "Library-docs/09.关卡修改/INDEX.md",
+      "agents/03-levels-and-localization.md",
+      "agents/09-maintenance-and-evidence.md",
+      "agents/verification-2026-10-16.md",
+      "文档总索引.md"
+    ],
+    "Library-docs/03.本地化说明/05.文言中文包实战与验收.md": [
+      "Library-docs/03.本地化说明/04.复用引用与批量翻译工作流.md",
+      "Library-docs/03.本地化说明/README.md",
+      "Library-docs/24.启动器工作台与手机编辑/03.资源检查与媒体文字包.md",
+      "agents/03-levels-and-localization.md",
+      "agents/09-maintenance-and-evidence.md",
+      "agents/verification-2026-10-16.md",
+      "文档总索引.md"
+    ],
+    "Library-docs/03.本地化说明/README.md": [
+      "Library-docs/10.卡组与AI构筑修改/01.卡组存储位置与decks.json解析.md",
+      "Library-docs/10.卡组与AI构筑修改/03.AI构筑逻辑与策略推荐卡组修改.md",
+      "Library-docs/23.卡牌身份与资源映射/README.md",
+      "Library-docs/README.md",
+      "Library-docs/前言.md",
+      "MAP.md",
+      "README.md",
+      "README_vi_VN.md",
+      "README_zh_CN.md",
+      "knowledge/cards/text.md",
+      "文档总索引.md"
+    ],
+    "Library-docs/03.本地化说明/文言中文包证据摘要.json": [
+      "Library-docs/03.本地化说明/03.富文本与图标标记语法.md",
+      "Library-docs/03.本地化说明/05.文言中文包实战与验收.md",
+      "Library-docs/03.本地化说明/README.md",
+      "agents/03-levels-and-localization.md",
+      "agents/verification-2026-10-16.md"
+    ],
+    "Library-docs/04.贴图简单修改/01.定位卡牌贴图AssetBundle.md": [
+      "Library-docs/04.贴图简单修改/README.md",
+      "文档总索引.md"
+    ],
+    "Library-docs/04.贴图简单修改/02.贴图Bundle解构与实例分析.md": [
+      "Library-docs/04.贴图简单修改/README.md",
+      "Library-docs/04.贴图简单修改/开发记录/2026-12-05-原版贴图覆盖与防坏Mod.md",
+      "文档总索引.md"
+    ],
+    "Library-docs/04.贴图简单修改/03.UABEA贴图导出与替换教程.md": [
+      "Library-docs/04.贴图简单修改/README.md",
+      "文档总索引.md"
+    ],
+    "Library-docs/04.贴图简单修改/04.规格尺寸与避坑指南.md": [
+      "Library-docs/04.贴图简单修改/README.md",
+      "Library-docs/04.贴图简单修改/开发记录/2026-12-05-原版贴图覆盖与防坏Mod.md",
+      "文档总索引.md"
+    ],
+    "Library-docs/04.贴图简单修改/README.md": [
+      "文档总索引.md"
+    ],
+    "Library-docs/04.贴图简单修改/开发记录/2026-12-05-原版贴图覆盖与防坏Mod.md": [
+      "Library-docs/04.贴图简单修改/README.md",
+      "Library-docs/24.启动器工作台与手机编辑/05.当前版本能力.md",
+      "knowledge/animation/support.md",
+      "knowledge/assets/references.md",
+      "文档总索引.md"
+    ],
+    "Library-docs/05.贴图中级修改/01.A包与B包及指针重定向机制.md": [
+      "Library-docs/05.贴图中级修改/README.md",
+      "文档总索引.md"
+    ],
+    "Library-docs/05.贴图中级修改/02.三位一体结构与Dump安全扩容.md": [
+      "Library-docs/05.贴图中级修改/README.md",
+      "文档总索引.md"
+    ],
+    "Library-docs/05.贴图中级修改/03.普通卡牌节点插入实战教程.md": [
+      "Library-docs/05.贴图中级修改/README.md",
+      "文档总索引.md"
+    ],
+    "Library-docs/05.贴图中级修改/04.进阶异常排查与故障诊断.md": [
+      "Library-docs/05.贴图中级修改/README.md",
+      "文档总索引.md"
+    ],
+    "Library-docs/05.贴图中级修改/README.md": [
+      "文档总索引.md"
+    ],
+    "Library-docs/06.动画修改/01.Unity2D动画机制与核心组件.md": [
+      "Library-docs/06.动画修改/README.md",
+      "Library-docs/07.音频修改/开发记录/2026-12-03-新卡出牌音效与攻击动画换声.md",
+      "文档总索引.md"
+    ],
+    "Library-docs/06.动画修改/02.耀斑花娘化Mod架构深度剖析.md": [
+      "Library-docs/06.动画修改/README.md",
+      "文档总索引.md"
+    ],
+    "Library-docs/06.动画修改/03.17组核心动作序列与重定向实战.md": [
+      "Library-docs/06.动画修改/README.md",
+      "Library-docs/07.音频修改/开发记录/2026-12-03-新卡出牌音效与攻击动画换声.md",
+      "文档总索引.md"
+    ],
+    "Library-docs/06.动画修改/04.关键帧Dump与动画避坑指南.md": [
+      "Library-docs/06.动画修改/README.md",
+      "文档总索引.md"
+    ],
+    "Library-docs/06.动画修改/README.md": [
+      "文档总索引.md"
+    ],
+    "Library-docs/06.动画修改/开发记录/2026-12-04-新卡音画实验结论与后续验收.md": [
+      "Library-docs/06.动画修改/README.md",
+      "Library-docs/24.启动器工作台与手机编辑/07.R3-28-RC1动画基线.md",
+      "knowledge/animation/clip.md",
+      "knowledge/animation/support.md",
+      "文档总索引.md"
+    ],
+    "Library-docs/07.音频修改/01.音频双重存储路径解析.md": [
+      "Library-docs/07.音频修改/05.背景音乐结构与完整提取.md",
+      "Library-docs/07.音频修改/README.md",
+      "Library-docs/07.音频修改/开发记录/2026-12-05-复制卡独立计时与原声控制.md",
+      "文档总索引.md"
+    ],
+    "Library-docs/07.音频修改/02.明文wem音频与Wwise软件替换.md": [
+      "Library-docs/07.音频修改/README.md",
+      "文档总索引.md"
+    ],
+    "Library-docs/07.音频修改/03.AB包内BKHD SoundBank解构与手改警告.md": [
+      "Library-docs/07.音频修改/02.明文wem音频与Wwise软件替换.md",
+      "Library-docs/07.音频修改/05.背景音乐结构与完整提取.md",
+      "Library-docs/07.音频修改/README.md",
+      "Library-docs/07.音频修改/开发记录/2026-12-03-新卡出牌音效与攻击动画换声.md",
+      "knowledge/audio/repack.md",
+      "文档总索引.md"
+    ],
+    "Library-docs/07.音频修改/04.QuickBMS与社区工具自动化替换.md": [
+      "Library-docs/07.音频修改/02.明文wem音频与Wwise软件替换.md",
+      "Library-docs/07.音频修改/03.AB包内BKHD SoundBank解构与手改警告.md",
+      "Library-docs/07.音频修改/README.md",
+      "文档总索引.md"
+    ],
+    "Library-docs/07.音频修改/05.背景音乐结构与完整提取.md": [
+      "Library-docs/07.音频修改/01.音频双重存储路径解析.md",
+      "Library-docs/07.音频修改/04.QuickBMS与社区工具自动化替换.md",
+      "Library-docs/07.音频修改/README.md",
+      "文档总索引.md"
+    ],
+    "Library-docs/07.音频修改/06.wwiser与vgmstream音乐编排导出.md": [
+      "Library-docs/07.音频修改/02.明文wem音频与Wwise软件替换.md",
+      "Library-docs/07.音频修改/05.背景音乐结构与完整提取.md",
+      "Library-docs/07.音频修改/README.md",
+      "文档总索引.md"
+    ],
+    "Library-docs/07.音频修改/07.动态音频追踪与导出质量核对.md": [
+      "Library-docs/07.音频修改/06.wwiser与vgmstream音乐编排导出.md",
+      "Library-docs/07.音频修改/README.md",
+      "Library-docs/07.音频修改/开发记录/2026-12-05-复制卡独立计时与原声控制.md",
+      "文档总索引.md"
+    ],
+    "Library-docs/07.音频修改/README.md": [
+      "Library-docs/08.加入新组件-视频/03.网格FullRect化与声音处理避坑指南.md",
+      "Library-docs/README.md",
+      "Library-docs/前言.md",
+      "MAP.md",
+      "README.md",
+      "knowledge/audio/repack.md",
+      "文档总索引.md"
+    ],
+    "Library-docs/07.音频修改/开发记录/2026-12-03-新卡出牌音效与攻击动画换声.md": [
+      "Library-docs/07.音频修改/README.md",
+      "Library-docs/07.音频修改/开发记录/2026-12-04-新卡关键帧与WAV联合验证.md",
+      "文档总索引.md"
+    ],
+    "Library-docs/07.音频修改/开发记录/2026-12-04-同一动作多音效与多动作分流.md": [
+      "Library-docs/06.动画修改/开发记录/2026-12-04-新卡音画实验结论与后续验收.md",
+      "Library-docs/07.音频修改/README.md",
+      "文档总索引.md"
+    ],
+    "Library-docs/07.音频修改/开发记录/2026-12-04-新卡关键帧与WAV联合验证.md": [
+      "Library-docs/06.动画修改/开发记录/2026-12-04-新卡音画实验结论与后续验收.md",
+      "Library-docs/07.音频修改/README.md",
+      "Library-docs/07.音频修改/开发记录/2026-12-04-同一动作多音效与多动作分流.md",
+      "文档总索引.md"
+    ],
+    "Library-docs/07.音频修改/开发记录/2026-12-05-复制卡独立计时与原声控制.md": [
+      "Library-docs/07.音频修改/README.md",
+      "Library-docs/24.启动器工作台与手机编辑/07.R3-28-RC1动画基线.md",
+      "文档总索引.md"
+    ],
+    "Library-docs/08-basic-mod-walkthrough.md": [
+      "Library-docs/02.卡牌数据说明/05.手动修改最佳实践与新建卡牌指南.md",
+      "Library-docs/02.卡牌数据说明/06.技能效果JSON复制模板.md",
+      "Library-docs/02.卡牌数据说明/07.检测与判定逻辑JSON复制模板.md",
+      "Library-docs/02.卡牌数据说明/08.触发条件与时机JSON复制模板.md",
+      "Library-docs/02.卡牌数据说明/09.目标选择器JSON复制模板.md",
+      "Library-docs/02.卡牌数据说明/README.md",
+      "Library-docs/22.自然语言原版制卡/01.知识组织与制作流程.md",
+      "Library-docs/README.md",
+      "MAP.md",
+      "README.md",
+      "README_vi_VN.md",
+      "README_zh_CN.md",
+      "agents/01-bundles-and-scope.md",
+      "agents/README.md",
+      "文档总索引.md"
+    ],
+    "Library-docs/08.加入新组件-视频/01.视频播放原理与Unity模板生成.md": [
+      "Library-docs/08.加入新组件-视频/README.md",
+      "文档总索引.md"
+    ],
+    "Library-docs/08.加入新组件-视频/02.UABEA组件注入与PPtr链路重绑.md": [
+      "Library-docs/08.加入新组件-视频/README.md",
+      "文档总索引.md"
+    ],
+    "Library-docs/08.加入新组件-视频/03.网格FullRect化与声音处理避坑指南.md": [
+      "Library-docs/08.加入新组件-视频/README.md",
+      "文档总索引.md"
+    ],
+    "Library-docs/08.加入新组件-视频/04.英雄与普通卡牌视频挂载差异总结.md": [
+      "Library-docs/08.加入新组件-视频/README.md",
+      "文档总索引.md"
+    ],
+    "Library-docs/08.加入新组件-视频/README.md": [
+      "Library-docs/README.md",
+      "Library-docs/前言.md",
+      "README.md",
+      "文档总索引.md"
+    ],
+    "Library-docs/09.关卡修改/01.关卡存储路径与中文映射查找.md": [
+      "Library-docs/09.关卡修改/INDEX.md",
+      "Library-docs/09.关卡修改/README.md",
+      "文档总索引.md"
+    ],
+    "Library-docs/09.关卡修改/02.关卡JSON数据结构详解.md": [
+      "Library-docs/09.关卡修改/INDEX.md",
+      "Library-docs/09.关卡修改/README.md",
+      "文档总索引.md"
+    ],
+    "Library-docs/09.关卡修改/03.剧情与解密发牌事件配置.md": [
+      "Library-docs/09.关卡修改/INDEX.md",
+      "Library-docs/09.关卡修改/README.md",
+      "文档总索引.md"
+    ],
+    "Library-docs/09.关卡修改/04.PVZH-Level-Editor工具使用指南.md": [
+      "Library-docs/09.关卡修改/INDEX.md",
+      "Library-docs/09.关卡修改/README.md",
+      "文档总索引.md"
+    ],
+    "Library-docs/09.关卡修改/05.资料纠错与按需调用规则.md": [
+      "Library-docs/09.关卡修改/INDEX.md",
+      "Library-docs/09.关卡修改/README.md",
+      "agents/03-levels-and-localization.md",
+      "文档总索引.md"
+    ],
+    "Library-docs/09.关卡修改/06.组件语义与时序边界.md": [
+      "Library-docs/09.关卡修改/03.剧情与解密发牌事件配置.md",
+      "Library-docs/09.关卡修改/05.资料纠错与按需调用规则.md",
+      "Library-docs/09.关卡修改/07.AI工作台关卡短操作与自动卡牌映射.md",
+      "Library-docs/09.关卡修改/08.固定人机脚本与给牌前提.md",
+      "Library-docs/09.关卡修改/INDEX.md",
+      "Library-docs/09.关卡修改/README.md",
+      "文档总索引.md"
+    ],
+    "Library-docs/09.关卡修改/07.AI工作台关卡短操作与自动卡牌映射.md": [
+      "Library-docs/09.关卡修改/08.固定人机脚本与给牌前提.md",
+      "Library-docs/09.关卡修改/INDEX.md",
+      "Library-docs/09.关卡修改/README.md",
+      "agents/03-levels-and-localization.md",
+      "文档总索引.md"
+    ],
+    "Library-docs/09.关卡修改/08.固定人机脚本与给牌前提.md": [
+      "Library-docs/09.关卡修改/07.AI工作台关卡短操作与自动卡牌映射.md",
+      "Library-docs/09.关卡修改/INDEX.md",
+      "Library-docs/09.关卡修改/README.md",
+      "Library-docs/24.启动器工作台与手机编辑/05.当前版本能力.md",
+      "agents/03-levels-and-localization.md",
+      "文档总索引.md"
+    ],
+    "Library-docs/09.关卡修改/09.原版场景能力目录.md": [
+      "Library-docs/09.关卡修改/INDEX.md",
+      "Library-docs/24.启动器工作台与手机编辑/05.当前版本能力.md",
+      "文档总索引.md"
+    ],
+    "Library-docs/09.关卡修改/INDEX.md": [
+      "Library-docs/09.关卡修改/01.关卡存储路径与中文映射查找.md",
+      "Library-docs/09.关卡修改/02.关卡JSON数据结构详解.md",
+      "Library-docs/09.关卡修改/03.剧情与解密发牌事件配置.md",
+      "Library-docs/09.关卡修改/04.PVZH-Level-Editor工具使用指南.md",
+      "Library-docs/09.关卡修改/05.资料纠错与按需调用规则.md",
+      "Library-docs/09.关卡修改/06.组件语义与时序边界.md",
+      "Library-docs/09.关卡修改/07.AI工作台关卡短操作与自动卡牌映射.md",
+      "Library-docs/09.关卡修改/README.md",
+      "Library-docs/24.启动器工作台与手机编辑/02.AI模式与创作边界.md",
+      "Library-docs/24.启动器工作台与手机编辑/05.当前版本能力.md",
+      "Library-docs/24.启动器工作台与手机编辑/README.md",
+      "MAP.md",
+      "README.md",
+      "README_vi_VN.md",
+      "README_zh_CN.md",
+      "agents/03-levels-and-localization.md",
+      "agents/22-mobile-workbench-and-release-scope.md",
+      "agents/README.md",
+      "文档总索引.md"
+    ],
+    "Library-docs/09.关卡修改/README.md": [
+      "Library-docs/10.卡组与AI构筑修改/01.卡组存储位置与decks.json解析.md",
+      "Library-docs/10.卡组与AI构筑修改/02.卡组JSON数据结构与40张构筑规则.md",
+      "Library-docs/10.卡组与AI构筑修改/03.AI构筑逻辑与策略推荐卡组修改.md",
+      "Library-docs/10.卡组与AI构筑修改/04.全卡牌解锁与本地存档调试.md",
+      "Library-docs/10.卡组与AI构筑修改/README.md",
+      "Library-docs/README.md",
+      "Library-docs/前言.md",
+      "README.md",
+      "文档总索引.md"
+    ],
+    "Library-docs/09.关卡修改/关卡事实核对-20261025.json": [
+      "Library-docs/09.关卡修改/02.关卡JSON数据结构详解.md",
+      "Library-docs/09.关卡修改/05.资料纠错与按需调用规则.md",
+      "Library-docs/09.关卡修改/INDEX.md",
+      "Library-docs/09.关卡修改/README.md"
+    ],
+    "Library-docs/09.关卡修改/原版场景能力核对-20261027.json": [
+      "Library-docs/09.关卡修改/09.原版场景能力目录.md"
+    ],
+    "Library-docs/09.关卡修改/原版场景能力目录-20261027.json": [
+      "Library-docs/09.关卡修改/09.原版场景能力目录.md"
+    ],
+    "Library-docs/09.关卡修改/组件语义摘要-20261025.json": [
+      "Library-docs/09.关卡修改/06.组件语义与时序边界.md",
+      "Library-docs/09.关卡修改/INDEX.md"
+    ],
+    "Library-docs/10.卡组与AI构筑修改/01.卡组存储位置与decks.json解析.md": [
+      "Library-docs/10.卡组与AI构筑修改/README.md",
+      "文档总索引.md"
+    ],
+    "Library-docs/10.卡组与AI构筑修改/02.卡组JSON数据结构与40张构筑规则.md": [
+      "Library-docs/10.卡组与AI构筑修改/README.md",
+      "文档总索引.md"
+    ],
+    "Library-docs/10.卡组与AI构筑修改/03.AI构筑逻辑与策略推荐卡组修改.md": [
+      "Library-docs/10.卡组与AI构筑修改/README.md",
+      "文档总索引.md"
+    ],
+    "Library-docs/10.卡组与AI构筑修改/04.全卡牌解锁与本地存档调试.md": [
+      "Library-docs/10.卡组与AI构筑修改/README.md",
+      "文档总索引.md"
+    ],
+    "Library-docs/10.卡组与AI构筑修改/README.md": [
+      "Library-docs/README.md",
+      "Library-docs/前言.md",
+      "README.md",
+      "文档总索引.md"
+    ],
+    "Library-docs/11.静态高级实战/01.从Frida避坑到全静态Patch方案选择.md": [
+      "Library-docs/11.静态高级实战/README.md",
+      "文档总索引.md"
+    ],
+    "Library-docs/11.静态高级实战/02.libil2cpp.so静态Patch原理与v3c汇编注入.md": [
+      "Library-docs/11.静态高级实战/README.md",
+      "文档总索引.md"
+    ],
+    "Library-docs/11.静态高级实战/03.inventory_extra.json本地卡库合并机制.md": [
+      "Library-docs/11.静态高级实战/README.md",
+      "文档总索引.md"
+    ],
+    "Library-docs/11.静态高级实战/04.自动化Patch构建与真机部署实战.md": [
+      "Library-docs/11.静态高级实战/README.md",
+      "文档总索引.md"
+    ],
+    "Library-docs/11.静态高级实战/README.md": [
+      "Library-docs/10.卡组与AI构筑修改/02.卡组JSON数据结构与40张构筑规则.md",
+      "Library-docs/10.卡组与AI构筑修改/04.全卡牌解锁与本地存档调试.md",
+      "Library-docs/10.卡组与AI构筑修改/README.md",
+      "Library-docs/12.静态高级实战2/04.多点静态补丁错误档案与扩展检查表.md",
+      "Library-docs/12.静态高级实战2/README.md",
+      "Library-docs/README.md",
+      "Library-docs/前言.md",
+      "README.md",
+      "文档总索引.md"
+    ],
+    "Library-docs/12.静态高级实战2/01.从库存Merge到ModBase能力扩展架构.md": [
+      "Library-docs/12.静态高级实战2/04.多点静态补丁错误档案与扩展检查表.md",
+      "Library-docs/12.静态高级实战2/README.md",
+      "文档总索引.md"
+    ],
+    "Library-docs/12.静态高级实战2/02.GrantAbility赋甲ProcessEffect特判与组件安全挂载.md": [
+      "Library-docs/12.静态高级实战2/01.从库存Merge到ModBase能力扩展架构.md",
+      "Library-docs/12.静态高级实战2/04.多点静态补丁错误档案与扩展检查表.md",
+      "Library-docs/12.静态高级实战2/README.md",
+      "Library-docs/21.语义调试与技能扩展实战/02.缓存契约与扩展规则/card-data-and-history.md",
+      "文档总索引.md"
+    ],
+    "Library-docs/12.静态高级实战2/03.装甲UI双轨History发报与Sprite映射.md": [
+      "Library-docs/12.静态高级实战2/01.从库存Merge到ModBase能力扩展架构.md",
+      "Library-docs/12.静态高级实战2/02.GrantAbility赋甲ProcessEffect特判与组件安全挂载.md",
+      "Library-docs/12.静态高级实战2/04.多点静态补丁错误档案与扩展检查表.md",
+      "Library-docs/12.静态高级实战2/README.md",
+      "Library-docs/21.语义调试与技能扩展实战/02.缓存契约与扩展规则/card-data-and-history.md",
+      "文档总索引.md"
+    ],
+    "Library-docs/12.静态高级实战2/04.多点静态补丁错误档案与扩展检查表.md": [
+      "Library-docs/12.静态高级实战2/01.从库存Merge到ModBase能力扩展架构.md",
+      "Library-docs/12.静态高级实战2/03.装甲UI双轨History发报与Sprite映射.md",
+      "Library-docs/12.静态高级实战2/README.md",
+      "文档总索引.md"
+    ],
+    "Library-docs/12.静态高级实战2/README.md": [
+      "Library-docs/11.静态高级实战/README.md",
+      "Library-docs/README.md",
+      "Library-docs/前言.md",
+      "README.md",
+      "文档总索引.md"
+    ],
+    "Library-docs/13.贴图资源拼接/01.从Unity部件到完整角色.md": [
+      "Library-docs/13.贴图资源拼接/README.md",
+      "文档总索引.md"
+    ],
+    "Library-docs/13.贴图资源拼接/02.批量拼接脚本使用指南.md": [
+      "Library-docs/13.贴图资源拼接/README.md",
+      "文档总索引.md"
+    ],
+    "Library-docs/13.贴图资源拼接/03.显隐规则与异常排查.md": [
+      "Library-docs/13.贴图资源拼接/README.md",
+      "文档总索引.md"
+    ],
+    "Library-docs/13.贴图资源拼接/README.md": [
+      "文档总索引.md"
+    ],
+    "Library-docs/13.贴图资源拼接/examples/batch_rebuild_sprites.py": [
+      "Library-docs/13.贴图资源拼接/README.md"
+    ],
+    "Library-docs/13.贴图资源拼接/examples/rebuild_sprite.py": [
+      "Library-docs/13.贴图资源拼接/01.从Unity部件到完整角色.md",
+      "Library-docs/13.贴图资源拼接/README.md"
+    ],
+    "Library-docs/14.动画资源提取/01.从idle首帧到完整动画.md": [
+      "Library-docs/14.动画资源提取/README.md",
+      "文档总索引.md"
+    ],
+    "Library-docs/14.动画资源提取/02.动画提取脚本使用指南.md": [
+      "Library-docs/14.动画资源提取/README.md",
+      "文档总索引.md"
+    ],
+    "Library-docs/14.动画资源提取/03.渲染质量与异常排查.md": [
+      "Library-docs/14.动画资源提取/README.md",
+      "文档总索引.md"
+    ],
+    "Library-docs/14.动画资源提取/README.md": [
+      "文档总索引.md"
+    ],
+    "Library-docs/14.动画资源提取/examples/batch_extract_animations.py": [
+      "Library-docs/14.动画资源提取/README.md"
+    ],
+    "Library-docs/14.动画资源提取/examples/batch_rebuild_sprites.py": [
+      "Library-docs/14.动画资源提取/README.md"
+    ],
+    "Library-docs/14.动画资源提取/examples/extract_animation_mov.py": [
+      "Library-docs/14.动画资源提取/README.md",
+      "knowledge/animation/clip.md",
+      "knowledge/animation/render.md",
+      "knowledge/animation/support.md"
+    ],
+    "Library-docs/15.动态运行时初探/01.动态分析与Frida环境搭建避坑.md": [
+      "Library-docs/15.动态运行时初探/README.md",
+      "文档总索引.md"
+    ],
+    "Library-docs/15.动态运行时初探/02.IL2CPP符号表dump与内存查表实战.md": [
+      "Library-docs/15.动态运行时初探/README.md",
+      "文档总索引.md"
+    ],
+    "Library-docs/15.动态运行时初探/03.Native与Java双轨Hook基础范式.md": [
+      "Library-docs/15.动态运行时初探/README.md",
+      "文档总索引.md"
+    ],
+    "Library-docs/15.动态运行时初探/04.内存探索诊断与实时日志排查.md": [
+      "Library-docs/15.动态运行时初探/README.md",
+      "文档总索引.md"
+    ],
+    "Library-docs/15.动态运行时初探/README.md": [
+      "Library-docs/07.音频修改/07.动态音频追踪与导出质量核对.md",
+      "Library-docs/README.md",
+      "README.md",
+      "文档总索引.md"
+    ],
+    "Library-docs/16.免Root移动端落地/01.从Frida-Server到Gadget免Root架构跃迁.md": [
+      "Library-docs/16.免Root移动端落地/README.md",
+      "文档总索引.md"
+    ],
+    "Library-docs/16.免Root移动端落地/02.Gadget与自研脚本编译构建流.md": [
+      "Library-docs/16.免Root移动端落地/README.md",
+      "文档总索引.md"
+    ],
+    "Library-docs/16.免Root移动端落地/03.APK解包注入与Unity入口劫持实战.md": [
+      "Library-docs/16.免Root移动端落地/README.md",
+      "文档总索引.md"
+    ],
+    "Library-docs/16.免Root移动端落地/04.签名持久化与无缝覆盖安装规范.md": [
+      "Library-docs/16.免Root移动端落地/README.md",
+      "文档总索引.md"
+    ],
+    "Library-docs/16.免Root移动端落地/README.md": [
+      "Library-docs/README.md",
+      "README.md",
+      "文档总索引.md"
+    ],
+    "Library-docs/17.Unity引擎动态交互/README.md": [
+      "Library-docs/README.md",
+      "README.md",
+      "文档总索引.md"
+    ],
+    "Library-docs/18.现代原生浮窗UI混合开发/01.Unity顶层原生浮窗架构设计.md": [
+      "Library-docs/18.现代原生浮窗UI混合开发/README.md",
+      "文档总索引.md"
+    ],
+    "Library-docs/18.现代原生浮窗UI混合开发/02.模态对话框与Unity渲染挂起防死锁.md": [
+      "Library-docs/18.现代原生浮窗UI混合开发/README.md",
+      "文档总索引.md"
+    ],
+    "Library-docs/18.现代原生浮窗UI混合开发/03.Android高版本输入框滚动条空指针避坑.md": [
+      "Library-docs/18.现代原生浮窗UI混合开发/README.md",
+      "Library-docs/24.启动器工作台与手机编辑/06.故障排查与避坑.md",
+      "文档总索引.md"
+    ],
+    "Library-docs/18.现代原生浮窗UI混合开发/04.现代化多选项卡与统一状态条实战.md": [
+      "Library-docs/18.现代原生浮窗UI混合开发/README.md",
+      "文档总索引.md"
+    ],
+    "Library-docs/18.现代原生浮窗UI混合开发/README.md": [
+      "Library-docs/README.md",
+      "README.md",
+      "文档总索引.md"
+    ],
+    "Library-docs/19.良性Mod实战-离线卡组分享/01.离线卡组分享协议设计与Base64URL编码.md": [
+      "Library-docs/19.良性Mod实战-离线卡组分享/README.md",
+      "文档总索引.md"
+    ],
+    "Library-docs/19.良性Mod实战-离线卡组分享/02.卡牌合法性校验与未拥有资产过滤.md": [
+      "Library-docs/19.良性Mod实战-离线卡组分享/README.md",
+      "文档总索引.md"
+    ],
+    "Library-docs/19.良性Mod实战-离线卡组分享/03.原生Provider调度与持久化写入实战.md": [
+      "Library-docs/19.良性Mod实战-离线卡组分享/README.md",
+      "文档总索引.md"
+    ],
+    "Library-docs/19.良性Mod实战-离线卡组分享/04.牌组双向导出与人性化清单生成.md": [
+      "Library-docs/19.良性Mod实战-离线卡组分享/README.md",
+      "文档总索引.md"
+    ],
+    "Library-docs/19.良性Mod实战-离线卡组分享/README.md": [
+      "Library-docs/README.md",
+      "README.md",
+      "文档总索引.md"
+    ],
+    "Library-docs/20.工程体验跃迁-资源门卫与教程跳过/01.从热更痛点到Pre-Unity资源门卫架构.md": [
+      "Library-docs/20.工程体验跃迁-资源门卫与教程跳过/README.md",
+      "文档总索引.md"
+    ],
+    "Library-docs/20.工程体验跃迁-资源门卫与教程跳过/02.内置2880个Bundle离线解包与极速校验.md": [
+      "Library-docs/20.工程体验跃迁-资源门卫与教程跳过/README.md",
+      "文档总索引.md"
+    ],
+    "Library-docs/20.工程体验跃迁-资源门卫与教程跳过/03.新手教程状态机逆向与强制战斗跳过.md": [
+      "Library-docs/20.工程体验跃迁-资源门卫与教程跳过/README.md",
+      "文档总索引.md"
+    ],
+    "Library-docs/20.工程体验跃迁-资源门卫与教程跳过/04.调试效能闭环与实机体验跃迁.md": [
+      "Library-docs/20.工程体验跃迁-资源门卫与教程跳过/README.md",
+      "文档总索引.md"
+    ],
+    "Library-docs/20.工程体验跃迁-资源门卫与教程跳过/05.必选资源切换实战/README.md": [
+      "Library-docs/20.工程体验跃迁-资源门卫与教程跳过/README.md",
+      "Library-docs/21.语义调试与技能扩展实战/README.md",
+      "agents/11-semantic-testing-and-evidence.md",
+      "文档总索引.md"
+    ],
+    "Library-docs/20.工程体验跃迁-资源门卫与教程跳过/05.必选资源切换实战/gate-acceptance.md": [
+      "Library-docs/20.工程体验跃迁-资源门卫与教程跳过/05.必选资源切换实战/README.md",
+      "文档总索引.md"
+    ],
+    "Library-docs/20.工程体验跃迁-资源门卫与教程跳过/05.必选资源切换实战/packaging.md": [
+      "Library-docs/20.工程体验跃迁-资源门卫与教程跳过/05.必选资源切换实战/README.md",
+      "文档总索引.md"
+    ],
+    "Library-docs/20.工程体验跃迁-资源门卫与教程跳过/05.必选资源切换实战/resource-selector.md": [
+      "Library-docs/20.工程体验跃迁-资源门卫与教程跳过/05.必选资源切换实战/README.md",
+      "Library-docs/20.工程体验跃迁-资源门卫与教程跳过/05.必选资源切换实战/packaging.md",
+      "文档总索引.md"
+    ],
+    "Library-docs/20.工程体验跃迁-资源门卫与教程跳过/06.多Mod资源映射与外国ZIP实测.md": [
+      "Library-docs/20.工程体验跃迁-资源门卫与教程跳过/05.必选资源切换实战/README.md",
+      "Library-docs/20.工程体验跃迁-资源门卫与教程跳过/README.md",
+      "agents/09-maintenance-and-evidence.md",
+      "agents/15-multimod-player-lifecycle.md",
+      "文档总索引.md"
+    ],
+    "Library-docs/20.工程体验跃迁-资源门卫与教程跳过/07.资源版本关系与热更新排查.md": [
+      "Library-docs/09.关卡修改/INDEX.md",
+      "Library-docs/20.工程体验跃迁-资源门卫与教程跳过/08.官方资源自动同步与原版快照.md",
+      "Library-docs/20.工程体验跃迁-资源门卫与教程跳过/README.md",
+      "Library-docs/24.启动器工作台与手机编辑/06.故障排查与避坑.md",
+      "文档总索引.md"
+    ],
+    "Library-docs/20.工程体验跃迁-资源门卫与教程跳过/08.官方资源自动同步与原版快照.md": [
+      "Library-docs/09.关卡修改/INDEX.md",
+      "Library-docs/20.工程体验跃迁-资源门卫与教程跳过/README.md",
+      "文档总索引.md"
+    ],
+    "Library-docs/20.工程体验跃迁-资源门卫与教程跳过/README.md": [
+      "Library-docs/20.工程体验跃迁-资源门卫与教程跳过/05.必选资源切换实战/README.md",
+      "Library-docs/21.语义调试与技能扩展实战/08.实验能力登记与冷启动许可/README.md",
+      "Library-docs/25.游戏语言资源与双包分发/README.md",
+      "Library-docs/README.md",
+      "README.md",
+      "文档总索引.md"
+    ],
+    "Library-docs/21.语义调试与技能扩展实战/01.语义接口与测试流程.md": [
+      "Library-docs/21.语义调试与技能扩展实战/README.md",
+      "agents/11-semantic-testing-and-evidence.md",
+      "文档总索引.md"
+    ],
+    "Library-docs/21.语义调试与技能扩展实战/02.缓存契约与扩展规则/README.md": [
+      "Library-docs/21.语义调试与技能扩展实战/08.实验能力登记与冷启动许可/README.md",
+      "Library-docs/21.语义调试与技能扩展实战/README.md",
+      "文档总索引.md"
+    ],
+    "Library-docs/21.语义调试与技能扩展实战/02.缓存契约与扩展规则/action-rules.md": [
+      "Library-docs/21.语义调试与技能扩展实战/02.缓存契约与扩展规则/README.md",
+      "文档总索引.md"
+    ],
+    "Library-docs/21.语义调试与技能扩展实战/02.缓存契约与扩展规则/actions-native-semantics.md": [
+      "Library-docs/21.语义调试与技能扩展实战/02.缓存契约与扩展规则/README.md",
+      "文档总索引.md"
+    ],
+    "Library-docs/21.语义调试与技能扩展实战/02.缓存契约与扩展规则/attack-rules.md": [
+      "Library-docs/21.语义调试与技能扩展实战/02.缓存契约与扩展规则/README.md",
+      "Library-docs/21.语义调试与技能扩展实战/03.托管内存与效果所有权/il2cpp-reference-field-abi.md",
+      "agents/10-runtime-skills-workflow.md",
+      "文档总索引.md"
+    ],
+    "Library-docs/21.语义调试与技能扩展实战/02.缓存契约与扩展规则/card-data-and-history.md": [
+      "Library-docs/21.语义调试与技能扩展实战/02.缓存契约与扩展规则/README.md",
+      "Library-docs/21.语义调试与技能扩展实战/04.History与原版动画/history-observation.md",
+      "agents/10-runtime-skills-workflow.md",
+      "文档总索引.md"
+    ],
+    "Library-docs/21.语义调试与技能扩展实战/02.缓存契约与扩展规则/coffee-grave-preserve.md": [
+      "Library-docs/21.语义调试与技能扩展实战/02.缓存契约与扩展规则/README.md",
+      "Library-docs/21.语义调试与技能扩展实战/06.R19实现与验收记录/implementation-coverage.md",
+      "文档总索引.md"
+    ],
+    "Library-docs/21.语义调试与技能扩展实战/02.缓存契约与扩展规则/stat-damage-rules.md": [
+      "Library-docs/21.语义调试与技能扩展实战/02.缓存契约与扩展规则/README.md",
+      "文档总索引.md"
+    ],
+    "Library-docs/21.语义调试与技能扩展实战/02.缓存契约与扩展规则/umbrella-rules.md": [
+      "Library-docs/21.语义调试与技能扩展实战/02.缓存契约与扩展规则/README.md",
+      "agents/10-runtime-skills-workflow.md",
+      "文档总索引.md"
+    ],
+    "Library-docs/21.语义调试与技能扩展实战/03.托管内存与效果所有权/README.md": [
+      "Library-docs/21.语义调试与技能扩展实战/README.md",
+      "文档总索引.md"
+    ],
+    "Library-docs/21.语义调试与技能扩展实战/03.托管内存与效果所有权/il2cpp-reference-field-abi.md": [
+      "Library-docs/21.语义调试与技能扩展实战/02.缓存契约与扩展规则/attack-rules.md",
+      "Library-docs/21.语义调试与技能扩展实战/03.托管内存与效果所有权/README.md",
+      "Library-docs/21.语义调试与技能扩展实战/06.R19实现与验收记录/implementation-coverage.md",
+      "Library-docs/24.启动器工作台与手机编辑/06.故障排查与避坑.md",
+      "agents/10-runtime-skills-workflow.md",
+      "文档总索引.md"
+    ],
+    "Library-docs/21.语义调试与技能扩展实战/04.History与原版动画/README.md": [
+      "Library-docs/21.语义调试与技能扩展实战/README.md",
+      "文档总索引.md"
+    ],
+    "Library-docs/21.语义调试与技能扩展实战/04.History与原版动画/history-observation.md": [
+      "Library-docs/21.语义调试与技能扩展实战/01.语义接口与测试流程.md",
+      "Library-docs/21.语义调试与技能扩展实战/02.缓存契约与扩展规则/card-data-and-history.md",
+      "Library-docs/21.语义调试与技能扩展实战/04.History与原版动画/README.md",
+      "Library-docs/21.语义调试与技能扩展实战/06.R19实现与验收记录/implementation-coverage.md",
+      "文档总索引.md"
+    ],
+    "Library-docs/21.语义调试与技能扩展实战/04.History与原版动画/reveal-animation-compatibility.md": [
+      "Library-docs/21.语义调试与技能扩展实战/02.缓存契约与扩展规则/action-rules.md",
+      "Library-docs/21.语义调试与技能扩展实战/02.缓存契约与扩展规则/attack-rules.md",
+      "Library-docs/21.语义调试与技能扩展实战/02.缓存契约与扩展规则/card-data-and-history.md",
+      "Library-docs/21.语义调试与技能扩展实战/04.History与原版动画/README.md",
+      "Library-docs/21.语义调试与技能扩展实战/06.R19实现与验收记录/implementation-coverage.md",
+      "文档总索引.md"
+    ],
+    "Library-docs/21.语义调试与技能扩展实战/04.History与原版动画/sun-animation-compatibility.md": [
+      "Library-docs/21.语义调试与技能扩展实战/02.缓存契约与扩展规则/action-rules.md",
+      "Library-docs/21.语义调试与技能扩展实战/02.缓存契约与扩展规则/card-data-and-history.md",
+      "Library-docs/21.语义调试与技能扩展实战/04.History与原版动画/README.md",
+      "Library-docs/21.语义调试与技能扩展实战/06.R19实现与验收记录/implementation-coverage.md",
+      "文档总索引.md"
+    ],
+    "Library-docs/21.语义调试与技能扩展实战/04.History与原版动画/terminal-attack-metadata.md": [
+      "Library-docs/21.语义调试与技能扩展实战/01.语义接口与测试流程.md",
+      "Library-docs/21.语义调试与技能扩展实战/04.History与原版动画/README.md",
+      "Library-docs/21.语义调试与技能扩展实战/06.R19实现与验收记录/02-verification.md",
+      "agents/11-semantic-testing-and-evidence.md",
+      "文档总索引.md"
+    ],
+    "Library-docs/21.语义调试与技能扩展实战/05.实测与建局边界/README.md": [
+      "Library-docs/21.语义调试与技能扩展实战/README.md",
+      "文档总索引.md"
+    ],
+    "Library-docs/21.语义调试与技能扩展实战/05.实测与建局边界/fixture-lifecycle-review.md": [
+      "Library-docs/21.语义调试与技能扩展实战/01.语义接口与测试流程.md",
+      "Library-docs/21.语义调试与技能扩展实战/02.缓存契约与扩展规则/action-rules.md",
+      "Library-docs/21.语义调试与技能扩展实战/02.缓存契约与扩展规则/card-data-and-history.md",
+      "Library-docs/21.语义调试与技能扩展实战/04.History与原版动画/reveal-animation-compatibility.md",
+      "Library-docs/21.语义调试与技能扩展实战/04.History与原版动画/sun-animation-compatibility.md",
+      "Library-docs/21.语义调试与技能扩展实战/05.实测与建局边界/README.md",
+      "Library-docs/21.语义调试与技能扩展实战/06.R19实现与验收记录/02-verification.md",
+      "Library-docs/21.语义调试与技能扩展实战/06.R19实现与验收记录/implementation-coverage.md",
+      "文档总索引.md"
+    ],
+    "Library-docs/21.语义调试与技能扩展实战/05.实测与建局边界/static-acceptance.md": [
+      "Library-docs/21.语义调试与技能扩展实战/05.实测与建局边界/README.md",
+      "文档总索引.md"
+    ],
+    "Library-docs/21.语义调试与技能扩展实战/05.实测与建局边界/static-skill-risk-review.md": [
+      "Library-docs/21.语义调试与技能扩展实战/05.实测与建局边界/README.md",
+      "Library-docs/21.语义调试与技能扩展实战/05.实测与建局边界/static-acceptance.md",
+      "文档总索引.md"
+    ],
+    "Library-docs/21.语义调试与技能扩展实战/05.实测与建局边界/static-test-coverage.md": [
+      "Library-docs/21.语义调试与技能扩展实战/05.实测与建局边界/README.md",
+      "Library-docs/21.语义调试与技能扩展实战/05.实测与建局边界/static-acceptance.md",
+      "Library-docs/21.语义调试与技能扩展实战/05.实测与建局边界/static-skill-risk-review.md",
+      "文档总索引.md"
+    ],
+    "Library-docs/21.语义调试与技能扩展实战/05.实测与建局边界/warm-fixture-followup.md": [
+      "Library-docs/21.语义调试与技能扩展实战/04.History与原版动画/terminal-attack-metadata.md",
+      "Library-docs/21.语义调试与技能扩展实战/05.实测与建局边界/README.md",
+      "Library-docs/21.语义调试与技能扩展实战/06.R19实现与验收记录/02-verification.md",
+      "agents/11-semantic-testing-and-evidence.md",
+      "文档总索引.md"
+    ],
+    "Library-docs/21.语义调试与技能扩展实战/06.R19实现与验收记录/01-work-log.md": [
+      "Library-docs/21.语义调试与技能扩展实战/06.R19实现与验收记录/README.md",
+      "文档总索引.md"
+    ],
+    "Library-docs/21.语义调试与技能扩展实战/06.R19实现与验收记录/02-verification.md": [
+      "Library-docs/21.语义调试与技能扩展实战/06.R19实现与验收记录/README.md",
+      "文档总索引.md"
+    ],
+    "Library-docs/21.语义调试与技能扩展实战/06.R19实现与验收记录/R19验收摘要.json": [
+      "Library-docs/21.语义调试与技能扩展实战/06.R19实现与验收记录/README.md",
+      "Library-docs/21.语义调试与技能扩展实战/README.md",
+      "agents/verification-2026-10-15.md"
+    ],
+    "Library-docs/21.语义调试与技能扩展实战/06.R19实现与验收记录/README.md": [
+      "Library-docs/21.语义调试与技能扩展实战/README.md",
+      "agents/11-semantic-testing-and-evidence.md",
+      "文档总索引.md"
+    ],
+    "Library-docs/21.语义调试与技能扩展实战/06.R19实现与验收记录/implementation-coverage.md": [
+      "Library-docs/21.语义调试与技能扩展实战/06.R19实现与验收记录/02-verification.md",
+      "Library-docs/21.语义调试与技能扩展实战/06.R19实现与验收记录/README.md",
+      "Library-docs/21.语义调试与技能扩展实战/README.md",
+      "agents/05-smarty-card-remix.md",
+      "agents/07-hearty-sneaky-remix.md",
+      "文档总索引.md"
+    ],
+    "Library-docs/21.语义调试与技能扩展实战/06.R19实现与验收记录/工程资料索引.md": [
+      "Library-docs/20.工程体验跃迁-资源门卫与教程跳过/05.必选资源切换实战/gate-acceptance.md",
+      "Library-docs/20.工程体验跃迁-资源门卫与教程跳过/05.必选资源切换实战/packaging.md",
+      "Library-docs/20.工程体验跃迁-资源门卫与教程跳过/05.必选资源切换实战/resource-selector.md",
+      "Library-docs/21.语义调试与技能扩展实战/01.语义接口与测试流程.md",
+      "Library-docs/21.语义调试与技能扩展实战/02.缓存契约与扩展规则/action-rules.md",
+      "Library-docs/21.语义调试与技能扩展实战/02.缓存契约与扩展规则/actions-native-semantics.md",
+      "Library-docs/21.语义调试与技能扩展实战/02.缓存契约与扩展规则/attack-rules.md",
+      "Library-docs/21.语义调试与技能扩展实战/02.缓存契约与扩展规则/card-data-and-history.md",
+      "Library-docs/21.语义调试与技能扩展实战/02.缓存契约与扩展规则/coffee-grave-preserve.md",
+      "Library-docs/21.语义调试与技能扩展实战/02.缓存契约与扩展规则/stat-damage-rules.md",
+      "Library-docs/21.语义调试与技能扩展实战/02.缓存契约与扩展规则/umbrella-rules.md",
+      "Library-docs/21.语义调试与技能扩展实战/03.托管内存与效果所有权/il2cpp-reference-field-abi.md",
+      "Library-docs/21.语义调试与技能扩展实战/04.History与原版动画/history-observation.md",
+      "Library-docs/21.语义调试与技能扩展实战/04.History与原版动画/reveal-animation-compatibility.md",
+      "Library-docs/21.语义调试与技能扩展实战/04.History与原版动画/sun-animation-compatibility.md",
+      "Library-docs/21.语义调试与技能扩展实战/04.History与原版动画/terminal-attack-metadata.md",
+      "Library-docs/21.语义调试与技能扩展实战/05.实测与建局边界/fixture-lifecycle-review.md",
+      "Library-docs/21.语义调试与技能扩展实战/05.实测与建局边界/static-acceptance.md",
+      "Library-docs/21.语义调试与技能扩展实战/05.实测与建局边界/static-skill-risk-review.md",
+      "Library-docs/21.语义调试与技能扩展实战/05.实测与建局边界/static-test-coverage.md",
+      "Library-docs/21.语义调试与技能扩展实战/05.实测与建局边界/warm-fixture-followup.md",
+      "Library-docs/21.语义调试与技能扩展实战/06.R19实现与验收记录/01-work-log.md",
+      "Library-docs/21.语义调试与技能扩展实战/06.R19实现与验收记录/02-verification.md",
+      "Library-docs/21.语义调试与技能扩展实战/06.R19实现与验收记录/README.md",
+      "Library-docs/21.语义调试与技能扩展实战/06.R19实现与验收记录/implementation-coverage.md",
+      "Library-docs/21.语义调试与技能扩展实战/README.md",
+      "文档总索引.md"
+    ],
+    "Library-docs/21.语义调试与技能扩展实战/06.R19实现与验收记录/文档归档清单.json": [
+      "Library-docs/21.语义调试与技能扩展实战/06.R19实现与验收记录/README.md",
+      "Library-docs/21.语义调试与技能扩展实战/06.R19实现与验收记录/工程资料索引.md",
+      "Library-docs/21.语义调试与技能扩展实战/README.md",
+      "agents/09-maintenance-and-evidence.md",
+      "agents/verification-2026-10-15.md"
+    ],
+    "Library-docs/21.语义调试与技能扩展实战/06.R19实现与验收记录/证据索引.json": [
+      "Library-docs/20.工程体验跃迁-资源门卫与教程跳过/05.必选资源切换实战/README.md",
+      "Library-docs/21.语义调试与技能扩展实战/06.R19实现与验收记录/README.md",
+      "Library-docs/21.语义调试与技能扩展实战/06.R19实现与验收记录/工程资料索引.md",
+      "agents/09-maintenance-and-evidence.md"
+    ],
+    "Library-docs/21.语义调试与技能扩展实战/07.第四批组合动作与攻击后扩展/R25验收摘要.json": [
+      "Library-docs/21.语义调试与技能扩展实战/07.第四批组合动作与攻击后扩展/verification.md"
+    ],
+    "Library-docs/21.语义调试与技能扩展实战/07.第四批组合动作与攻击后扩展/README.md": [
+      "Library-docs/21.语义调试与技能扩展实战/10.全场变形保留当前攻血与原生子效果/README.md",
+      "Library-docs/21.语义调试与技能扩展实战/README.md",
+      "agents/12-composed-actions-and-duration.md",
+      "agents/verification-2026-10-18-publication.md",
+      "agents/verification-2026-10-18.md",
+      "文档总索引.md"
+    ],
+    "Library-docs/21.语义调试与技能扩展实战/07.第四批组合动作与攻击后扩展/implementation.md": [
+      "Library-docs/21.语义调试与技能扩展实战/07.第四批组合动作与攻击后扩展/README.md",
+      "文档总索引.md"
+    ],
+    "Library-docs/21.语义调试与技能扩展实战/07.第四批组合动作与攻击后扩展/verification.md": [
+      "Library-docs/21.语义调试与技能扩展实战/07.第四批组合动作与攻击后扩展/README.md",
+      "文档总索引.md"
+    ],
+    "Library-docs/21.语义调试与技能扩展实战/08.实验能力登记与冷启动许可/R12验收摘要.json": [
+      "Library-docs/21.语义调试与技能扩展实战/08.实验能力登记与冷启动许可/README.md",
+      "Library-docs/21.语义调试与技能扩展实战/08.实验能力登记与冷启动许可/verification.md",
+      "agents/verification-2026-10-20-experimental-capabilities.md"
+    ],
+    "Library-docs/21.语义调试与技能扩展实战/08.实验能力登记与冷启动许可/README.md": [
+      "Library-docs/20.工程体验跃迁-资源门卫与教程跳过/README.md",
+      "Library-docs/21.语义调试与技能扩展实战/11.Mod内能力与启动健康恢复/README.md",
+      "Library-docs/21.语义调试与技能扩展实战/README.md",
+      "Library-docs/22.自然语言原版制卡/05.会话式制卡与提案审批.md",
+      "Library-docs/22.自然语言原版制卡/README.md",
+      "Library-docs/23.卡牌身份与资源映射/README.md",
+      "agents/09-maintenance-and-evidence.md",
+      "agents/10-runtime-skills-workflow.md",
+      "agents/12-composed-actions-and-duration.md",
+      "agents/16-experimental-capabilities-and-launch.md",
+      "文档总索引.md"
+    ],
+    "Library-docs/21.语义调试与技能扩展实战/08.实验能力登记与冷启动许可/architecture.md": [
+      "Library-docs/21.语义调试与技能扩展实战/08.实验能力登记与冷启动许可/README.md",
+      "Library-docs/21.语义调试与技能扩展实战/08.实验能力登记与冷启动许可/authoring.md",
+      "文档总索引.md"
+    ],
+    "Library-docs/21.语义调试与技能扩展实战/08.实验能力登记与冷启动许可/authoring.md": [
+      "Library-docs/21.语义调试与技能扩展实战/08.实验能力登记与冷启动许可/README.md",
+      "Library-docs/22.自然语言原版制卡/02.能力边界与后续接入.md",
+      "文档总索引.md"
+    ],
+    "Library-docs/21.语义调试与技能扩展实战/08.实验能力登记与冷启动许可/verification.md": [
+      "Library-docs/21.语义调试与技能扩展实战/08.实验能力登记与冷启动许可/README.md",
+      "Library-docs/21.语义调试与技能扩展实战/08.实验能力登记与冷启动许可/authoring.md",
+      "agents/verification-2026-10-20-experimental-capabilities.md",
+      "文档总索引.md"
+    ],
+    "Library-docs/21.语义调试与技能扩展实战/09.本地背景音乐与共享生命周期/README.md": [
+      "Library-docs/21.语义调试与技能扩展实战/10.全场变形保留当前攻血与原生子效果/README.md",
+      "Library-docs/21.语义调试与技能扩展实战/README.md",
+      "Library-docs/22.自然语言原版制卡/11.版本历史与普通表达回归.md",
+      "Library-docs/22.自然语言原版制卡/README.md",
+      "Library-docs/24.启动器工作台与手机编辑/03.资源检查与媒体文字包.md",
+      "Library-docs/24.启动器工作台与手机编辑/05.当前版本能力.md",
+      "Library-docs/24.启动器工作台与手机编辑/06.故障排查与避坑.md",
+      "agents/20-local-music-capability.md",
+      "文档总索引.md"
+    ],
+    "Library-docs/21.语义调试与技能扩展实战/09.本地背景音乐与共享生命周期/音频能力验收摘要.json": [
+      "Library-docs/21.语义调试与技能扩展实战/09.本地背景音乐与共享生命周期/README.md",
+      "Library-docs/21.语义调试与技能扩展实战/README.md",
+      "agents/20-local-music-capability.md"
+    ],
+    "Library-docs/21.语义调试与技能扩展实战/10.全场变形保留当前攻血与原生子效果/R25法老实现记录.md": [
+      "Library-docs/21.语义调试与技能扩展实战/10.全场变形保留当前攻血与原生子效果/README.md",
+      "agents/21-pharaoh-transform-and-child-effects.md",
+      "文档总索引.md"
+    ],
+    "Library-docs/21.语义调试与技能扩展实战/10.全场变形保留当前攻血与原生子效果/README.md": [
+      "Library-docs/21.语义调试与技能扩展实战/README.md",
+      "agents/21-pharaoh-transform-and-child-effects.md",
+      "文档总索引.md"
+    ],
+    "Library-docs/21.语义调试与技能扩展实战/10.全场变形保留当前攻血与原生子效果/来源与归档清单.json": [
+      "Library-docs/21.语义调试与技能扩展实战/10.全场变形保留当前攻血与原生子效果/README.md"
+    ],
+    "Library-docs/21.语义调试与技能扩展实战/10.全场变形保留当前攻血与原生子效果/法老技能验收摘要.json": [
+      "Library-docs/21.语义调试与技能扩展实战/10.全场变形保留当前攻血与原生子效果/README.md",
+      "agents/21-pharaoh-transform-and-child-effects.md"
+    ],
+    "Library-docs/21.语义调试与技能扩展实战/11.Mod内能力与启动健康恢复/R29阶段验收摘要.json": [
+      "Library-docs/21.语义调试与技能扩展实战/11.Mod内能力与启动健康恢复/README.md",
+      "Library-docs/23.卡牌身份与资源映射/08.本地新卡连续性与同账户保护.md"
+    ],
+    "Library-docs/21.语义调试与技能扩展实战/11.Mod内能力与启动健康恢复/README.md": [
+      "Library-docs/21.语义调试与技能扩展实战/README.md",
+      "Library-docs/23.卡牌身份与资源映射/08.本地新卡连续性与同账户保护.md",
+      "Library-docs/24.启动器工作台与手机编辑/06.故障排查与避坑.md",
+      "agents/16-experimental-capabilities-and-launch.md",
+      "文档总索引.md"
+    ],
+    "Library-docs/21.语义调试与技能扩展实战/README.md": [
+      "Library-docs/12.静态高级实战2/README.md",
+      "Library-docs/17.Unity引擎动态交互/README.md",
+      "Library-docs/20.工程体验跃迁-资源门卫与教程跳过/05.必选资源切换实战/README.md",
+      "Library-docs/21.语义调试与技能扩展实战/02.缓存契约与扩展规则/README.md",
+      "Library-docs/21.语义调试与技能扩展实战/03.托管内存与效果所有权/README.md",
+      "Library-docs/21.语义调试与技能扩展实战/04.History与原版动画/README.md",
+      "Library-docs/21.语义调试与技能扩展实战/05.实测与建局边界/README.md",
+      "Library-docs/21.语义调试与技能扩展实战/06.R19实现与验收记录/README.md",
+      "Library-docs/README.md",
+      "README.md",
+      "agents/06-large-card-remix.md",
+      "agents/10-runtime-skills-workflow.md",
+      "文档总索引.md"
+    ],
+    "Library-docs/22.自然语言原版制卡/01.知识组织与制作流程.md": [
+      "Library-docs/22.自然语言原版制卡/README.md",
+      "文档总索引.md"
+    ],
+    "Library-docs/22.自然语言原版制卡/02.能力边界与后续接入.md": [
+      "Library-docs/22.自然语言原版制卡/README.md",
+      "文档总索引.md"
+    ],
+    "Library-docs/22.自然语言原版制卡/03.API实测与证据.md": [
+      "Library-docs/22.自然语言原版制卡/README.md",
+      "agents/verification-2026-10-18-native-authoring.md",
+      "文档总索引.md"
+    ],
+    "Library-docs/22.自然语言原版制卡/04.API卡牌独立真机抽测.md": [
+      "Library-docs/22.自然语言原版制卡/03.API实测与证据.md",
+      "Library-docs/22.自然语言原版制卡/README.md",
+      "agents/13-natural-language-native-cards.md",
+      "agents/verification-2026-10-18-native-device.md",
+      "tools/natural-card-author/README.md",
+      "文档总索引.md"
+    ],
+    "Library-docs/22.自然语言原版制卡/05.会话式制卡与提案审批.md": [
+      "Library-docs/22.自然语言原版制卡/README.md",
+      "agents/17-conversation-authoring-and-approval.md",
+      "文档总索引.md"
+    ],
+    "Library-docs/22.自然语言原版制卡/06.实验原版组合与最小验证.md": [
+      "Library-docs/22.自然语言原版制卡/07.项目登记簿与标签联动.md",
+      "Library-docs/22.自然语言原版制卡/08.按需资料工具与同任务对照.md",
+      "Library-docs/22.自然语言原版制卡/README.md",
+      "agents/13-natural-language-native-cards.md",
+      "文档总索引.md"
+    ],
+    "Library-docs/22.自然语言原版制卡/07.项目登记簿与标签联动.md": [
+      "Library-docs/22.自然语言原版制卡/08.按需资料工具与同任务对照.md",
+      "Library-docs/22.自然语言原版制卡/README.md",
+      "agents/13-natural-language-native-cards.md",
+      "文档总索引.md"
+    ],
+    "Library-docs/22.自然语言原版制卡/08.按需资料工具与同任务对照.md": [
+      "Library-docs/22.自然语言原版制卡/09.独立审查与新手表达验收.md",
+      "Library-docs/22.自然语言原版制卡/README.md",
+      "agents/13-natural-language-native-cards.md",
+      "文档总索引.md"
+    ],
+    "Library-docs/22.自然语言原版制卡/09.独立审查与新手表达验收.md": [
+      "Library-docs/22.自然语言原版制卡/10.批量属性与分类型审查.md",
+      "Library-docs/22.自然语言原版制卡/README.md",
+      "agents/13-natural-language-native-cards.md",
+      "文档总索引.md"
+    ],
+    "Library-docs/22.自然语言原版制卡/10.批量属性与分类型审查.md": [
+      "Library-docs/22.自然语言原版制卡/11.版本历史与普通表达回归.md",
+      "Library-docs/22.自然语言原版制卡/README.md",
+      "Library-docs/24.启动器工作台与手机编辑/06.故障排查与避坑.md",
+      "agents/18-batch-stats-and-typed-review.md",
+      "文档总索引.md"
+    ],
+    "Library-docs/22.自然语言原版制卡/11.版本历史与普通表达回归.md": [
+      "Library-docs/22.自然语言原版制卡/README.md",
+      "agents/19-version-history-and-regression.md",
+      "文档总索引.md"
+    ],
+    "Library-docs/22.自然语言原版制卡/README.md": [
+      "Library-docs/21.语义调试与技能扩展实战/08.实验能力登记与冷启动许可/README.md",
+      "Library-docs/22.自然语言原版制卡/11.版本历史与普通表达回归.md",
+      "Library-docs/23.卡牌身份与资源映射/README.md",
+      "Library-docs/24.启动器工作台与手机编辑/README.md",
+      "Library-docs/README.md",
+      "README.md",
+      "agents/13-natural-language-native-cards.md",
+      "agents/verification-2026-10-18-native-authoring.md",
+      "agents/verification-2026-10-18-publication.md",
+      "tools/natural-card-author/README.md",
+      "文档总索引.md"
+    ],
+    "Library-docs/22.自然语言原版制卡/实验组合验收摘要.json": [
+      "Library-docs/22.自然语言原版制卡/06.实验原版组合与最小验证.md",
+      "Library-docs/22.自然语言原版制卡/README.md",
+      "agents/13-natural-language-native-cards.md"
+    ],
+    "Library-docs/22.自然语言原版制卡/批量属性验收摘要.json": [
+      "Library-docs/22.自然语言原版制卡/10.批量属性与分类型审查.md",
+      "agents/18-batch-stats-and-typed-review.md"
+    ],
+    "Library-docs/22.自然语言原版制卡/按需资料验收摘要.json": [
+      "Library-docs/22.自然语言原版制卡/08.按需资料工具与同任务对照.md"
+    ],
+    "Library-docs/22.自然语言原版制卡/真机验收摘要.json": [
+      "Library-docs/22.自然语言原版制卡/04.API卡牌独立真机抽测.md",
+      "Library-docs/22.自然语言原版制卡/README.md",
+      "agents/verification-2026-10-18-native-device.md"
+    ],
+    "Library-docs/22.自然语言原版制卡/质量闭环验收摘要.json": [
+      "Library-docs/22.自然语言原版制卡/09.独立审查与新手表达验收.md"
+    ],
+    "Library-docs/22.自然语言原版制卡/连续创作验收摘要.json": [
+      "Library-docs/22.自然语言原版制卡/11.版本历史与普通表达回归.md",
+      "Library-docs/22.自然语言原版制卡/README.md",
+      "agents/19-version-history-and-regression.md"
+    ],
+    "Library-docs/22.自然语言原版制卡/项目登记验收摘要.json": [
+      "Library-docs/22.自然语言原版制卡/07.项目登记簿与标签联动.md",
+      "Library-docs/22.自然语言原版制卡/README.md",
+      "agents/13-natural-language-native-cards.md"
+    ],
+    "Library-docs/22.自然语言原版制卡/验收摘要.json": [
+      "Library-docs/22.自然语言原版制卡/03.API实测与证据.md",
+      "Library-docs/22.自然语言原版制卡/README.md",
+      "agents/verification-2026-10-18-native-authoring.md"
+    ],
+    "Library-docs/23.卡牌身份与资源映射/01.身份、文本与技能的关系.md": [
+      "Library-docs/03.本地化说明/02.键名规范与后缀索引.md",
+      "Library-docs/23.卡牌身份与资源映射/06.可配置新卡获取与手机Mod列表.md",
+      "Library-docs/23.卡牌身份与资源映射/README.md",
+      "文档总索引.md"
+    ],
+    "Library-docs/23.卡牌身份与资源映射/02.Manifest、Bundle与内部资产.md": [
+      "Library-docs/04.贴图简单修改/01.定位卡牌贴图AssetBundle.md",
+      "Library-docs/21.语义调试与技能扩展实战/08.实验能力登记与冷启动许可/architecture.md",
+      "Library-docs/23.卡牌身份与资源映射/README.md",
+      "文档总索引.md"
+    ],
+    "Library-docs/23.卡牌身份与资源映射/03.新增GUID与资源复用流程.md": [
+      "Library-docs/02.卡牌数据说明/05.手动修改最佳实践与新建卡牌指南.md",
+      "Library-docs/23.卡牌身份与资源映射/06.可配置新卡获取与手机Mod列表.md",
+      "Library-docs/23.卡牌身份与资源映射/07.原版资源名校验与自动获取启动故障.md",
+      "Library-docs/23.卡牌身份与资源映射/README.md",
+      "文档总索引.md"
+    ],
+    "Library-docs/23.卡牌身份与资源映射/04.R9验收与失败边界.md": [
+      "Library-docs/23.卡牌身份与资源映射/README.md",
+      "Library-docs/24.启动器工作台与手机编辑/08.PVZH-UABE早期手机制卡原型.md",
+      "agents/14-card-identity-and-assets.md",
+      "文档总索引.md"
+    ],
+    "Library-docs/23.卡牌身份与资源映射/05.本地新卡身份与服务器裸GUID边界.md": [
+      "Library-docs/20.工程体验跃迁-资源门卫与教程跳过/06.多Mod资源映射与外国ZIP实测.md",
+      "Library-docs/22.自然语言原版制卡/02.能力边界与后续接入.md",
+      "Library-docs/22.自然语言原版制卡/README.md",
+      "Library-docs/23.卡牌身份与资源映射/06.可配置新卡获取与手机Mod列表.md",
+      "Library-docs/23.卡牌身份与资源映射/README.md",
+      "agents/09-maintenance-and-evidence.md",
+      "agents/14-card-identity-and-assets.md",
+      "agents/15-multimod-player-lifecycle.md",
+      "文档总索引.md"
+    ],
+    "Library-docs/23.卡牌身份与资源映射/06.可配置新卡获取与手机Mod列表.md": [
+      "Library-docs/23.卡牌身份与资源映射/07.原版资源名校验与自动获取启动故障.md",
+      "Library-docs/23.卡牌身份与资源映射/08.本地新卡连续性与同账户保护.md",
+      "Library-docs/23.卡牌身份与资源映射/README.md",
+      "Library-docs/24.启动器工作台与手机编辑/05.当前版本能力.md",
+      "agents/15-multimod-player-lifecycle.md",
+      "文档总索引.md"
+    ],
+    "Library-docs/23.卡牌身份与资源映射/07.原版资源名校验与自动获取启动故障.md": [
+      "Library-docs/23.卡牌身份与资源映射/08.本地新卡连续性与同账户保护.md",
+      "Library-docs/23.卡牌身份与资源映射/README.md",
+      "Library-docs/24.启动器工作台与手机编辑/06.故障排查与避坑.md",
+      "agents/14-card-identity-and-assets.md",
+      "agents/15-multimod-player-lifecycle.md",
+      "文档总索引.md"
+    ],
+    "Library-docs/23.卡牌身份与资源映射/08.本地新卡连续性与同账户保护.md": [
+      "Library-docs/21.语义调试与技能扩展实战/11.Mod内能力与启动健康恢复/README.md",
+      "Library-docs/21.语义调试与技能扩展实战/README.md",
+      "Library-docs/23.卡牌身份与资源映射/README.md",
+      "Library-docs/24.启动器工作台与手机编辑/05.当前版本能力.md",
+      "agents/15-multimod-player-lifecycle.md",
+      "文档总索引.md"
+    ],
+    "Library-docs/23.卡牌身份与资源映射/R26来源与归档清单.json": [
+      "Library-docs/23.卡牌身份与资源映射/06.可配置新卡获取与手机Mod列表.md"
+    ],
+    "Library-docs/23.卡牌身份与资源映射/README.md": [
+      "Library-docs/02.卡牌数据说明/01.基础属性与元数据.md",
+      "Library-docs/02.卡牌数据说明/05.手动修改最佳实践与新建卡牌指南.md",
+      "Library-docs/02.卡牌数据说明/README.md",
+      "Library-docs/03.本地化说明/README.md",
+      "Library-docs/04.贴图简单修改/README.md",
+      "Library-docs/04.贴图简单修改/开发记录/2026-12-05-原版贴图覆盖与防坏Mod.md",
+      "Library-docs/20.工程体验跃迁-资源门卫与教程跳过/06.多Mod资源映射与外国ZIP实测.md",
+      "Library-docs/21.语义调试与技能扩展实战/08.实验能力登记与冷启动许可/README.md",
+      "Library-docs/22.自然语言原版制卡/02.能力边界与后续接入.md",
+      "Library-docs/22.自然语言原版制卡/05.会话式制卡与提案审批.md",
+      "Library-docs/22.自然语言原版制卡/README.md",
+      "Library-docs/23.卡牌身份与资源映射/07.原版资源名校验与自动获取启动故障.md",
+      "Library-docs/24.启动器工作台与手机编辑/README.md",
+      "Library-docs/README.md",
+      "README.md",
+      "agents/09-maintenance-and-evidence.md",
+      "agents/13-natural-language-native-cards.md",
+      "agents/14-card-identity-and-assets.md",
+      "agents/22-mobile-workbench-and-release-scope.md",
+      "agents/verification-2026-10-19-card-assets.md",
+      "文档总索引.md"
+    ],
+    "Library-docs/23.卡牌身份与资源映射/新卡获取与Mod列表验收摘要.json": [
+      "Library-docs/23.卡牌身份与资源映射/06.可配置新卡获取与手机Mod列表.md"
+    ],
+    "Library-docs/23.卡牌身份与资源映射/玩家生命周期验收摘要.json": [
+      "Library-docs/23.卡牌身份与资源映射/05.本地新卡身份与服务器裸GUID边界.md",
+      "agents/15-multimod-player-lifecycle.md",
+      "agents/verification-2026-10-20-player-lifecycle.md"
+    ],
+    "Library-docs/23.卡牌身份与资源映射/验收摘要.json": [
+      "Library-docs/23.卡牌身份与资源映射/02.Manifest、Bundle与内部资产.md",
+      "Library-docs/23.卡牌身份与资源映射/04.R9验收与失败边界.md",
+      "Library-docs/23.卡牌身份与资源映射/README.md",
+      "agents/verification-2026-10-19-card-assets.md"
+    ],
+    "Library-docs/24.启动器工作台与手机编辑/01.手动卡牌与组件块.md": [
+      "Library-docs/24.启动器工作台与手机编辑/05.当前版本能力.md",
+      "Library-docs/24.启动器工作台与手机编辑/09.卡牌文本与自定义蓝字.md",
+      "Library-docs/24.启动器工作台与手机编辑/README.md",
+      "agents/22-mobile-workbench-and-release-scope.md",
+      "文档总索引.md"
+    ],
+    "Library-docs/24.启动器工作台与手机编辑/02.AI模式与创作边界.md": [
+      "Library-docs/24.启动器工作台与手机编辑/05.当前版本能力.md",
+      "Library-docs/24.启动器工作台与手机编辑/README.md",
+      "agents/22-mobile-workbench-and-release-scope.md",
+      "文档总索引.md"
+    ],
+    "Library-docs/24.启动器工作台与手机编辑/03.资源检查与媒体文字包.md": [
+      "Library-docs/24.启动器工作台与手机编辑/05.当前版本能力.md",
+      "Library-docs/24.启动器工作台与手机编辑/06.故障排查与避坑.md",
+      "Library-docs/24.启动器工作台与手机编辑/README.md",
+      "agents/22-mobile-workbench-and-release-scope.md",
+      "文档总索引.md"
+    ],
+    "Library-docs/24.启动器工作台与手机编辑/04.界面命名与定位.md": [
+      "Library-docs/24.启动器工作台与手机编辑/01.手动卡牌与组件块.md",
+      "Library-docs/24.启动器工作台与手机编辑/05.当前版本能力.md",
+      "Library-docs/24.启动器工作台与手机编辑/README.md",
+      "agents/22-mobile-workbench-and-release-scope.md",
+      "文档总索引.md"
+    ],
+    "Library-docs/24.启动器工作台与手机编辑/05.当前版本能力.md": [
+      "Library-docs/24.启动器工作台与手机编辑/01.手动卡牌与组件块.md",
+      "Library-docs/24.启动器工作台与手机编辑/02.AI模式与创作边界.md",
+      "Library-docs/24.启动器工作台与手机编辑/04.界面命名与定位.md",
+      "Library-docs/24.启动器工作台与手机编辑/06.故障排查与避坑.md",
+      "Library-docs/24.启动器工作台与手机编辑/07.R3-28-RC1动画基线.md",
+      "Library-docs/24.启动器工作台与手机编辑/09.卡牌文本与自定义蓝字.md",
+      "Library-docs/24.启动器工作台与手机编辑/README.md",
+      "Library-docs/25.游戏语言资源与双包分发/README.md",
+      "Library-docs/27.离线游玩与本地账号/游玩指南.md",
+      "Library-docs/README.md",
+      "MAP.md",
+      "README.md",
+      "README_vi_VN.md",
+      "README_zh_CN.md",
+      "agents/22-mobile-workbench-and-release-scope.md",
+      "agents/README.md",
+      "pvzh-launcher/README.md",
+      "文档总索引.md"
+    ],
+    "Library-docs/24.启动器工作台与手机编辑/06.故障排查与避坑.md": [
+      "Library-docs/07.音频修改/开发记录/2026-12-03-新卡出牌音效与攻击动画换声.md",
+      "Library-docs/24.启动器工作台与手机编辑/01.手动卡牌与组件块.md",
+      "Library-docs/24.启动器工作台与手机编辑/05.当前版本能力.md",
+      "Library-docs/24.启动器工作台与手机编辑/09.卡牌文本与自定义蓝字.md",
+      "Library-docs/24.启动器工作台与手机编辑/README.md",
+      "Library-docs/27.离线游玩与本地账号/游玩指南.md",
+      "MAP.md",
+      "README.md",
+      "README_vi_VN.md",
+      "README_zh_CN.md",
+      "agents/22-mobile-workbench-and-release-scope.md",
+      "agents/README.md",
+      "文档总索引.md"
+    ],
+    "Library-docs/24.启动器工作台与手机编辑/07.R3-28-RC1动画基线.md": [
+      "Library-docs/06.动画修改/README.md",
+      "Library-docs/06.动画修改/开发记录/2026-12-04-新卡音画实验结论与后续验收.md",
+      "Library-docs/07.音频修改/README.md",
+      "Library-docs/24.启动器工作台与手机编辑/05.当前版本能力.md",
+      "Library-docs/24.启动器工作台与手机编辑/README.md",
+      "pvzh-launcher/README.md",
+      "文档总索引.md"
+    ],
+    "Library-docs/24.启动器工作台与手机编辑/08.PVZH-UABE早期手机制卡原型.md": [
+      "Library-docs/24.启动器工作台与手机编辑/README.md",
+      "tools/pvzh-uabe/README.md",
+      "文档总索引.md"
+    ],
+    "Library-docs/24.启动器工作台与手机编辑/09.卡牌文本与自定义蓝字.md": [
+      "Library-docs/24.启动器工作台与手机编辑/01.手动卡牌与组件块.md",
+      "Library-docs/24.启动器工作台与手机编辑/04.界面命名与定位.md",
+      "Library-docs/24.启动器工作台与手机编辑/05.当前版本能力.md",
+      "Library-docs/24.启动器工作台与手机编辑/06.故障排查与避坑.md",
+      "Library-docs/24.启动器工作台与手机编辑/README.md",
+      "Library-docs/README.md",
+      "MAP.md",
+      "README.md",
+      "README_vi_VN.md",
+      "README_zh_CN.md",
+      "knowledge/cards/text.md",
+      "pvzh-launcher/README.md",
+      "pvzh-launcher/i18n/r-3-57/README.md",
+      "文档总索引.md"
+    ],
+    "Library-docs/24.启动器工作台与手机编辑/R48验收摘要.json": [
+      "Library-docs/24.启动器工作台与手机编辑/05.当前版本能力.md",
+      "Library-docs/24.启动器工作台与手机编辑/README.md"
+    ],
+    "Library-docs/24.启动器工作台与手机编辑/README.md": [
+      "Library-docs/23.卡牌身份与资源映射/README.md",
+      "Library-docs/24.启动器工作台与手机编辑/05.当前版本能力.md",
+      "Library-docs/24.启动器工作台与手机编辑/08.PVZH-UABE早期手机制卡原型.md",
+      "Library-docs/26.Unity整卡调色的依赖排查/README.md",
+      "Library-docs/README.md",
+      "README.md",
+      "README_vi_VN.md",
+      "README_zh_CN.md",
+      "agents/verification-2026-10-29-private-sync.md",
+      "tools/pvzh-uabe/README.md",
+      "文档总索引.md"
+    ],
+    "Library-docs/24.启动器工作台与手机编辑/evidence/v1-capability-snapshot.json": [
+      "Library-docs/24.启动器工作台与手机编辑/05.当前版本能力.md"
+    ],
+    "Library-docs/24.启动器工作台与手机编辑/故障证据摘要-20261030.json": [
+      "Library-docs/24.启动器工作台与手机编辑/06.故障排查与避坑.md"
+    ],
+    "Library-docs/25.游戏语言资源与双包分发/README.md": [
+      "Library-docs/24.启动器工作台与手机编辑/06.故障排查与避坑.md",
+      "Library-docs/README.md",
+      "文档总索引.md"
+    ],
+    "Library-docs/26.Unity整卡调色的依赖排查/01.测试卡表触发牌组清理.md": [
+      "Library-docs/26.Unity整卡调色的依赖排查/README.md",
+      "文档总索引.md"
+    ],
+    "Library-docs/26.Unity整卡调色的依赖排查/README.md": [
+      "Library-docs/24.启动器工作台与手机编辑/06.故障排查与避坑.md",
+      "Library-docs/26.Unity整卡调色的依赖排查/01.测试卡表触发牌组清理.md",
+      "Library-docs/README.md",
+      "文档总索引.md"
+    ],
+    "Library-docs/27.离线游玩与本地账号/01.离线启动链依赖什么.md": [
+      "Library-docs/27.离线游玩与本地账号/README.md",
+      "文档总索引.md"
+    ],
+    "Library-docs/27.离线游玩与本地账号/02.零依赖启动的三处失败.md": [
+      "Library-docs/27.离线游玩与本地账号/01.离线启动链依赖什么.md",
+      "Library-docs/27.离线游玩与本地账号/README.md",
+      "文档总索引.md"
+    ],
+    "Library-docs/27.离线游玩与本地账号/03.内置种子与构建验收.md": [
+      "Library-docs/27.离线游玩与本地账号/README.md",
+      "文档总索引.md"
+    ],
+    "Library-docs/27.离线游玩与本地账号/README.md": [
+      "Library-docs/README.md",
+      "agents/README.md",
+      "文档总索引.md"
+    ],
+    "Library-docs/27.离线游玩与本地账号/游玩指南.md": [
+      "Library-docs/24.启动器工作台与手机编辑/05.当前版本能力.md",
+      "Library-docs/24.启动器工作台与手机编辑/06.故障排查与避坑.md",
+      "Library-docs/24.启动器工作台与手机编辑/README.md",
+      "Library-docs/27.离线游玩与本地账号/README.md",
+      "Library-docs/README.md",
+      "MAP.md",
+      "README.md",
+      "README_vi_VN.md",
+      "README_zh_CN.md",
+      "agents/README.md",
+      "guides/save-safety.md",
+      "pvzh-launcher/README.md",
+      "文档总索引.md"
+    ],
+    "Library-docs/README.md": [
+      "CHANGELOG.md",
+      "MAP.md",
+      "MIGRATION.md",
+      "README.md",
+      "README_vi_VN.md",
+      "README_zh_CN.md",
+      "文档总索引.md"
+    ],
+    "Library-docs/前言.md": [
+      "CHANGELOG.md",
+      "Library-docs/README.md",
+      "README.md",
+      "README_vi_VN.md",
+      "README_zh_CN.md",
+      "文档总索引.md"
+    ],
+    "Library-docs/历史教程/PVZH-增加新资源办法 v2.md": [
+      "Library-docs/README.md",
+      "文档总索引.md"
+    ],
+    "Library-docs/历史教程/PVZH-增加新资源办法 注解.md": [
+      "Library-docs/README.md",
+      "文档总索引.md"
+    ],
+    "Library-docs/历史教程/Unity_2D_AssetBundle_Modding_Guide.md": [
+      "Library-docs/README.md",
+      "tools/auto-paper-doll/README.md",
+      "文档总索引.md"
+    ],
+    "Library-docs/历史教程/视频接入教程.md": [
+      "Library-docs/README.md",
+      "文档总索引.md"
+    ],
+    "MAP.md": [
+      "AGENTS.md",
+      "CHANGELOG.md",
+      "Library-docs/24.启动器工作台与手机编辑/README.md",
+      "Library-docs/README.md",
+      "Library-docs/前言.md",
+      "README.md",
+      "README_vi_VN.md",
+      "README_zh_CN.md",
+      "agents/22-mobile-workbench-and-release-scope.md",
+      "agents/README.md",
+      "pvzh-launcher/README.md",
+      "文档总索引.md"
+    ],
+    "MIGRATION.md": [
+      "README.md",
+      "README_vi_VN.md",
+      "README_zh_CN.md",
+      "文档总索引.md"
+    ],
+    "README.md": [
+      "Library-docs/README.md",
+      "README_vi_VN.md",
+      "README_zh_CN.md",
+      "mods/local-inventory/README.md",
+      "tools/audio-tool/README.md",
+      "tools/card-editor/README.md",
+      "tools/level-editor/README.md",
+      "文档总索引.md"
+    ],
+    "README_vi_VN.md": [
+      "README.md",
+      "README_zh_CN.md",
+      "文档总索引.md"
+    ],
+    "README_zh_CN.md": [
+      "README.md",
+      "README_vi_VN.md",
+      "文档总索引.md"
+    ],
+    "agents/01-bundles-and-scope.md": [
+      "Library-docs/03.本地化说明/01.文件结构与UABEA导出.md",
+      "Library-docs/08-basic-mod-walkthrough.md",
+      "Library-docs/22.自然语言原版制卡/01.知识组织与制作流程.md",
+      "agents/README.md",
+      "文档总索引.md"
+    ],
+    "agents/02-fighters-and-board-abilities.md": [
+      "Library-docs/08-basic-mod-walkthrough.md",
+      "Library-docs/09.关卡修改/INDEX.md",
+      "Library-docs/22.自然语言原版制卡/01.知识组织与制作流程.md",
+      "MAP.md",
+      "agents/README.md",
+      "文档总索引.md"
+    ],
+    "agents/03-levels-and-localization.md": [
+      "Library-docs/03.本地化说明/README.md",
+      "Library-docs/08-basic-mod-walkthrough.md",
+      "Library-docs/09.关卡修改/02.关卡JSON数据结构详解.md",
+      "Library-docs/09.关卡修改/INDEX.md",
+      "Library-docs/09.关卡修改/README.md",
+      "Library-docs/22.自然语言原版制卡/01.知识组织与制作流程.md",
+      "agents/README.md",
+      "文档总索引.md"
+    ],
+    "agents/04-device-verification.md": [
+      "Library-docs/08-basic-mod-walkthrough.md",
+      "agents/13-natural-language-native-cards.md",
+      "agents/README.md",
+      "文档总索引.md"
+    ],
+    "agents/05-smarty-card-remix.md": [
+      "Library-docs/02.卡牌数据说明/08.触发条件与时机JSON复制模板.md",
+      "agents/07-hearty-sneaky-remix.md",
+      "agents/README.md",
+      "文档总索引.md"
+    ],
+    "agents/06-large-card-remix.md": [
+      "Library-docs/02.卡牌数据说明/06.技能效果JSON复制模板.md",
+      "Library-docs/02.卡牌数据说明/09.目标选择器JSON复制模板.md",
+      "Library-docs/02.卡牌数据说明/README.md",
+      "Library-docs/08-basic-mod-walkthrough.md",
+      "Library-docs/21.语义调试与技能扩展实战/05.实测与建局边界/static-skill-risk-review.md",
+      "agents/02-fighters-and-board-abilities.md",
+      "agents/README.md",
+      "文档总索引.md"
+    ],
+    "agents/07-hearty-sneaky-remix.md": [
+      "Library-docs/02.卡牌数据说明/08.触发条件与时机JSON复制模板.md",
+      "Library-docs/08-basic-mod-walkthrough.md",
+      "Library-docs/21.语义调试与技能扩展实战/05.实测与建局边界/static-skill-risk-review.md",
+      "agents/06-large-card-remix.md",
+      "agents/README.md",
+      "文档总索引.md"
+    ],
+    "agents/09-maintenance-and-evidence.md": [
+      "agents/05-smarty-card-remix.md",
+      "agents/06-large-card-remix.md",
+      "agents/README.md",
+      "文档总索引.md"
+    ],
+    "agents/10-runtime-skills-workflow.md": [
+      "Library-docs/21.语义调试与技能扩展实战/README.md",
+      "agents/05-smarty-card-remix.md",
+      "agents/06-large-card-remix.md",
+      "agents/09-maintenance-and-evidence.md",
+      "agents/12-composed-actions-and-duration.md",
+      "agents/README.md",
+      "文档总索引.md"
+    ],
+    "agents/11-semantic-testing-and-evidence.md": [
+      "Library-docs/21.语义调试与技能扩展实战/01.语义接口与测试流程.md",
+      "Library-docs/21.语义调试与技能扩展实战/README.md",
+      "MAP.md",
+      "agents/04-device-verification.md",
+      "agents/09-maintenance-and-evidence.md",
+      "agents/10-runtime-skills-workflow.md",
+      "agents/12-composed-actions-and-duration.md",
+      "agents/13-natural-language-native-cards.md",
+      "agents/20-local-music-capability.md",
+      "agents/21-pharaoh-transform-and-child-effects.md",
+      "agents/README.md",
+      "文档总索引.md"
+    ],
+    "agents/12-composed-actions-and-duration.md": [
+      "Library-docs/21.语义调试与技能扩展实战/07.第四批组合动作与攻击后扩展/README.md",
+      "agents/10-runtime-skills-workflow.md",
+      "agents/README.md",
+      "agents/verification-2026-10-18.md",
+      "文档总索引.md"
+    ],
+    "agents/13-natural-language-native-cards.md": [
+      "Library-docs/22.自然语言原版制卡/01.知识组织与制作流程.md",
+      "Library-docs/22.自然语言原版制卡/README.md",
+      "agents/16-experimental-capabilities-and-launch.md",
+      "agents/17-conversation-authoring-and-approval.md",
+      "agents/18-batch-stats-and-typed-review.md",
+      "agents/README.md",
+      "agents/verification-2026-10-18-native-authoring.md",
+      "文档总索引.md"
+    ],
+    "agents/14-card-identity-and-assets.md": [
+      "Library-docs/23.卡牌身份与资源映射/README.md",
+      "MAP.md",
+      "agents/09-maintenance-and-evidence.md",
+      "agents/13-natural-language-native-cards.md",
+      "agents/15-multimod-player-lifecycle.md",
+      "agents/16-experimental-capabilities-and-launch.md",
+      "agents/17-conversation-authoring-and-approval.md",
+      "agents/README.md",
+      "agents/verification-2026-10-19-card-assets.md",
+      "文档总索引.md"
+    ],
+    "agents/15-multimod-player-lifecycle.md": [
+      "Library-docs/23.卡牌身份与资源映射/06.可配置新卡获取与手机Mod列表.md",
+      "Library-docs/23.卡牌身份与资源映射/README.md",
+      "agents/13-natural-language-native-cards.md",
+      "agents/14-card-identity-and-assets.md",
+      "agents/16-experimental-capabilities-and-launch.md",
+      "agents/17-conversation-authoring-and-approval.md",
+      "agents/README.md",
+      "文档总索引.md"
+    ],
+    "agents/16-experimental-capabilities-and-launch.md": [
+      "Library-docs/21.语义调试与技能扩展实战/08.实验能力登记与冷启动许可/README.md",
+      "Library-docs/21.语义调试与技能扩展实战/README.md",
+      "Library-docs/22.自然语言原版制卡/README.md",
+      "agents/09-maintenance-and-evidence.md",
+      "agents/10-runtime-skills-workflow.md",
+      "agents/12-composed-actions-and-duration.md",
+      "agents/13-natural-language-native-cards.md",
+      "agents/17-conversation-authoring-and-approval.md",
+      "agents/20-local-music-capability.md",
+      "agents/21-pharaoh-transform-and-child-effects.md",
+      "agents/22-mobile-workbench-and-release-scope.md",
+      "agents/README.md",
+      "文档总索引.md"
+    ],
+    "agents/17-conversation-authoring-and-approval.md": [
+      "Library-docs/22.自然语言原版制卡/05.会话式制卡与提案审批.md",
+      "Library-docs/22.自然语言原版制卡/README.md",
+      "agents/18-batch-stats-and-typed-review.md",
+      "agents/19-version-history-and-regression.md",
+      "agents/README.md",
+      "文档总索引.md"
+    ],
+    "agents/18-batch-stats-and-typed-review.md": [
+      "agents/19-version-history-and-regression.md",
+      "agents/README.md",
+      "文档总索引.md"
+    ],
+    "agents/19-version-history-and-regression.md": [
+      "Library-docs/22.自然语言原版制卡/README.md",
+      "agents/README.md",
+      "文档总索引.md"
+    ],
+    "agents/20-local-music-capability.md": [
+      "Library-docs/21.语义调试与技能扩展实战/README.md",
+      "agents/19-version-history-and-regression.md",
+      "agents/21-pharaoh-transform-and-child-effects.md",
+      "agents/README.md",
+      "文档总索引.md"
+    ],
+    "agents/21-pharaoh-transform-and-child-effects.md": [
+      "Library-docs/21.语义调试与技能扩展实战/10.全场变形保留当前攻血与原生子效果/README.md",
+      "Library-docs/21.语义调试与技能扩展实战/README.md",
+      "agents/README.md",
+      "文档总索引.md"
+    ],
+    "agents/22-mobile-workbench-and-release-scope.md": [
+      "Library-docs/24.启动器工作台与手机编辑/README.md",
+      "agents/README.md",
+      "agents/verification-2026-10-29-private-sync.md",
+      "文档总索引.md"
+    ],
+    "agents/README.md": [
+      "MAP.md",
+      "文档总索引.md"
+    ],
+    "agents/examples/basic_mod.py": [
+      "Library-docs/08-basic-mod-walkthrough.md",
+      "agents/verification-2026-10-11.md"
+    ],
+    "agents/examples/check_links.py": [
+      "agents/verification-2026-10-11.md"
+    ],
+    "agents/knowledge.md": [
+      "AGENTS.md",
+      "CHANGELOG.md",
+      "MAP.md",
+      "README.md",
+      "README_vi_VN.md",
+      "README_zh_CN.md",
+      "文档总索引.md"
+    ],
+    "agents/verification-2026-10-11.md": [
+      "agents/09-maintenance-and-evidence.md",
+      "文档总索引.md"
+    ],
+    "agents/verification-2026-10-15.json": [
+      "agents/verification-2026-10-15.md"
+    ],
+    "agents/verification-2026-10-15.md": [
+      "agents/09-maintenance-and-evidence.md",
+      "文档总索引.md"
+    ],
+    "agents/verification-2026-10-16.json": [
+      "agents/verification-2026-10-16.md"
+    ],
+    "agents/verification-2026-10-16.md": [
+      "agents/09-maintenance-and-evidence.md",
+      "文档总索引.md"
+    ],
+    "agents/verification-2026-10-18-native-authoring.md": [
+      "agents/verification-2026-10-18-native-device.md",
+      "文档总索引.md"
+    ],
+    "agents/verification-2026-10-18-native-device.md": [
+      "agents/verification-2026-10-18-publication.md",
+      "文档总索引.md"
+    ],
+    "agents/verification-2026-10-18-publication.md": [
+      "文档总索引.md"
+    ],
+    "agents/verification-2026-10-18.md": [
+      "文档总索引.md"
+    ],
+    "agents/verification-2026-10-19-card-assets.json": [
+      "agents/verification-2026-10-19-card-assets.md"
+    ],
+    "agents/verification-2026-10-19-card-assets.md": [
+      "agents/09-maintenance-and-evidence.md",
+      "文档总索引.md"
+    ],
+    "agents/verification-2026-10-20-experimental-capabilities-source-update.json": [
+      "agents/verification-2026-10-20-experimental-capabilities.md"
+    ],
+    "agents/verification-2026-10-20-experimental-capabilities.json": [
+      "agents/verification-2026-10-20-experimental-capabilities.md"
+    ],
+    "agents/verification-2026-10-20-experimental-capabilities.md": [
+      "agents/09-maintenance-and-evidence.md",
+      "文档总索引.md"
+    ],
+    "agents/verification-2026-10-20-player-lifecycle.md": [
+      "agents/09-maintenance-and-evidence.md",
+      "文档总索引.md"
+    ],
+    "agents/verification-2026-10-29-private-sync.md": [
+      "文档总索引.md"
+    ],
+    "examples/graphics/geometry.py": [
+      "knowledge/assets/atlas.md",
+      "knowledge/assets/pivot.md",
+      "knowledge/assets/rect.md"
+    ],
+    "examples/graphics/sprites.py": [
+      "guides/graphics/sprites.md",
+      "knowledge/animation/clip.md",
+      "knowledge/animation/matrix.md",
+      "knowledge/animation/render.md",
+      "knowledge/animation/support.md",
+      "knowledge/assets/rect.md",
+      "knowledge/assets/references.md"
+    ],
+    "guides/graphics/animation.md": [
+      "CHANGELOG.md",
+      "Library-docs/06.动画修改/01.Unity2D动画机制与核心组件.md",
+      "Library-docs/06.动画修改/02.耀斑花娘化Mod架构深度剖析.md",
+      "Library-docs/06.动画修改/03.17组核心动作序列与重定向实战.md",
+      "Library-docs/06.动画修改/04.关键帧Dump与动画避坑指南.md",
+      "Library-docs/06.动画修改/README.md",
+      "Library-docs/06.动画修改/开发记录/2026-12-04-新卡音画实验结论与后续验收.md",
+      "Library-docs/14.动画资源提取/01.从idle首帧到完整动画.md",
+      "Library-docs/14.动画资源提取/02.动画提取脚本使用指南.md",
+      "Library-docs/14.动画资源提取/03.渲染质量与异常排查.md",
+      "Library-docs/14.动画资源提取/README.md",
+      "Library-docs/README.md",
+      "Library-docs/前言.md",
+      "MAP.md",
+      "README.md",
+      "README_vi_VN.md",
+      "README_zh_CN.md",
+      "agents/README.md",
+      "guides/graphics/sprites.md",
+      "knowledge/animation/render.md",
+      "文档总索引.md"
+    ],
+    "guides/graphics/sprites.md": [
+      "CHANGELOG.md",
+      "Library-docs/13.贴图资源拼接/01.从Unity部件到完整角色.md",
+      "Library-docs/13.贴图资源拼接/02.批量拼接脚本使用指南.md",
+      "Library-docs/13.贴图资源拼接/03.显隐规则与异常排查.md",
+      "Library-docs/13.贴图资源拼接/README.md",
+      "Library-docs/README.md",
+      "MAP.md",
+      "README.md",
+      "README_vi_VN.md",
+      "README_zh_CN.md",
+      "agents/knowledge.md",
+      "guides/graphics/animation.md",
+      "tools/auto-paper-doll/README.md",
+      "文档总索引.md"
+    ],
+    "guides/graphics/textures.md": [
+      "Library-docs/04.贴图简单修改/01.定位卡牌贴图AssetBundle.md",
+      "Library-docs/04.贴图简单修改/02.贴图Bundle解构与实例分析.md",
+      "Library-docs/04.贴图简单修改/03.UABEA贴图导出与替换教程.md",
+      "Library-docs/04.贴图简单修改/04.规格尺寸与避坑指南.md",
+      "Library-docs/04.贴图简单修改/README.md",
+      "Library-docs/04.贴图简单修改/开发记录/2026-12-05-原版贴图覆盖与防坏Mod.md",
+      "Library-docs/05.贴图中级修改/01.A包与B包及指针重定向机制.md",
+      "Library-docs/05.贴图中级修改/02.三位一体结构与Dump安全扩容.md",
+      "Library-docs/05.贴图中级修改/03.普通卡牌节点插入实战教程.md",
+      "Library-docs/05.贴图中级修改/04.进阶异常排查与故障诊断.md",
+      "Library-docs/05.贴图中级修改/README.md",
+      "Library-docs/23.卡牌身份与资源映射/README.md",
+      "Library-docs/README.md",
+      "Library-docs/前言.md",
+      "MAP.md",
+      "README.md",
+      "knowledge/assets/references.md",
+      "文档总索引.md"
+    ],
+    "guides/save-safety.md": [
+      "AGENTS.md",
+      "CHANGELOG.md",
+      "Library-docs/12.静态高级实战2/04.多点静态补丁错误档案与扩展检查表.md",
+      "Library-docs/16.免Root移动端落地/04.签名持久化与无缝覆盖安装规范.md",
+      "Library-docs/20.工程体验跃迁-资源门卫与教程跳过/01.从热更痛点到Pre-Unity资源门卫架构.md",
+      "Library-docs/20.工程体验跃迁-资源门卫与教程跳过/03.新手教程状态机逆向与强制战斗跳过.md",
+      "Library-docs/24.启动器工作台与手机编辑/06.故障排查与避坑.md",
+      "Library-docs/27.离线游玩与本地账号/01.离线启动链依赖什么.md",
+      "Library-docs/27.离线游玩与本地账号/02.零依赖启动的三处失败.md",
+      "Library-docs/27.离线游玩与本地账号/03.内置种子与构建验收.md",
+      "Library-docs/27.离线游玩与本地账号/README.md",
+      "Library-docs/27.离线游玩与本地账号/游玩指南.md",
+      "Library-docs/README.md",
+      "MAP.md",
+      "README.md",
+      "README_vi_VN.md",
+      "README_zh_CN.md",
+      "agents/06-large-card-remix.md",
+      "agents/README.md",
+      "guides/tool-safety.md",
+      "knowledge/saves/offline.md",
+      "文档总索引.md"
+    ],
+    "guides/tool-safety.md": [
+      "AGENTS.md",
+      "Library-docs/02.卡牌数据说明/04.Card-Editor与JSON映射指南.md",
+      "Library-docs/02.卡牌数据说明/README.md",
+      "Library-docs/10.卡组与AI构筑修改/01.卡组存储位置与decks.json解析.md",
+      "Library-docs/10.卡组与AI构筑修改/03.AI构筑逻辑与策略推荐卡组修改.md",
+      "Library-docs/README.md",
+      "Library-docs/前言.md",
+      "MAP.md",
+      "README.md",
+      "README_vi_VN.md",
+      "README_zh_CN.md",
+      "agents/README.md",
+      "knowledge/cards/roundtrip.md",
+      "文档总索引.md"
+    ],
+    "knowledge/animation/clip.md": [
+      "Library-docs/06.动画修改/01.Unity2D动画机制与核心组件.md",
+      "Library-docs/06.动画修改/02.耀斑花娘化Mod架构深度剖析.md",
+      "Library-docs/06.动画修改/03.17组核心动作序列与重定向实战.md",
+      "Library-docs/06.动画修改/04.关键帧Dump与动画避坑指南.md",
+      "Library-docs/06.动画修改/README.md",
+      "Library-docs/06.动画修改/开发记录/2026-12-04-新卡音画实验结论与后续验收.md",
+      "Library-docs/README.md",
+      "MAP.md",
+      "README.md",
+      "guides/graphics/animation.md",
+      "knowledge/animation/matrix.md",
+      "knowledge/animation/render.md",
+      "knowledge/animation/support.md",
+      "knowledge/assets/references.md",
+      "文档总索引.md"
+    ],
+    "knowledge/animation/matrix.md": [
+      "Library-docs/13.贴图资源拼接/01.从Unity部件到完整角色.md",
+      "Library-docs/13.贴图资源拼接/02.批量拼接脚本使用指南.md",
+      "Library-docs/13.贴图资源拼接/03.显隐规则与异常排查.md",
+      "Library-docs/13.贴图资源拼接/README.md",
+      "MAP.md",
+      "guides/graphics/sprites.md",
+      "knowledge/animation/clip.md",
+      "knowledge/animation/render.md",
+      "knowledge/assets/pivot.md",
+      "文档总索引.md"
+    ],
+    "knowledge/animation/render.md": [
+      "Library-docs/14.动画资源提取/01.从idle首帧到完整动画.md",
+      "Library-docs/14.动画资源提取/02.动画提取脚本使用指南.md",
+      "Library-docs/14.动画资源提取/03.渲染质量与异常排查.md",
+      "Library-docs/14.动画资源提取/README.md",
+      "MAP.md",
+      "guides/graphics/animation.md",
+      "knowledge/animation/clip.md",
+      "knowledge/animation/matrix.md",
+      "knowledge/animation/support.md",
+      "文档总索引.md"
+    ],
+    "knowledge/animation/support.md": [
+      "Library-docs/06.动画修改/01.Unity2D动画机制与核心组件.md",
+      "Library-docs/06.动画修改/02.耀斑花娘化Mod架构深度剖析.md",
+      "Library-docs/06.动画修改/03.17组核心动作序列与重定向实战.md",
+      "Library-docs/06.动画修改/04.关键帧Dump与动画避坑指南.md",
+      "Library-docs/06.动画修改/README.md",
+      "Library-docs/06.动画修改/开发记录/2026-12-04-新卡音画实验结论与后续验收.md",
+      "Library-docs/24.启动器工作台与手机编辑/06.故障排查与避坑.md",
+      "Library-docs/24.启动器工作台与手机编辑/README.md",
+      "MAP.md",
+      "guides/graphics/animation.md",
+      "guides/graphics/textures.md",
+      "knowledge/animation/clip.md",
+      "knowledge/assets/references.md",
+      "pvzh-launcher/README.md",
+      "文档总索引.md"
+    ],
+    "knowledge/assets/atlas.md": [
+      "MAP.md",
+      "guides/graphics/sprites.md",
+      "knowledge/assets/pivot.md",
+      "knowledge/assets/rect.md",
+      "文档总索引.md"
+    ],
+    "knowledge/assets/pivot.md": [
+      "Library-docs/13.贴图资源拼接/01.从Unity部件到完整角色.md",
+      "Library-docs/13.贴图资源拼接/02.批量拼接脚本使用指南.md",
+      "Library-docs/13.贴图资源拼接/03.显隐规则与异常排查.md",
+      "Library-docs/13.贴图资源拼接/README.md",
+      "Library-docs/14.动画资源提取/01.从idle首帧到完整动画.md",
+      "Library-docs/14.动画资源提取/02.动画提取脚本使用指南.md",
+      "Library-docs/14.动画资源提取/03.渲染质量与异常排查.md",
+      "Library-docs/14.动画资源提取/README.md",
+      "MAP.md",
+      "agents/README.md",
+      "guides/graphics/sprites.md",
+      "knowledge/animation/matrix.md",
+      "knowledge/animation/render.md",
+      "knowledge/animation/support.md",
+      "knowledge/assets/atlas.md",
+      "knowledge/assets/rect.md",
+      "knowledge/assets/references.md",
+      "文档总索引.md"
+    ],
+    "knowledge/assets/rect.md": [
+      "MAP.md",
+      "guides/graphics/textures.md",
+      "knowledge/assets/atlas.md",
+      "knowledge/assets/pivot.md",
+      "knowledge/assets/references.md",
+      "文档总索引.md"
+    ],
+    "knowledge/assets/references.md": [
+      "CHANGELOG.md",
+      "Library-docs/04.贴图简单修改/01.定位卡牌贴图AssetBundle.md",
+      "Library-docs/04.贴图简单修改/02.贴图Bundle解构与实例分析.md",
+      "Library-docs/04.贴图简单修改/03.UABEA贴图导出与替换教程.md",
+      "Library-docs/04.贴图简单修改/04.规格尺寸与避坑指南.md",
+      "Library-docs/04.贴图简单修改/README.md",
+      "Library-docs/04.贴图简单修改/开发记录/2026-12-05-原版贴图覆盖与防坏Mod.md",
+      "Library-docs/05.贴图中级修改/01.A包与B包及指针重定向机制.md",
+      "Library-docs/05.贴图中级修改/02.三位一体结构与Dump安全扩容.md",
+      "Library-docs/05.贴图中级修改/03.普通卡牌节点插入实战教程.md",
+      "Library-docs/05.贴图中级修改/04.进阶异常排查与故障诊断.md",
+      "Library-docs/05.贴图中级修改/README.md",
+      "Library-docs/06.动画修改/04.关键帧Dump与动画避坑指南.md",
+      "Library-docs/README.md",
+      "Library-docs/前言.md",
+      "MAP.md",
+      "README.md",
+      "README_vi_VN.md",
+      "README_zh_CN.md",
+      "guides/graphics/sprites.md",
+      "guides/graphics/textures.md",
+      "knowledge/animation/clip.md",
+      "knowledge/animation/support.md",
+      "knowledge/assets/rect.md",
+      "knowledge/cards/roundtrip.md",
+      "knowledge/cards/text.md",
+      "文档总索引.md"
+    ],
+    "knowledge/audio/repack.md": [
+      "CHANGELOG.md",
+      "Library-docs/07.音频修改/03.AB包内BKHD SoundBank解构与手改警告.md",
+      "Library-docs/07.音频修改/04.QuickBMS与社区工具自动化替换.md",
+      "Library-docs/07.音频修改/README.md",
+      "Library-docs/README.md",
+      "MAP.md",
+      "README.md",
+      "README_vi_VN.md",
+      "README_zh_CN.md",
+      "agents/README.md",
+      "guides/tool-safety.md",
+      "tools/audio-tool/README.md",
+      "文档总索引.md"
+    ],
+    "knowledge/cards/roundtrip.md": [
+      "CHANGELOG.md",
+      "Library-docs/02.卡牌数据说明/01.基础属性与元数据.md",
+      "Library-docs/02.卡牌数据说明/02.底层JSON组件结构.md",
+      "Library-docs/02.卡牌数据说明/03.技能逻辑树与EffectEntities.md",
+      "Library-docs/02.卡牌数据说明/04.Card-Editor与JSON映射指南.md",
+      "Library-docs/02.卡牌数据说明/README.md",
+      "Library-docs/README.md",
+      "MAP.md",
+      "README.md",
+      "README_vi_VN.md",
+      "README_zh_CN.md",
+      "agents/README.md",
+      "guides/tool-safety.md",
+      "tools/card-editor/README.md",
+      "文档总索引.md"
+    ],
+    "knowledge/cards/text.md": [
+      "CHANGELOG.md",
+      "Library-docs/03.本地化说明/README.md",
+      "Library-docs/24.启动器工作台与手机编辑/09.卡牌文本与自定义蓝字.md",
+      "MAP.md",
+      "README.md",
+      "README_vi_VN.md",
+      "README_zh_CN.md",
+      "knowledge/cards/roundtrip.md",
+      "knowledge/localization/display.md",
+      "文档总索引.md"
+    ],
+    "knowledge/localization/display.md": [
+      "CHANGELOG.md",
+      "Library-docs/03.本地化说明/README.md",
+      "MAP.md",
+      "README.md",
+      "README_vi_VN.md",
+      "README_zh_CN.md",
+      "knowledge/cards/text.md",
+      "文档总索引.md"
+    ],
+    "knowledge/saves/offline.md": [
+      "CHANGELOG.md",
+      "Library-docs/27.离线游玩与本地账号/01.离线启动链依赖什么.md",
+      "Library-docs/27.离线游玩与本地账号/02.零依赖启动的三处失败.md",
+      "Library-docs/27.离线游玩与本地账号/03.内置种子与构建验收.md",
+      "Library-docs/27.离线游玩与本地账号/README.md",
+      "MAP.md",
+      "README.md",
+      "README_vi_VN.md",
+      "README_zh_CN.md",
+      "guides/save-safety.md",
+      "文档总索引.md"
+    ],
+    "mods/local-inventory": [
+      "Library-docs/11.静态高级实战/04.自动化Patch构建与真机部署实战.md",
+      "Library-docs/11.静态高级实战/README.md"
+    ],
+    "mods/local-inventory/GITHUB_SCOPE.md": [
+      "mods/local-inventory/README.md",
+      "文档总索引.md"
+    ],
+    "mods/local-inventory/LICENSE": [
+      "LICENSES.md",
+      "mods/local-inventory/README.md"
+    ],
+    "mods/local-inventory/PLAN.md": [
+      "文档总索引.md"
+    ],
+    "mods/local-inventory/README.md": [
+      "MIGRATION.md",
+      "README.md",
+      "README_vi_VN.md",
+      "README_zh_CN.md",
+      "mods/local-inventory/examples/demo_card/README.md",
+      "文档总索引.md"
+    ],
+    "mods/local-inventory/docs/CHANGELOG.md": [
+      "mods/local-inventory/README.md",
+      "mods/local-inventory/docs/troubleshooting.md",
+      "mods/local-inventory/examples/demo_card/README.md",
+      "文档总索引.md"
+    ],
+    "mods/local-inventory/docs/architecture.md": [
+      "文档总索引.md"
+    ],
+    "mods/local-inventory/docs/assets/support.png": [
+      "mods/local-inventory/README.md"
+    ],
+    "mods/local-inventory/docs/build_patch.md": [
+      "mods/local-inventory/docs/lessons_learned.md",
+      "mods/local-inventory/docs/troubleshooting.md",
+      "文档总索引.md"
+    ],
+    "mods/local-inventory/docs/install.md": [
+      "mods/local-inventory/docs/troubleshooting.md",
+      "文档总索引.md"
+    ],
+    "mods/local-inventory/docs/inventory_extra_spec.md": [
+      "mods/local-inventory/docs/lessons_learned.md",
+      "mods/local-inventory/docs/troubleshooting.md",
+      "mods/local-inventory/docs/workflow_and_experience.md",
+      "文档总索引.md"
+    ],
+    "mods/local-inventory/docs/lessons_learned.md": [
+      "mods/local-inventory/README.md",
+      "mods/local-inventory/docs/modder_guide.md",
+      "mods/local-inventory/docs/troubleshooting.md",
+      "文档总索引.md"
+    ],
+    "mods/local-inventory/docs/modder_guide.md": [
+      "mods/local-inventory/README.md",
+      "mods/local-inventory/docs/lessons_learned.md",
+      "mods/local-inventory/docs/troubleshooting.md",
+      "文档总索引.md"
+    ],
+    "mods/local-inventory/docs/patch_design.md": [
+      "文档总索引.md"
+    ],
+    "mods/local-inventory/docs/static_patch_points.md": [
+      "文档总索引.md"
+    ],
+    "mods/local-inventory/docs/troubleshooting.md": [
+      "mods/local-inventory/README.md",
+      "mods/local-inventory/docs/lessons_learned.md",
+      "mods/local-inventory/docs/modder_guide.md",
+      "mods/local-inventory/docs/workflow_and_experience.md",
+      "文档总索引.md"
+    ],
+    "mods/local-inventory/docs/workflow_and_experience.md": [
+      "mods/local-inventory/README.md",
+      "mods/local-inventory/docs/lessons_learned.md",
+      "mods/local-inventory/docs/troubleshooting.md",
+      "文档总索引.md"
+    ],
+    "mods/local-inventory/examples/demo_card/README.md": [
+      "guides/tool-safety.md",
+      "mods/local-inventory/README.md",
+      "文档总索引.md"
+    ],
+    "mods/local-inventory/native/merge_inventory_extra.c": [
+      "Library-docs/11.静态高级实战/02.libil2cpp.so静态Patch原理与v3c汇编注入.md"
+    ],
+    "mods/local-inventory/scripts/clone_card_into_card_data.py": [
+      "mods/local-inventory/README.md"
+    ],
+    "pvzh-launcher/README.md": [
+      "AGENTS.md",
+      "Library-docs/24.启动器工作台与手机编辑/README.md",
+      "README.md",
+      "README_vi_VN.md",
+      "README_zh_CN.md",
+      "pvzh-launcher/i18n/r-3-57/README.md",
+      "文档总索引.md"
+    ],
+    "pvzh-launcher/i18n/en-US": [
+      "pvzh-launcher/README.md"
+    ],
+    "pvzh-launcher/i18n/r-2-44/en-US": [
+      "pvzh-launcher/README.md"
+    ],
+    "pvzh-launcher/i18n/r-2-44/vi-VN": [
+      "pvzh-launcher/README.md"
+    ],
+    "pvzh-launcher/i18n/r-2-44/zh-CN": [
+      "pvzh-launcher/README.md"
+    ],
+    "pvzh-launcher/i18n/r-2-64": [
+      "pvzh-launcher/i18n/r-3-57/README.md"
+    ],
+    "pvzh-launcher/i18n/r-2-64/en-US": [
+      "pvzh-launcher/README.md"
+    ],
+    "pvzh-launcher/i18n/r-2-64/vi-VN": [
+      "pvzh-launcher/README.md"
+    ],
+    "pvzh-launcher/i18n/r-2-64/zh-CN": [
+      "pvzh-launcher/README.md"
+    ],
+    "pvzh-launcher/i18n/r-3-57/README.md": [
+      "Library-docs/24.启动器工作台与手机编辑/05.当前版本能力.md",
+      "Library-docs/24.启动器工作台与手机编辑/09.卡牌文本与自定义蓝字.md",
+      "Library-docs/24.启动器工作台与手机编辑/README.md",
+      "README.md",
+      "README_vi_VN.md",
+      "README_zh_CN.md",
+      "knowledge/localization/display.md",
+      "pvzh-launcher/README.md",
+      "文档总索引.md"
+    ],
+    "pvzh-launcher/i18n/r-3-57/en-US": [
+      "pvzh-launcher/README.md"
+    ],
+    "pvzh-launcher/i18n/r-3-57/en-US/launcher/added-since-r-2-64.json": [
+      "pvzh-launcher/i18n/r-3-57/README.md"
+    ],
+    "pvzh-launcher/i18n/r-3-57/en-US/launcher/editor.json": [
+      "pvzh-launcher/i18n/r-3-57/README.md"
+    ],
+    "pvzh-launcher/i18n/r-3-57/en-US/proposed/artwork.json": [
+      "pvzh-launcher/i18n/r-3-57/README.md"
+    ],
+    "pvzh-launcher/i18n/r-3-57/en-US/proposed/card-library.json": [
+      "pvzh-launcher/i18n/r-3-57/README.md"
+    ],
+    "pvzh-launcher/i18n/r-3-57/en-US/proposed/card-text.json": [
+      "pvzh-launcher/i18n/r-3-57/README.md"
+    ],
+    "pvzh-launcher/i18n/r-3-57/en-US/proposed/guides.json": [
+      "pvzh-launcher/i18n/r-3-57/README.md"
+    ],
+    "pvzh-launcher/i18n/r-3-57/en-US/proposed/mods.json": [
+      "pvzh-launcher/i18n/r-3-57/README.md"
+    ],
+    "pvzh-launcher/i18n/r-3-57/en-US/proposed/play.json": [
+      "pvzh-launcher/i18n/r-3-57/README.md"
+    ],
+    "pvzh-launcher/i18n/r-3-57/en-US/proposed/timeline.json": [
+      "pvzh-launcher/i18n/r-3-57/README.md"
+    ],
+    "pvzh-launcher/i18n/r-3-57/vi-VN": [
+      "pvzh-launcher/README.md"
+    ],
+    "pvzh-launcher/i18n/r-3-57/vi-VN/launcher/added-since-r-2-64.json": [
+      "pvzh-launcher/i18n/r-3-57/README.md"
+    ],
+    "pvzh-launcher/i18n/r-3-57/vi-VN/launcher/editor.json": [
+      "pvzh-launcher/i18n/r-3-57/README.md"
+    ],
+    "pvzh-launcher/i18n/r-3-57/vi-VN/proposed/artwork.json": [
+      "pvzh-launcher/i18n/r-3-57/README.md"
+    ],
+    "pvzh-launcher/i18n/r-3-57/vi-VN/proposed/card-library.json": [
+      "pvzh-launcher/i18n/r-3-57/README.md"
+    ],
+    "pvzh-launcher/i18n/r-3-57/vi-VN/proposed/card-text.json": [
+      "pvzh-launcher/i18n/r-3-57/README.md"
+    ],
+    "pvzh-launcher/i18n/r-3-57/vi-VN/proposed/guides.json": [
+      "pvzh-launcher/i18n/r-3-57/README.md"
+    ],
+    "pvzh-launcher/i18n/r-3-57/vi-VN/proposed/mods.json": [
+      "pvzh-launcher/i18n/r-3-57/README.md"
+    ],
+    "pvzh-launcher/i18n/r-3-57/vi-VN/proposed/play.json": [
+      "pvzh-launcher/i18n/r-3-57/README.md"
+    ],
+    "pvzh-launcher/i18n/r-3-57/vi-VN/proposed/timeline.json": [
+      "pvzh-launcher/i18n/r-3-57/README.md"
+    ],
+    "pvzh-launcher/i18n/r-3-57/zh-CN": [
+      "pvzh-launcher/README.md"
+    ],
+    "pvzh-launcher/i18n/r-3-57/zh-CN/launcher/added-since-r-2-64.json": [
+      "pvzh-launcher/i18n/r-3-57/README.md"
+    ],
+    "pvzh-launcher/i18n/r-3-57/zh-CN/launcher/editor.json": [
+      "pvzh-launcher/i18n/r-3-57/README.md"
+    ],
+    "pvzh-launcher/i18n/r-3-57/zh-CN/proposed/artwork.json": [
+      "pvzh-launcher/i18n/r-3-57/README.md"
+    ],
+    "pvzh-launcher/i18n/r-3-57/zh-CN/proposed/card-library.json": [
+      "pvzh-launcher/i18n/r-3-57/README.md"
+    ],
+    "pvzh-launcher/i18n/r-3-57/zh-CN/proposed/card-text.json": [
+      "pvzh-launcher/i18n/r-3-57/README.md"
+    ],
+    "pvzh-launcher/i18n/r-3-57/zh-CN/proposed/guides.json": [
+      "pvzh-launcher/i18n/r-3-57/README.md"
+    ],
+    "pvzh-launcher/i18n/r-3-57/zh-CN/proposed/mods.json": [
+      "pvzh-launcher/i18n/r-3-57/README.md"
+    ],
+    "pvzh-launcher/i18n/r-3-57/zh-CN/proposed/play.json": [
+      "pvzh-launcher/i18n/r-3-57/README.md"
+    ],
+    "pvzh-launcher/i18n/r-3-57/zh-CN/proposed/timeline.json": [
+      "pvzh-launcher/i18n/r-3-57/README.md"
+    ],
+    "pvzh-launcher/i18n/vi-VN": [
+      "pvzh-launcher/README.md"
+    ],
+    "pvzh-launcher/i18n/zh-CN": [
+      "pvzh-launcher/README.md"
+    ],
+    "pvzh-launcher/releases/v4/changelog-en.json": [
+      "pvzh-launcher/README.md"
+    ],
+    "pvzh-launcher/releases/v4/changelog-zh.json": [
+      "pvzh-launcher/README.md"
+    ],
+    "pvzh-launcher/releases/v6/changelog-en.json": [
+      "Library-docs/24.启动器工作台与手机编辑/05.当前版本能力.md",
+      "README.md",
+      "README_vi_VN.md",
+      "pvzh-launcher/README.md"
+    ],
+    "pvzh-launcher/releases/v6/changelog-zh.json": [
+      "Library-docs/24.启动器工作台与手机编辑/05.当前版本能力.md",
+      "README_zh_CN.md",
+      "pvzh-launcher/README.md",
+      "文档总索引.md"
+    ],
+    "pvzh-launcher/source-preview/COPYING": [
+      "LICENSES.md",
+      "pvzh-launcher/source-preview/README.md",
+      "pvzh-launcher/source-preview/r73-rc1/README.md"
+    ],
+    "pvzh-launcher/source-preview/README.md": [
+      "LICENSES.md",
+      "pvzh-launcher/README.md",
+      "pvzh-launcher/source-preview/r73-rc1/README.md",
+      "文档总索引.md"
+    ],
+    "pvzh-launcher/source-preview/r73-rc1/README.md": [
+      "pvzh-launcher/README.md",
+      "pvzh-launcher/source-preview/README.md",
+      "文档总索引.md"
+    ],
+    "pvzh-launcher/source-preview/r73-rc1/UNITYPY-LICENSE.txt": [
+      "LICENSES.md",
+      "pvzh-launcher/source-preview/README.md",
+      "pvzh-launcher/source-preview/r73-rc1/README.md"
+    ],
+    "pvzh-launcher/source-preview/r73-rc1/src/com/pvzh/sharecode/NativeArtworkDocumentRequests.java": [
+      "pvzh-launcher/source-preview/r73-rc1/README.md"
+    ],
+    "pvzh-launcher/source-preview/r73-rc1/src/com/pvzh/sharecode/NativeArtworkParameters.java": [
+      "pvzh-launcher/source-preview/r73-rc1/README.md"
+    ],
+    "pvzh-launcher/source-preview/r73-rc1/src/com/pvzh/sharecode/NativeArtworkPng.java": [
+      "pvzh-launcher/source-preview/r73-rc1/README.md"
+    ],
+    "pvzh-launcher/source-preview/r73-rc1/src/com/pvzh/sharecode/NativeCsv.java": [
+      "pvzh-launcher/source-preview/r73-rc1/README.md"
+    ],
+    "pvzh-launcher/source-preview/r73-rc1/src/com/pvzh/sharecode/NativeManualCardCodec.java": [
+      "pvzh-launcher/source-preview/r73-rc1/README.md"
+    ],
+    "pvzh-launcher/source-preview/r73-rc1/src/com/pvzh/sharecode/NativeManualEffectValueMap.java": [
+      "pvzh-launcher/source-preview/r73-rc1/README.md"
+    ],
+    "pvzh-launcher/source-preview/r73-rc1/src/com/pvzh/sharecode/NativeManualLevelDraft.java": [
+      "pvzh-launcher/source-preview/r73-rc1/README.md"
+    ],
+    "pvzh-launcher/source-preview/r73-rc1/src/com/pvzh/sharecode/NativeManualTaxonomy.java": [
+      "pvzh-launcher/source-preview/r73-rc1/README.md"
+    ],
+    "pvzh-launcher/source-preview/r73-rc1/src/com/pvzh/sharecode/NativeManualTaxonomyLabel.java": [
+      "pvzh-launcher/source-preview/r73-rc1/README.md"
+    ],
+    "pvzh-launcher/source-preview/r73-rc1/src/com/pvzh/sharecode/NativeMarkdown.java": [
+      "pvzh-launcher/source-preview/r73-rc1/README.md"
+    ],
+    "pvzh-launcher/source-preview/r73-rc1/src/com/pvzh/sharecode/NativeTintColor.java": [
+      "pvzh-launcher/source-preview/r73-rc1/README.md"
+    ],
+    "pvzh-launcher/source-preview/r73-rc1/src/com/pvzh/sharecode/NativeTintParameters.java": [
+      "pvzh-launcher/source-preview/r73-rc1/README.md"
+    ],
+    "pvzh-launcher/source-preview/r73-rc1/src/com/pvzh/sharecode/OfflineLevelEdits.java": [
+      "pvzh-launcher/source-preview/r73-rc1/README.md"
+    ],
+    "pvzh-launcher/source-preview/r73-rc1/src/com/pvzh/sharecode/OfflineModArchive.java": [
+      "pvzh-launcher/source-preview/r73-rc1/README.md"
+    ],
+    "pvzh-launcher/source-preview/r73-rc1/src/com/pvzh/sharecode/OfflineUnityArtwork.java": [
+      "pvzh-launcher/source-preview/r73-rc1/README.md"
+    ],
+    "pvzh-launcher/translation-fixes/CONTRIBUTORS.md": [
+      "pvzh-launcher/i18n/r-3-57/README.md",
+      "pvzh-launcher/translation-fixes/ISSUES.md",
+      "pvzh-launcher/translation-fixes/README.md",
+      "文档总索引.md"
+    ],
+    "pvzh-launcher/translation-fixes/ISSUES.md": [
+      "pvzh-launcher/translation-fixes/README.md",
+      "文档总索引.md"
+    ],
+    "pvzh-launcher/translation-fixes/README.md": [
+      "pvzh-launcher/README.md",
+      "pvzh-launcher/translation-fixes/CONTRIBUTORS.md",
+      "pvzh-launcher/translation-fixes/ISSUES.md",
+      "文档总索引.md"
+    ],
+    "pvzh-launcher/translation-fixes/adopted-r73-editor.json": [
+      "pvzh-launcher/translation-fixes/README.md"
+    ],
+    "pvzh-launcher/translation-fixes/contributor-commits.json": [
+      "pvzh-launcher/translation-fixes/CONTRIBUTORS.md",
+      "pvzh-launcher/translation-fixes/README.md"
+    ],
+    "pvzh-launcher/translation-fixes/corrections.json": [
+      "pvzh-launcher/translation-fixes/CONTRIBUTORS.md",
+      "pvzh-launcher/translation-fixes/ISSUES.md",
+      "pvzh-launcher/translation-fixes/README.md"
+    ],
+    "reference/am-observations.md": [
+      "MAP.md",
+      "knowledge/animation/support.md",
+      "knowledge/assets/references.md",
+      "knowledge/cards/text.md",
+      "knowledge/localization/display.md",
+      "knowledge/saves/offline.md",
+      "文档总索引.md"
+    ],
+    "reference/legacy.json": [
+      "agents/knowledge.md"
+    ],
+    "reference/topics.json": [
+      "CHANGELOG.md",
+      "MAP.md",
+      "README.md",
+      "README_vi_VN.md",
+      "README_zh_CN.md",
+      "文档总索引.md"
+    ],
+    "support.png": [
+      "README.md",
+      "README_vi_VN.md",
+      "README_zh_CN.md"
+    ],
+    "tests/test_audio_integrity.py": [
+      "knowledge/audio/repack.md",
+      "tools/audio-tool/README.md"
+    ],
+    "tests/test_card_bundle.py": [
+      "knowledge/cards/roundtrip.md"
+    ],
+    "tests/test_card_roundtrip.py": [
+      "knowledge/cards/roundtrip.md"
+    ],
+    "tests/test_card_ui.py": [
+      "knowledge/cards/roundtrip.md"
+    ],
+    "tests/test_graphics.py": [
+      "guides/graphics/sprites.md",
+      "knowledge/animation/matrix.md",
+      "knowledge/animation/render.md",
+      "knowledge/assets/atlas.md",
+      "knowledge/assets/pivot.md"
+    ],
+    "tests/test_project_safety.py": [
+      "knowledge/cards/roundtrip.md"
+    ],
+    "tools/audio-tool/LICENSE": [
+      "LICENSES.md"
+    ],
+    "tools/audio-tool/README.md": [
+      "Library-docs/01.工具链介绍/01.社区专属工具集.md",
+      "Library-docs/07.音频修改/04.QuickBMS与社区工具自动化替换.md",
+      "MAP.md",
+      "MIGRATION.md",
+      "README.md",
+      "README_vi_VN.md",
+      "README_zh_CN.md",
+      "guides/tool-safety.md",
+      "knowledge/audio/repack.md",
+      "文档总索引.md"
+    ],
+    "tools/audio-tool/pipeline.py": [
+      "knowledge/audio/repack.md"
+    ],
+    "tools/audio-tool/repack_bnk.py": [
+      "knowledge/audio/repack.md"
+    ],
+    "tools/auto-paper-doll/README.md": [
+      "Library-docs/13.贴图资源拼接/README.md",
+      "MAP.md",
+      "README.md",
+      "README_vi_VN.md",
+      "README_zh_CN.md",
+      "guides/tool-safety.md",
+      "knowledge/animation/support.md",
+      "knowledge/assets/references.md",
+      "文档总索引.md"
+    ],
+    "tools/card-editor/LICENSE": [
+      "LICENSES.md"
+    ],
+    "tools/card-editor/README.md": [
+      "Library-docs/09.关卡修改/INDEX.md",
+      "MAP.md",
+      "MIGRATION.md",
+      "README.md",
+      "README_vi_VN.md",
+      "README_zh_CN.md",
+      "agents/knowledge.md",
+      "guides/tool-safety.md",
+      "文档总索引.md"
+    ],
+    "tools/card-editor/bundle_packer.py": [
+      "knowledge/cards/roundtrip.md"
+    ],
+    "tools/card-editor/card_model.py": [
+      "knowledge/cards/roundtrip.md"
+    ],
+    "tools/card-editor/constants.py": [
+      "Library-docs/02.卡牌数据说明/04.Card-Editor与JSON映射指南.md"
+    ],
+    "tools/card-editor/project_manager.py": [
+      "knowledge/cards/roundtrip.md"
+    ],
+    "tools/card-editor/ui/logic/panel_main.py": [
+      "knowledge/cards/roundtrip.md"
+    ],
+    "tools/level-editor/LICENSE": [
+      "LICENSES.md"
+    ],
+    "tools/level-editor/README.md": [
+      "Library-docs/09.关卡修改/INDEX.md",
+      "MIGRATION.md",
+      "README.md",
+      "README_vi_VN.md",
+      "README_zh_CN.md",
+      "guides/tool-safety.md",
+      "文档总索引.md"
+    ],
+    "tools/natural-card-author/AGENTS.md": [
+      "文档总索引.md"
+    ],
+    "tools/natural-card-author/README.md": [
+      "Library-docs/22.自然语言原版制卡/03.API实测与证据.md",
+      "Library-docs/22.自然语言原版制卡/README.md",
+      "README.md",
+      "README_vi_VN.md",
+      "README_zh_CN.md",
+      "agents/13-natural-language-native-cards.md",
+      "agents/verification-2026-10-18-native-authoring.md",
+      "agents/verification-2026-10-18-publication.md",
+      "文档总索引.md"
+    ],
+    "tools/natural-card-author/benchmarks/cases.json": [
+      "Library-docs/22.自然语言原版制卡/01.知识组织与制作流程.md",
+      "Library-docs/22.自然语言原版制卡/03.API实测与证据.md"
+    ],
+    "tools/natural-card-author/benchmarks/recorded": [
+      "Library-docs/22.自然语言原版制卡/03.API实测与证据.md",
+      "Library-docs/22.自然语言原版制卡/04.API卡牌独立真机抽测.md",
+      "agents/verification-2026-10-18-native-authoring.md"
+    ],
+    "tools/natural-card-author/core.py": [
+      "Library-docs/22.自然语言原版制卡/01.知识组织与制作流程.md"
+    ],
+    "tools/natural-card-author/knowledge.md": [
+      "Library-docs/22.自然语言原版制卡/01.知识组织与制作流程.md",
+      "tools/natural-card-author/README.md",
+      "文档总索引.md"
+    ],
+    "tools/natural-card-author/native-baselines.json": [
+      "Library-docs/22.自然语言原版制卡/01.知识组织与制作流程.md",
+      "tools/natural-card-author/README.md"
+    ],
+    "tools/natural-card-author/plan.schema.json": [
+      "Library-docs/22.自然语言原版制卡/01.知识组织与制作流程.md",
+      "Library-docs/22.自然语言原版制卡/02.能力边界与后续接入.md",
+      "agents/13-natural-language-native-cards.md",
+      "tools/natural-card-author/README.md"
+    ],
+    "tools/pvzh-uabe/COPYING": [
+      "LICENSES.md",
+      "README.md",
+      "README_vi_VN.md",
+      "README_zh_CN.md",
+      "tools/pvzh-uabe/README.md"
+    ],
+    "tools/pvzh-uabe/README.md": [
+      "LICENSES.md",
+      "Library-docs/24.启动器工作台与手机编辑/08.PVZH-UABE早期手机制卡原型.md",
+      "README.md",
+      "README_vi_VN.md",
+      "README_zh_CN.md",
+      "pvzh-launcher/README.md",
+      "文档总索引.md"
+    ],
+    "tools/pvzh-uabe/app/build.gradle.kts": [
+      "tools/pvzh-uabe/README.md"
+    ],
+    "tools/pvzh-uabe/app/src/main/java/com/example/pvzh_uabe/bundle/CardDataBundle.kt": [
+      "Library-docs/24.启动器工作台与手机编辑/08.PVZH-UABE早期手机制卡原型.md"
+    ],
+    "tools/pvzh-uabe/app/src/main/java/com/example/pvzh_uabe/bundle/UnityFs.kt": [
+      "Library-docs/24.启动器工作台与手机编辑/08.PVZH-UABE早期手机制卡原型.md"
+    ],
+    "tools/pvzh-uabe/gradle/libs.versions.toml": [
+      "tools/pvzh-uabe/README.md"
+    ],
+    "文档总索引.md": [
+      "Library-docs/24.启动器工作台与手机编辑/README.md",
+      "Library-docs/README.md",
+      "MAP.md",
+      "MIGRATION.md",
+      "README.md",
+      "README_vi_VN.md",
+      "README_zh_CN.md",
+      "agents/README.md"
+    ],
+    "许可与使用条款.md": [
+      "LICENSES.md",
+      "Library-docs/07.音频修改/07.动态音频追踪与导出质量核对.md",
+      "Library-docs/07.音频修改/README.md",
+      "Library-docs/前言.md",
+      "README.md",
+      "README_vi_VN.md",
+      "README_zh_CN.md",
+      "文档总索引.md"
+    ],
+    "资源": [
+      "README.md",
+      "README_vi_VN.md",
+      "README_zh_CN.md"
+    ],
+    "资源/1f826228d36c6f0478c72b56f17541d2_1": [
+      "Library-docs/04.贴图简单修改/02.贴图Bundle解构与实例分析.md",
+      "Library-docs/04.贴图简单修改/README.md",
+      "Library-docs/05.贴图中级修改/01.A包与B包及指针重定向机制.md",
+      "Library-docs/05.贴图中级修改/03.普通卡牌节点插入实战教程.md",
+      "Library-docs/05.贴图中级修改/README.md",
+      "Library-docs/07.音频修改/01.音频双重存储路径解析.md",
+      "Library-docs/07.音频修改/03.AB包内BKHD SoundBank解构与手改警告.md"
+    ],
+    "资源/2ceeb890a69397041ba1fd559056c358_1_patched": [
+      "Library-docs/08.加入新组件-视频/02.UABEA组件注入与PPtr链路重绑.md",
+      "Library-docs/08.加入新组件-视频/README.md"
+    ],
+    "资源/cn.csv": [
+      "Library-docs/03.本地化说明/01.文件结构与UABEA导出.md",
+      "Library-docs/03.本地化说明/02.键名规范与后缀索引.md",
+      "Library-docs/03.本地化说明/03.富文本与图标标记语法.md",
+      "Library-docs/03.本地化说明/README.md",
+      "Library-docs/09.关卡修改/01.关卡存储路径与中文映射查找.md",
+      "Library-docs/10.卡组与AI构筑修改/01.卡组存储位置与decks.json解析.md",
+      "Library-docs/10.卡组与AI构筑修改/03.AI构筑逻辑与策略推荐卡组修改.md"
+    ],
+    "资源/decks.json": [
+      "Library-docs/10.卡组与AI构筑修改/01.卡组存储位置与decks.json解析.md",
+      "Library-docs/10.卡组与AI构筑修改/02.卡组JSON数据结构与40张构筑规则.md",
+      "Library-docs/10.卡组与AI构筑修改/03.AI构筑逻辑与策略推荐卡组修改.md",
+      "Library-docs/10.卡组与AI构筑修改/README.md"
+    ],
+    "资源/index_new.json": [
+      "Library-docs/04.贴图简单修改/01.定位卡牌贴图AssetBundle.md",
+      "Library-docs/04.贴图简单修改/04.规格尺寸与避坑指南.md",
+      "guides/graphics/textures.md"
+    ],
+    "资源/recipe_decks_1": [
+      "Library-docs/10.卡组与AI构筑修改/01.卡组存储位置与decks.json解析.md",
+      "Library-docs/10.卡组与AI构筑修改/03.AI构筑逻辑与策略推荐卡组修改.md",
+      "Library-docs/10.卡组与AI构筑修改/README.md"
+    ],
+    "资源/recipe_definitions_1": [
+      "Library-docs/10.卡组与AI构筑修改/01.卡组存储位置与decks.json解析.md",
+      "Library-docs/10.卡组与AI构筑修改/03.AI构筑逻辑与策略推荐卡组修改.md",
+      "Library-docs/10.卡组与AI构筑修改/README.md"
+    ],
+    "资源/旧参考": [
+      "Library-docs/README.md"
+    ],
+    "资源/旧参考/笔记/UUID-TEXTURE-AssetPathsManifest.md": [
+      "文档总索引.md"
+    ],
+    "资源/旧参考/笔记/frida经验.md": [
+      "文档总索引.md"
+    ],
+    "资源/旧参考/笔记/index_new.json": [
+      "guides/tool-safety.md"
+    ],
+    "资源/旧参考/笔记/旧/技能库统计.md": [
+      "文档总索引.md"
+    ],
+    "资源/耀斑花娘化v1.1.zip": [
+      "Library-docs/06.动画修改/02.耀斑花娘化Mod架构深度剖析.md",
+      "Library-docs/06.动画修改/03.17组核心动作序列与重定向实战.md",
+      "Library-docs/06.动画修改/04.关键帧Dump与动画避坑指南.md",
+      "Library-docs/06.动画修改/README.md"
+    ]
+  }
+}

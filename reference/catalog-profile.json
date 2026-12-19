@@ -1,0 +1,608 @@
+{
+  "schema_version": 1,
+  "updated_at": "2026-12-20",
+  "generated_utc": "2026-12-19T18:53:09.019614+00:00",
+  "product_context": {
+    "scope": "Public documentation through v6 and R3-57 RC1. The maintained revision window describes the five latest development numbers in this snapshot. Historical catalog snapshot only. For Library 2.0 start at MAP.md.",
+    "stable_v4": {
+      "public_version": "v4",
+      "internal_revision": "r-2-60",
+      "candidate": "RC17",
+      "channel": "stable",
+      "release_code": 100004,
+      "entry": "Library-docs/24.启动器工作台与手机编辑/05.当前版本能力.md#v4",
+      "changelogs": {
+        "zh-CN": "pvzh-launcher/releases/v4/changelog-zh.json",
+        "en-US": "pvzh-launcher/releases/v4/changelog-en.json"
+      }
+    },
+    "public_version": "v6",
+    "internal_revision": "r-3-42",
+    "candidate": "RC2",
+    "maintained_revision_window": [
+      "r-3-53",
+      "r-3-54",
+      "r-3-55",
+      "r-3-56",
+      "r-3-57"
+    ],
+    "older_android_records": "historical knowledge and fault background, not current implementation or authority",
+    "tutorial_index": "Library-docs/README.md",
+    "development_supplement": {
+      "internal_revision": "r-2-28",
+      "candidate": "RC1",
+      "baseline": "r-2-27 RC2",
+      "channel": "development",
+      "entry": "Library-docs/24.启动器工作台与手机编辑/05.当前版本能力.md#2026-11-11-当前版本",
+      "troubleshooting": "Library-docs/24.启动器工作台与手机编辑/06.故障排查与避坑.md"
+    },
+    "launcher_localization": {
+      "internal_revision": "r-2-29",
+      "candidate": "RC2",
+      "baseline": "r-2-28 RC1",
+      "channel": "development",
+      "entry": "pvzh-launcher/README.md",
+      "catalog": "pvzh-launcher/i18n/zh-CN/"
+    },
+    "launcher_english_preview": {
+      "internal_revision": "r-2-30",
+      "candidate": "RC1",
+      "baseline": "r-2-29 RC2",
+      "channel": "development",
+      "entry": "pvzh-launcher/README.md",
+      "catalog": "pvzh-launcher/i18n/en-US/",
+      "translation_status": "draft"
+    },
+    "launcher_vietnamese_preview": {
+      "internal_revision": "r-2-32",
+      "candidate": "RC1",
+      "baseline": "r-2-31 RC1",
+      "channel": "development",
+      "entry": "pvzh-launcher/README.md",
+      "catalog": "pvzh-launcher/i18n/vi-VN/",
+      "translation_status": "draft"
+    },
+    "launcher_localization_r_2_44": {
+      "internal_revision": "r-2-44",
+      "candidate": "RC1",
+      "baseline": "r-2-43 RC2",
+      "channel": "development",
+      "entry": "pvzh-launcher/README.md",
+      "catalogs": {
+        "zh-CN": "pvzh-launcher/i18n/r-2-44/zh-CN/",
+        "en-US": "pvzh-launcher/i18n/r-2-44/en-US/",
+        "vi-VN": "pvzh-launcher/i18n/r-2-44/vi-VN/"
+      },
+      "launcher_keys_per_locale": 5706,
+      "floating_tools_keys_per_locale": 417,
+      "card_names_per_locale": 579,
+      "vietnamese_translation_status": "reviewed for a future build"
+    },
+    "launcher_localization_r_2_64": {
+      "internal_revision": "r-2-64",
+      "candidate": "RC1",
+      "baseline": "r-2-63 RC1",
+      "channel": "development",
+      "entry": "pvzh-launcher/README.md",
+      "catalogs": {
+        "zh-CN": "pvzh-launcher/i18n/r-2-64/zh-CN/",
+        "en-US": "pvzh-launcher/i18n/r-2-64/en-US/",
+        "vi-VN": "pvzh-launcher/i18n/r-2-64/vi-VN/"
+      },
+      "launcher_keys_per_locale": 6119,
+      "floating_tools_keys_per_locale": 417,
+      "floating_runtime_keys_per_locale": 412,
+      "floating_shared_launcher_keys_per_locale": 5,
+      "card_names_per_locale": 579,
+      "apk_sha256": "ae418f274e8740351d0eb9411c1ad82fd6b3058426789320af9e428bf098fa9f"
+    },
+    "current_development_baseline": {
+      "internal_revision": "r-3-57",
+      "candidate": "RC1",
+      "baseline": "r-3-56 RC2",
+      "channel": "development",
+      "release_code": 100185,
+      "official_manifest": 11066,
+      "entry": "Library-docs/24.启动器工作台与手机编辑/05.当前版本能力.md#r3-57-development",
+      "offline_guide": "Library-docs/27.离线游玩与本地账号/游玩指南.md",
+      "card_text_guide": "Library-docs/24.启动器工作台与手机编辑/09.卡牌文本与自定义蓝字.md"
+    },
+    "stable_v6": {
+      "public_version": "v6",
+      "internal_revision": "r-3-42",
+      "candidate": "RC2",
+      "channel": "stable",
+      "release_code": 100009,
+      "entry": "Library-docs/24.启动器工作台与手机编辑/05.当前版本能力.md#v6",
+      "changelogs": {
+        "zh-CN": "pvzh-launcher/releases/v6/changelog-zh.json",
+        "en-US": "pvzh-launcher/releases/v6/changelog-en.json"
+      }
+    },
+    "launcher_localization_r_3_57": {
+      "internal_revision": "r-3-57",
+      "candidate": "RC1",
+      "baseline": "r-3-56 RC2",
+      "channel": "development",
+      "entry": "pvzh-launcher/i18n/r-3-57/README.md",
+      "catalogs": {
+        "zh-CN": "pvzh-launcher/i18n/r-3-57/zh-CN/",
+        "en-US": "pvzh-launcher/i18n/r-3-57/en-US/",
+        "vi-VN": "pvzh-launcher/i18n/r-3-57/vi-VN/"
+      },
+      "launcher_keys_per_locale": 6496,
+      "floating_tools_keys_per_locale": 417,
+      "floating_runtime_keys_per_locale": 412,
+      "floating_shared_launcher_keys_per_locale": 5,
+      "card_names_per_locale": 579,
+      "apk_sha256": "7ef3ace99ddad9268ad00e46673f330f11decea4bb8b64dbbb8436620b005491",
+      "proposed_keys_per_locale": 823,
+      "contribution_template": true
+    }
+  },
+  "scope_definitions": {
+    "current_product": {
+      "label": "版本验收与排障",
+      "meaning": "分版本记录正式版和开发候选的能力、故障、操作入口及验收范围"
+    },
+    "recent_stage": {
+      "label": "版本限定",
+      "meaning": "分版本的功能、来源和界面参考，适用范围以各节为准"
+    },
+    "tool_contract": {
+      "label": "工具合同",
+      "meaning": "所属公开工具的代码／schema／README合同，不能与Android产品互换"
+    },
+    "data_method": {
+      "label": "旧版方法",
+      "meaning": "原版结构与制作方法；实际字段、版本、输入仍需核对"
+    },
+    "historical_reference": {
+      "label": "历史专题",
+      "meaning": "版本化Android实现／研究知识，不作为现行实现或操作授权"
+    },
+    "agent_reference": {
+      "label": "任务方法",
+      "meaning": "基础制作／验收方法与案例，具体输入和版本按文内边界核对"
+    },
+    "historical_check": {
+      "label": "历史检查",
+      "meaning": "该日期归档／检查结果，不能当作当前重新实测"
+    },
+    "legacy_note": {
+      "label": "旧参考",
+      "meaning": "保留结构与故障线索，优先与现行主题／实际输入交叉核对"
+    },
+    "maintenance": {
+      "label": "维护导航",
+      "meaning": "当前导航、协作或许可入口；发布授权不从历史文档继承"
+    },
+    "history": {
+      "label": "项目历史",
+      "meaning": "迁移／计划／变更历史，非新的执行指令"
+    },
+    "topic": {
+      "label": "正式知识",
+      "meaning": "以主题页所列状态、范围和证据为准"
+    },
+    "guide": {
+      "label": "操作指南",
+      "meaning": "按具体输入、工具和限制使用"
+    }
+  },
+  "limits": [
+    "Indexing is navigation work only; no new model/device/gameplay verification.",
+    "Android launcher capabilities do not change public Python/static-tool contracts.",
+    "All document paths are repository-internal relative paths; source revision mentions are detected text, not claims of completed implementation.",
+    "No APK, full runtime, credential, account or signing material is copied into this catalog.",
+    "Historical authorizations, deadlines and shutdown records are not current instructions.",
+    "Older physical artifacts follow user-approved retirement and dependency decoupling; this catalog does not delete originals."
+  ],
+  "groups": [
+    {
+      "id": "topics",
+      "anchor": "topics",
+      "title": "Library 2.0 知识与指南",
+      "scope": "maintenance"
+    },
+    {
+      "id": "root",
+      "title": "导航、入门与许可",
+      "anchor": "root",
+      "scope": "maintenance"
+    },
+    {
+      "id": "pvzh-launcher",
+      "title": "PVZH 启动器",
+      "anchor": "pvzh-launcher",
+      "scope": "maintenance"
+    },
+    {
+      "id": "24.启动器工作台与手机编辑",
+      "title": "24.启动器工作台与手机编辑",
+      "anchor": "chapter-24",
+      "scope": "recent_stage"
+    },
+    {
+      "id": "25.游戏语言资源与双包分发",
+      "title": "25.游戏语言资源与双包分发",
+      "anchor": "chapter-25",
+      "scope": "current_product"
+    },
+    {
+      "id": "26.Unity整卡调色的依赖排查",
+      "title": "26.Unity整卡调色的依赖排查",
+      "anchor": "chapter-26",
+      "scope": "current_product"
+    },
+    {
+      "id": "27.离线游玩与本地账号",
+      "title": "27.离线游玩与本地账号",
+      "anchor": "chapter-27",
+      "scope": "current_product"
+    },
+    {
+      "id": "00.游戏介绍",
+      "title": "00.游戏介绍",
+      "anchor": "chapter-00",
+      "scope": "data_method"
+    },
+    {
+      "id": "01.工具链介绍",
+      "title": "01.工具链介绍",
+      "anchor": "chapter-01",
+      "scope": "data_method"
+    },
+    {
+      "id": "02.卡牌数据说明",
+      "title": "02.卡牌数据说明",
+      "anchor": "chapter-02",
+      "scope": "data_method"
+    },
+    {
+      "id": "03.本地化说明",
+      "title": "03.本地化说明",
+      "anchor": "chapter-03",
+      "scope": "data_method"
+    },
+    {
+      "id": "04.贴图简单修改",
+      "title": "04.贴图简单修改",
+      "anchor": "chapter-04",
+      "scope": "data_method"
+    },
+    {
+      "id": "05.贴图中级修改",
+      "title": "05.贴图中级修改",
+      "anchor": "chapter-05",
+      "scope": "data_method"
+    },
+    {
+      "id": "06.动画修改",
+      "title": "06.动画修改",
+      "anchor": "chapter-06",
+      "scope": "data_method"
+    },
+    {
+      "id": "07.音频修改",
+      "title": "07.音频修改",
+      "anchor": "chapter-07",
+      "scope": "data_method"
+    },
+    {
+      "id": "08.加入新组件-视频",
+      "title": "08.加入新组件-视频",
+      "anchor": "chapter-08",
+      "scope": "data_method"
+    },
+    {
+      "id": "09.关卡修改",
+      "title": "09.关卡修改",
+      "anchor": "chapter-09",
+      "scope": "data_method"
+    },
+    {
+      "id": "10.卡组与AI构筑修改",
+      "title": "10.卡组与AI构筑修改",
+      "anchor": "chapter-10",
+      "scope": "data_method"
+    },
+    {
+      "id": "11.静态高级实战",
+      "title": "11.静态高级实战",
+      "anchor": "chapter-11",
+      "scope": "historical_reference"
+    },
+    {
+      "id": "12.静态高级实战2",
+      "title": "12.静态高级实战2",
+      "anchor": "chapter-12",
+      "scope": "historical_reference"
+    },
+    {
+      "id": "13.贴图资源拼接",
+      "title": "13.贴图资源拼接",
+      "anchor": "chapter-13",
+      "scope": "data_method"
+    },
+    {
+      "id": "14.动画资源提取",
+      "title": "14.动画资源提取",
+      "anchor": "chapter-14",
+      "scope": "data_method"
+    },
+    {
+      "id": "15.动态运行时初探",
+      "title": "15.动态运行时初探",
+      "anchor": "chapter-15",
+      "scope": "historical_reference"
+    },
+    {
+      "id": "16.免Root移动端落地",
+      "title": "16.免Root移动端落地",
+      "anchor": "chapter-16",
+      "scope": "historical_reference"
+    },
+    {
+      "id": "17.Unity引擎动态交互",
+      "title": "17.Unity引擎动态交互",
+      "anchor": "chapter-17",
+      "scope": "historical_reference"
+    },
+    {
+      "id": "18.现代原生浮窗UI混合开发",
+      "title": "18.现代原生浮窗UI混合开发",
+      "anchor": "chapter-18",
+      "scope": "historical_reference"
+    },
+    {
+      "id": "19.良性Mod实战-离线卡组分享",
+      "title": "19.良性Mod实战-离线卡组分享",
+      "anchor": "chapter-19",
+      "scope": "historical_reference"
+    },
+    {
+      "id": "20.工程体验跃迁-资源门卫与教程跳过",
+      "title": "20.工程体验跃迁-资源门卫与教程跳过",
+      "anchor": "chapter-20",
+      "scope": "historical_reference"
+    },
+    {
+      "id": "21.语义调试与技能扩展实战",
+      "title": "21.语义调试与技能扩展实战",
+      "anchor": "chapter-21",
+      "scope": "historical_reference"
+    },
+    {
+      "id": "22.自然语言原版制卡",
+      "title": "22.自然语言原版制卡",
+      "anchor": "chapter-22",
+      "scope": "historical_reference"
+    },
+    {
+      "id": "23.卡牌身份与资源映射",
+      "title": "23.卡牌身份与资源映射",
+      "anchor": "chapter-23",
+      "scope": "historical_reference"
+    },
+    {
+      "id": "agents",
+      "title": "Agent任务指南",
+      "anchor": "agents",
+      "scope": "historical_reference"
+    },
+    {
+      "id": "agent_checks",
+      "title": "历史归档检查记录",
+      "anchor": "agent_checks",
+      "scope": "historical_check"
+    },
+    {
+      "id": "tools/card-editor",
+      "title": "Card Editor公开工具",
+      "anchor": "tools-card-editor",
+      "scope": "tool_contract"
+    },
+    {
+      "id": "tools/pvzh-uabe",
+      "title": "PVZH-UABE 历史工具",
+      "anchor": "tools-pvzh-uabe",
+      "scope": "tool_contract"
+    },
+    {
+      "id": "tools/level-editor",
+      "title": "Level Editor公开工具",
+      "anchor": "tools-level-editor",
+      "scope": "tool_contract"
+    },
+    {
+      "id": "tools/audio-tool",
+      "title": "Audio Tool公开工具",
+      "anchor": "tools-audio-tool",
+      "scope": "tool_contract"
+    },
+    {
+      "id": "tools/auto-paper-doll",
+      "title": "纸片人资源工具",
+      "anchor": "tools-auto-paper-doll",
+      "scope": "tool_contract"
+    },
+    {
+      "id": "tools/natural-card-author",
+      "title": "自然语言原版制卡公开核心",
+      "anchor": "tools-natural-card-author",
+      "scope": "tool_contract"
+    },
+    {
+      "id": "mods/local-inventory",
+      "title": "Local Inventory独立模块",
+      "anchor": "mods-local-inventory",
+      "scope": "tool_contract"
+    },
+    {
+      "id": "legacy_notes",
+      "title": "历史教程与旧参考",
+      "anchor": "legacy_notes",
+      "scope": "legacy_note"
+    }
+  ],
+  "exceptions": {
+    "Library-docs/08-basic-mod-walkthrough.md": "agent_reference",
+    "Library-docs/前言.md": "data_method",
+    "MIGRATION.md": "history",
+    "pvzh-launcher/README.md": "recent_stage",
+    "pvzh-launcher/source-preview/r73-rc1/README.md": "recent_stage",
+    "Library-docs/24.启动器工作台与手机编辑/05.当前版本能力.md": "current_product",
+    "Library-docs/24.启动器工作台与手机编辑/06.故障排查与避坑.md": "current_product",
+    "Library-docs/24.启动器工作台与手机编辑/07.R3-28-RC1动画基线.md": "current_product",
+    "Library-docs/24.启动器工作台与手机编辑/08.PVZH-UABE早期手机制卡原型.md": "historical_reference",
+    "Library-docs/24.启动器工作台与手机编辑/README.md": "current_product",
+    "Library-docs/04.贴图简单修改/开发记录/2026-12-05-原版贴图覆盖与防坏Mod.md": "historical_reference",
+    "Library-docs/06.动画修改/开发记录/2026-12-04-新卡音画实验结论与后续验收.md": "historical_reference",
+    "Library-docs/07.音频修改/开发记录/2026-12-03-新卡出牌音效与攻击动画换声.md": "historical_reference",
+    "Library-docs/07.音频修改/开发记录/2026-12-04-同一动作多音效与多动作分流.md": "historical_reference",
+    "Library-docs/07.音频修改/开发记录/2026-12-04-新卡关键帧与WAV联合验证.md": "historical_reference",
+    "Library-docs/07.音频修改/开发记录/2026-12-05-复制卡独立计时与原声控制.md": "historical_reference",
+    "Library-docs/09.关卡修改/07.AI工作台关卡短操作与自动卡牌映射.md": "historical_reference",
+    "Library-docs/09.关卡修改/08.固定人机脚本与给牌前提.md": "historical_reference",
+    "agents/01-bundles-and-scope.md": "agent_reference",
+    "agents/02-fighters-and-board-abilities.md": "agent_reference",
+    "agents/03-levels-and-localization.md": "agent_reference",
+    "agents/04-device-verification.md": "agent_reference",
+    "agents/05-smarty-card-remix.md": "agent_reference",
+    "agents/06-large-card-remix.md": "agent_reference",
+    "agents/07-hearty-sneaky-remix.md": "agent_reference",
+    "agents/09-maintenance-and-evidence.md": "agent_reference",
+    "agents/22-mobile-workbench-and-release-scope.md": "current_product",
+    "agents/README.md": "maintenance",
+    "mods/local-inventory/GITHUB_SCOPE.md": "history",
+    "mods/local-inventory/PLAN.md": "history",
+    "mods/local-inventory/docs/CHANGELOG.md": "history",
+    "mods/local-inventory/docs/workflow_and_experience.md": "history"
+  },
+  "coverage": {
+    "baseline_markdown_count": 248,
+    "previously_without_inbound_md_link_count": 15,
+    "previously_without_inbound_md_link": [
+      "AGENTS.md",
+      "agents/verification-2026-10-29-private-sync.md",
+      "mods/local-inventory/PLAN.md",
+      "mods/local-inventory/docs/architecture.md",
+      "mods/local-inventory/docs/patch_design.md",
+      "mods/local-inventory/docs/static_patch_points.md",
+      "mods/local-inventory/examples/demo_card/README.md",
+      "tools/natural-card-author/AGENTS.md",
+      "资源/旧参考/笔记/UUID-TEXTURE-AssetPathsManifest.md",
+      "资源/旧参考/笔记/frida经验.md",
+      "Library-docs/历史教程/PVZH-增加新资源办法 v2.md",
+      "Library-docs/历史教程/PVZH-增加新资源办法 注解.md",
+      "Library-docs/历史教程/Unity_2D_AssetBundle_Modding_Guide.md",
+      "Library-docs/历史教程/视频接入教程.md",
+      "资源/旧参考/笔记/旧/技能库统计.md"
+    ],
+    "previous_inbound_definition": "No inbound local Markdown/HTML link from another eligible MD; self links excluded. Not a claim that filenames were impossible to discover."
+  },
+  "excluded": [
+    ".git",
+    ".gradle",
+    ".kotlin",
+    ".mypy_cache",
+    ".pytest_cache",
+    ".venv",
+    "__pycache__",
+    "build",
+    "dependencies",
+    "deps",
+    "node_modules",
+    "private",
+    "runs",
+    "site-packages",
+    "venv"
+  ],
+  "notes": {
+    "pvzh-launcher/README.md": [
+      "项目简介与语言表",
+      "v6 版本历史、R3-57 RC1 与语言资料"
+    ],
+    "pvzh-launcher/i18n/r-3-57/README.md": [
+      "R3-57 RC1 翻译贡献指南",
+      "中英越键名对照、待译值和投稿方法"
+    ],
+    "pvzh-launcher/source-preview/README.md": [
+      "公开源码预览授权",
+      "授权范围与第三方声明"
+    ],
+    "pvzh-launcher/source-preview/r73-rc1/README.md": [
+      "R73 RC1 源码预览",
+      "ZIP 校验、卡牌与关卡编辑、Unity 美术读取及非官方 Mod 声明"
+    ],
+    "pvzh-launcher/translation-fixes/README.md": [
+      "翻译修正交接包",
+      "翻译来源、交接说明与 R73 RC1 编辑器采纳结果"
+    ],
+    "pvzh-launcher/translation-fixes/ISSUES.md": [
+      "翻译问题清单",
+      "逐条修正索引与未定论项"
+    ],
+    "pvzh-launcher/translation-fixes/CONTRIBUTORS.md": [
+      "ThePrimalPea 翻译贡献",
+      "署名来源、R44/R64 状态及 PVZH1 文件头保留约束"
+    ],
+    "Library-docs/24.启动器工作台与手机编辑/07.R3-28-RC1动画基线.md": [
+      "R3-28 RC1 复制卡动画与音频开发基线",
+      "R3-28 阶段的继承功能及旧 Mod 离线实机验收"
+    ],
+    "Library-docs/24.启动器工作台与手机编辑/08.PVZH-UABE早期手机制卡原型.md": [
+      "PVZH-UABE 早期手机制卡原型",
+      "早期 Android 工具的开发脉络、变长写回与验证记录"
+    ],
+    "Library-docs/24.启动器工作台与手机编辑/09.卡牌文本与自定义蓝字.md": [
+      "卡牌文本与自定义蓝字",
+      "七项文案、模板、生成来源和跨卡复用"
+    ],
+    "Library-docs/25.游戏语言资源与双包分发/README.md": [
+      "游戏语言资源与双包分发",
+      "R75／R76 越南语复拷、11066、两包首装及覆盖验收"
+    ],
+    "Library-docs/26.Unity整卡调色的依赖排查/README.md": [
+      "Unity 整卡调色的依赖排查",
+      "R65–R72 共享动画、外部 Sprite、ETC2、材质与实机回读"
+    ],
+    "Library-docs/26.Unity整卡调色的依赖排查/01.测试卡表触发牌组清理.md": [
+      "测试卡表触发牌组清理",
+      "R66 整表覆盖的副作用、事务恢复及保留卡牌身份复验"
+    ],
+    "Library-docs/27.离线游玩与本地账号/游玩指南.md": [
+      "游玩指南",
+      "选择游玩方式、换回个人进度和排查首次启动问题"
+    ],
+    "Library-docs/04.贴图简单修改/开发记录/2026-12-05-原版贴图覆盖与防坏Mod.md": [
+      "2026-12-05 原版贴图覆盖与坏 Mod 防护",
+      "换图入口、共享影响、历史回退及官方联机复验计划"
+    ],
+    "Library-docs/06.动画修改/开发记录/2026-12-04-新卡音画实验结论与后续验收.md": [
+      "2026-12-04 新卡音画实验结论与后续验收",
+      "离线动作、贴图和 WAV 的分阶段实机记录"
+    ],
+    "Library-docs/07.音频修改/开发记录/2026-12-03-新卡出牌音效与攻击动画换声.md": [
+      "2026-12-03 新卡出牌音效与攻击动画换声",
+      "R3-15／R3-16 离线实机验收与排障"
+    ],
+    "Library-docs/07.音频修改/开发记录/2026-12-04-同一动作多音效与多动作分流.md": [
+      "2026-12-04 同一动作多音效与多动作分流",
+      "R3-18 攻击与受击音效顺序、归属和录音验收"
+    ],
+    "Library-docs/07.音频修改/开发记录/2026-12-04-新卡关键帧与WAV联合验证.md": [
+      "2026-12-04 新卡关键帧与 WAV 联合验证",
+      "R3-17 独立新卡缩放与发声联合实测"
+    ],
+    "Library-docs/07.音频修改/开发记录/2026-12-05-复制卡独立计时与原声控制.md": [
+      "2026-12-05 复制卡独立计时与原声控制",
+      "R3-24 复制卡独立时长、原声设置和 WAV 实测"
+    ],
+    "tools/pvzh-uabe/README.md": [
+      "PVZH-UABE 构建与使用",
+      "独立 Android 卡牌 Bundle 编辑器、测试与源码许可"
+    ]
+  }
+}

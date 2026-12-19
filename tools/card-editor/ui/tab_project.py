@@ -7,7 +7,7 @@ import i18n
 
 
 class TabProject(QWidget):
-    edit_card_requested = Signal(dict)
+    edit_card_requested = Signal(str)
     project_switch_requested = Signal(str)
 
     def __init__(self, project_manager):
@@ -48,7 +48,7 @@ class TabProject(QWidget):
 
         btn_layout = QHBoxLayout()
         self.btn_new_card = QPushButton()
-        self.btn_new_card.clicked.connect(lambda: self.edit_card_requested.emit({}))
+        self.btn_new_card.clicked.connect(lambda: self.edit_card_requested.emit(""))
         self.btn_del_card = QPushButton()
         self.btn_del_card.clicked.connect(self.delete_selected_card)
         btn_layout.addWidget(self.btn_new_card)
@@ -114,20 +114,21 @@ class TabProject(QWidget):
             self.project_switch_requested.emit(str(proj_name))
 
     def apply_project_load(self, proj_name):
-        self.pm.load_project(proj_name)
+        loaded = self.pm.load_project(proj_name)
         self.refresh_project_list()
         self.refresh_card_roster()
+        return loaded
 
     def apply_project_create(self, name):
-        self.pm.create_project(name)
+        created = self.pm.create_project(name)
         self.refresh_project_list()
         self.refresh_card_roster()
+        return created
 
     def on_card_double_clicked(self, item):
         guid = item.data(Qt.UserRole)
-        card_data = self.pm.project_cards.get(guid)
-        if card_data:
-            self.edit_card_requested.emit(card_data)
+        if guid in self.pm.project_cards:
+            self.edit_card_requested.emit(guid)
 
     def delete_selected_card(self):
         selected = self.card_list.selectedItems()
@@ -138,5 +139,7 @@ class TabProject(QWidget):
             self, i18n.t("common.confirm"), i18n.t("proj.del_confirm", guid=guid)
         )
         if reply == QMessageBox.Yes:
-            self.pm.delete_card(guid)
+            if not self.pm.delete_card(guid):
+                QMessageBox.critical(self, i18n.t("common.save_failed"), i18n.t(self.pm.last_error))
+                return
             self.refresh_card_roster()

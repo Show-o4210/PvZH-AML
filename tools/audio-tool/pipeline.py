@@ -5,7 +5,8 @@ import re
 import shutil
 import subprocess
 import sys
-import tempfile
+from hashlib import sha256
+from pathlib import Path
 import wave
 
 import repack_bnk
@@ -62,10 +63,14 @@ def project_name(ab_path: str, bundle_info: dict | None) -> str:
 
 
 def project_dir_name(ab_path: str, bundle_info: dict | None, bank_count: int) -> str:
-    name = project_name(ab_path, bundle_info)
+    parts = [project_name(ab_path, bundle_info)]
     if bank_count > 1:
-        return os.path.join(ab_stem(ab_path), name)
-    return name
+        parts.insert(0, ab_stem(ab_path))
+    for part in parts:
+        if (not part or part in (".", "..") or part.endswith((" ", "."))
+                or any(c in part for c in "/\\:\0")):
+            raise ValueError("银行或文件名称不能用作安全目录名")
+    return os.path.join(*parts)
 
 
 def list_ab_files() -> list[str]:
@@ -99,26 +104,16 @@ def relative_project_key(project_dir: str) -> str:
 
 def resolve_replace_dir(project_dir: str) -> str | None:
     key = relative_project_key(project_dir)
-    candidates = [
-        os.path.join(INPUT_REPLACE, key),
-        os.path.join(INPUT_REPLACE, os.path.basename(project_dir)),
-    ]
     projects = list_extracted_projects()
+    candidates = [os.path.join(INPUT_REPLACE, key)]
     if len(projects) == 1:
         candidates.append(INPUT_REPLACE)
 
-    seen = set()
-    for candidate in candidates:
-        if candidate in seen:
-            continue
-        seen.add(candidate)
-        if os.path.isdir(candidate) and any(
-            os.path.isfile(os.path.join(candidate, name))
-            for name in os.listdir(candidate)
-            if os.path.splitext(name)[1].lower() in AUDIO_EXTENSIONS
-        ):
-            return candidate
-    return None
+    matches = [d for d in candidates if os.path.isdir(d) and any(
+        p.is_file() and p.suffix.lower() in AUDIO_EXTENSIONS for p in Path(d).iterdir())]
+    if len(matches) > 1:
+        raise ValueError(f"替换目录不唯一: {key}")
+    return matches[0] if matches else None
 
 
 def find_ffmpeg(config: dict) -> str | None:
@@ -264,9 +259,6 @@ def extract_bank_to_project(
     project_dir: str,
     vgmstream: str,
 ) -> None:
-    if os.path.isdir(project_dir):
-        shutil.rmtree(project_dir)
-
     chunks = repack_bnk.parse_bank(bank_data)
     data_offset, _ = chunks["DATA"]
     didx_offset, didx_size = chunks["DIDX"]
@@ -274,7 +266,9 @@ def extract_bank_to_project(
 
     wem_dir = os.path.join(project_dir, "wem")
     wav_dir = os.path.join(project_dir, "wav")
-    os.makedirs(wem_dir, exist_ok=True)
+    # A second extraction must never merge with or delete an existing project.
+    Path(project_dir).mkdir(parents=True)
+    os.mkdir(wem_dir)
 
     width = seq_width(len(raw_entries))
     manifest_entries = []
@@ -307,13 +301,14 @@ def extract_bank_to_project(
 
     manifest = {
         "bundle_info": bundle_info,
+        "bank_sha256": sha256(bank_data).hexdigest(),
         "source_bundle": os.path.abspath(source_path),
         "project_name": os.path.basename(project_dir),
         "entries": manifest_entries,
     }
-    write_manifest(project_dir, manifest)
     decode_wem_dir(wem_dir, wav_dir, vgmstream, manifest_entries)
     write_index(project_dir, manifest)
+    write_manifest(project_dir, manifest)
     print(f"[+] manifest: {os.path.join(project_dir, 'manifest.json')}")
     print(f"[+] 试听目录: {wav_dir}")
 
@@ -327,10 +322,11 @@ def scan_replace_files(replace_dir: str) -> dict[str, str]:
         stem, ext = os.path.splitext(name)
         if ext.lower() not in AUDIO_EXTENSIONS:
             continue
-        if not re.fullmatch(r"\d+", stem):
-            print(f"  [!] 忽略未按序号命名的文件: {name}")
-            continue
-        seq = stem.zfill(max(3, len(stem)))
+        if not re.fullmatch(r"[0-9]+", stem):
+            raise ValueError(f"文件未按序号命名: {name}")
+        seq = stem.zfill(3)
+        if seq in files:
+            raise ValueError(f"同一序号有多个替换: {seq}")
         files[seq] = path
     return files
 
@@ -433,7 +429,7 @@ def cmd_extract() -> int:
     return 0
 
 
-def cmd_build() -> int:
+def cmd_build(*, standalone=False) -> int:
     ensure_dirs()
     config = load_config()
     ffmpeg, wwise = preflight_build(config)
@@ -454,64 +450,52 @@ def cmd_build() -> int:
             print(f"\n[-] 跳过 {relative_project_key(project_dir)}：input/replace/ 中没有替换文件")
             continue
 
-        manifest_path = os.path.join(project_dir, "manifest.json")
-        with open(manifest_path, "r", encoding="utf-8") as f:
-            manifest = json.load(f)
-
+        manifest, entries = repack_bnk._load_project(Path(project_dir))
+        source_bundle = manifest.get("source_bundle")
+        if not source_bundle or not os.path.isfile(source_bundle):
+            raise ValueError("manifest 中缺少有效的 source_bundle")
+        if not manifest.get("bundle_info") or not repack_bnk.is_unityfs(source_bundle):
+            raise ValueError("工程缺少有效的 UnityFS 银行标识")
+        if manifest.get("project_name") != os.path.basename(project_dir):
+            raise ValueError("项目名与清单不符，请核对工程目录")
+        original, _ = repack_bnk.get_original_bank_data(
+            source_bundle, manifest["bundle_info"], interactive=False)
+        _, index = repack_bnk._layout(original)
+        names = repack_bnk._validate_project(original, index, manifest, entries)
+        seq_map = dict(zip(names, index))
         replace_files = scan_replace_files(replace_dir)
-        if not replace_files:
-            print(f"\n[-] 跳过 {relative_project_key(project_dir)}：没有有效的替换音频")
-            continue
-
-        seq_map = {entry["seq"]: entry for entry in manifest["entries"]}
-        matched = []
-        for seq, source_path in sorted(replace_files.items()):
-            if seq not in seq_map:
-                print(f"  [!] 序号 {seq} 在 manifest 中不存在，忽略: {os.path.basename(source_path)}")
-                continue
-            matched.append((seq, source_path, seq_map[seq]))
-
+        unknown = replace_files.keys() - seq_map.keys()
+        if unknown:
+            raise ValueError(f"替换序号不在原始银行中: {sorted(unknown)}")
+        matched = [(seq, src, seq_map[seq]) for seq, src in sorted(replace_files.items())]
         if not matched:
-            print(f"\n[-] 跳过 {relative_project_key(project_dir)}：没有匹配到有效序号")
             continue
+        project_key = relative_project_key(project_dir).replace(os.sep, "_")
+        output_path = os.path.join(OUTPUT_MODIFIED, f"{project_key}_modified")
+        repack_bnk._new_path(output_path)
 
         print(f"\n[*] 打包项目: {relative_project_key(project_dir)}")
         print(f"[*] 替换目录: {replace_dir}")
-        print(f"[*] 将替换 {len(matched)} 个音频")
+        print(f"[*] 本轮目标媒体 ID: {[entry['id'] for _, _, entry in matched]}")
 
-        with tempfile.TemporaryDirectory(prefix="pipeline_wav_") as temp_wav_dir:
+        with repack_bnk.staging_dir() as stage:
+            temp_wav_dir = stage / "wav"
+            temp_wem_dir = stage / "wem"
+            temp_wav_dir.mkdir()
+            temp_wem_dir.mkdir()
             wav_for_zsound = []
-            for seq, source_path, entry in matched:
-                target_wav = os.path.join(temp_wav_dir, f"{seq}.wav")
-                print(f"  [->] 规范化: {os.path.basename(source_path)} -> {seq}.wav")
+            for seq, source_path, _ in matched:
+                target_wav = str(temp_wav_dir / f"{seq}.wav")
                 normalize_audio(ffmpeg, source_path, target_wav, config)
                 wav_for_zsound.append(target_wav)
 
-            with tempfile.TemporaryDirectory(prefix="pipeline_wem_") as temp_wem_dir:
-                print("[*] 调用 zSound2wem 转换为 WEM...")
-                run_zsound2wem(wav_for_zsound, temp_wem_dir, config, ffmpeg, wwise)
-
-                wem_dir = os.path.join(project_dir, "wem")
-                for seq, source_path, entry in matched:
-                    produced = os.path.join(temp_wem_dir, f"{seq}.wem")
-                    if not os.path.isfile(produced):
-                        raise RuntimeError(f"zSound2wem 未生成预期文件: {seq}.wem")
-                    shutil.copy2(produced, os.path.join(wem_dir, entry["wem_file"]))
-                    entry["replaced"] = True
-                    entry["replace_source"] = os.path.relpath(source_path, ROOT).replace("\\", "/")
-                    print(f"  [+] 已替换: {entry['wem_file']} (id={entry['id']})")
-
-        write_manifest(project_dir, manifest)
-
-        source_bundle = manifest.get("source_bundle")
-        if not source_bundle or not os.path.isfile(source_bundle):
-            print("  [!] manifest 中缺少有效的 source_bundle，无法回写 AB 包")
-            continue
-
-        project_key = relative_project_key(project_dir).replace("\\", "_")
-        output_path = os.path.join(OUTPUT_MODIFIED, f"{project_key}_modified")
-        print(f"[*] 回写 AB 包 -> {output_path}")
-        repack_bnk.repack_bank(source_bundle, project_dir, output_path)
+            run_zsound2wem(wav_for_zsound, str(temp_wem_dir), config, ffmpeg, wwise)
+            if {p.name for p in temp_wem_dir.glob("*.wem")} != {f"{s}.wem" for s in replace_files}:
+                raise RuntimeError("zSound2wem 的输出与本轮预期文件集合不符")
+            replacements = {entry["id"]: (temp_wem_dir / f"{seq}.wem").read_bytes()
+                            for seq, _, entry in matched}
+            repack_bnk.repack_bank(source_bundle, project_dir, output_path,
+                                   replacements=replacements, standalone=standalone)
         built_any = True
 
     if not built_any:
@@ -525,12 +509,14 @@ def cmd_build() -> int:
 def main() -> int:
     parser = argparse.ArgumentParser(description="Wwise AB 音频流水线")
     parser.add_argument("mode", choices=["extract", "build"], help="extract=解包试听, build=打包输出")
+    parser.add_argument("--standalone", action="store_true",
+                        help="仅在已核实无外部长度引用时允许独立媒体银行变长")
     args = parser.parse_args()
 
     try:
         if args.mode == "extract":
             return cmd_extract()
-        return cmd_build()
+        return cmd_build(standalone=args.standalone)
     except Exception as exc:
         print(f"\n[!] 失败: {exc}")
         return 1

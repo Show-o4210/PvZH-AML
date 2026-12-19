@@ -1,6 +1,6 @@
 # PVZH Agent任务路由
 
-从[库内协作规则](../AGENTS.md)、[版本能力与验收](../Library-docs/24.启动器工作台与手机编辑/05.当前版本能力.md)、[Agent 22](22-mobile-workbench-and-release-scope.md)和[排障](../Library-docs/24.启动器工作台与手机编辑/06.故障排查与避坑.md)按需阅读。完整教程见 [Library-docs](../Library-docs/README.md)。
+按[维护规则](../AGENTS.md)先查 [Library 2.0 任务地图](../MAP.md)。本页仅作旧路由与历史证据索引。图形直接读[Sprite 坐标](../knowledge/assets/pivot.md)和[动画重建](../guides/graphics/animation.md)。工具风险和存档处置以地图中的安全指南为先。
 
 本目录是查资料的路由，不授权连接设备、调用真实模型、恢复数据、上传或关机。旧指南中的命令、当前状态和阶段授权只代表其历史上下文。
 
@@ -12,9 +12,11 @@
 
 | 任务范围 | 应采用的合同 |
 | --- | --- |
-| 手机启动器、手动积木、AI快速／专家、当前目录或关于页 | [版本能力与验收](../Library-docs/24.启动器工作台与手机编辑/05.当前版本能力.md)与Agent22；再查专题来源 |
+| 手机启动器、手动积木、AI快速／专家、当前目录或关于页 | [版本能力与验收](../Library-docs/24.启动器工作台与手机编辑/05.当前版本能力.md)与Agent22 仅覆盖旧阶段；另查对应版本记录 |
+| 编辑卡牌或音频 | [模型往返](../knowledge/cards/roundtrip.md) · [音频回包](../knowledge/audio/repack.md) · [输入与输出保护](../guides/tool-safety.md) |
 | 本库Python／静态工具 | 对应 `tools/` 或 `mods/` 的README、schema、代码及嵌套AGENTS；Android进展不自动扩展这些合同 |
-| 原版卡牌、关卡、中文、贴图／动画／音频 | 从本次输入核对字段与类型；[基础示例](../Library-docs/08-basic-mod-walkthrough.md)、[关卡索引](../Library-docs/09.关卡修改/INDEX.md)和原版主题章节 |
+| 离线启动 | [保护进度](../guides/save-safety.md)优先。区分[玩家操作](../Library-docs/27.离线游玩与本地账号/游玩指南.md)与[R3-48 历史实验](../Library-docs/27.离线游玩与本地账号/README.md)。 |
+| 旧版卡牌、关卡、中文与音频 | 从本次输入核对字段与类型、[基础示例](../Library-docs/08-basic-mod-walkthrough.md)、[关卡索引](../Library-docs/09.关卡修改/INDEX.md)和原版主题章节 |
 | 历史运行时／AI／新卡故障 | 下表10—21作定位与经验来源，编号、RVA、状态与测试结论仍绑定原版本；当前行为以05／06和实际实现为准 |
 
 ## 专题指南

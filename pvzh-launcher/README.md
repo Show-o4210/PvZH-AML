@@ -1,5 +1,7 @@
 # PvZ Heroes Advanced Modding Library
 
+> [Library 2.0 入口](../MAP.md#启动器与历史) · [图形能力边界](../knowledge/animation/support.md)。本页所列版本是公开资料快照，不代表最新发行状态。
+
 PVZH 启动器是《植物大战僵尸：英雄》的第三方 Android Mod 工作台。它提供 Mod 管理、关卡、卡牌和美术编辑，以及游戏资源准备等入口。手机操作和版本能力见 [v6 功能与验收](../Library-docs/24.启动器工作台与手机编辑/05.当前版本能力.md#v6)。
 
 这里公开项目简介、界面词表、卡名和部分离线工具源码。完整客户端与 Hook 实现由独立工程维护。
@@ -8,7 +10,7 @@ PVZH 启动器是《植物大战僵尸：英雄》的第三方 Android Mod 工�
 
 ## 当前开发基线
 
-2026-12-12 · [R3-54 RC1 开发进度](../Library-docs/24.启动器工作台与手机编辑/05.当前版本能力.md#r3-54-development)。最新候选继承英雄封面与 Mod 集选择，并将「设置 → 更新日志」改为版本目录。关于个人进度、本地账号和离线游玩的区别，见[第 27 章](../Library-docs/27.离线游玩与本地账号/游玩指南.md)。
+2026-12-13 · [R3-57 RC1 开发进度](../Library-docs/24.启动器工作台与手机编辑/05.当前版本能力.md#r3-57-development)。v6.1 正在准备中。先看[卡牌文本与自定义蓝字](../Library-docs/24.启动器工作台与手机编辑/09.卡牌文本与自定义蓝字.md)，或从[翻译贡献指南](i18n/r-3-57/README.md)对照中文填写英文、越南语。此前版本的游玩方式见[第 27 章](../Library-docs/27.离线游玩与本地账号/游玩指南.md)。
 
 R3-28 RC1 的复制卡动画、原声与 WAV 编辑能力，以及旧 Mod 的编辑与对局验证范围见[开发基线与验收](../Library-docs/24.启动器工作台与手机编辑/07.R3-28-RC1动画基线.md)。
 
@@ -60,9 +62,9 @@ R44 收录参考越南语 LawnStrings 整理的文案和卡名，以及后续英
 
 PvZH AM (Advanced Modding) is a third-party Android Mod workbench for *Plants vs. Zombies Heroes*. The **r-2-64 RC1** development catalogs cover the launcher, in-game floating tools, and stock card names in [Simplified Chinese](i18n/r-2-64/zh-CN/), [English](i18n/r-2-64/en-US/), and [Vietnamese](i18n/r-2-64/vi-VN/). The r-2-44 catalogs retain community edits in [English](i18n/r-2-44/en-US/) and reviewed wording and card names in [Vietnamese](i18n/r-2-44/vi-VN/).
 
-[R3-57 RC1 translation guide](i18n/r-3-57/README.md)
+[R3-57 RC1 translation guide](i18n/r-3-57/README.md) · [Card text and custom keywords](../Library-docs/24.启动器工作台与手机编辑/09.卡牌文本与自定义蓝字.md) (in Chinese).
 
-The [v6 release history](releases/v6/changelog-en.json) covers public releases through December 6, 2026. See the [R3-54 RC1 development notes](../Library-docs/24.启动器工作台与手机编辑/05.当前版本能力.md#r3-54-development) for later test builds.
+The [v6 release history](releases/v6/changelog-en.json) covers public releases through December 6, 2026. See the [R3-57 RC1 development notes](../Library-docs/24.启动器工作台与手机编辑/05.当前版本能力.md#r3-57-development) for later test builds.
 
 The [v4 guide](../Library-docs/24.启动器工作台与手机编辑/05.当前版本能力.md#v4) (in Chinese) covers the mobile level editor, card class and rarity, stock artwork restoration, and swipe navigation. See the [English changelog](releases/v4/changelog-en.json) for release details.
 

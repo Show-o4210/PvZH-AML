@@ -1,5 +1,19 @@
 # PvZH AM: Local Inventory Mod Base
 
+> **历史实验，勿照旧记录安装。** v3b 曾在真机白屏退出，见[变更记录](docs/CHANGELOG.md)。下文的 v3c 与社区包仅代表当时的工程。五卡案例和单卡克隆流程不可混用，见[案例限制](examples/demo_card/README.md)。
+
+## 单卡克隆的输入保护
+
+仅适用于 [clone_card_into_card_data.py](scripts/clone_card_into_card_data.py)。准备自有、版本匹配的只读底稿，在本目录运行以下单卡示例，先确认 90001 未占用。
+
+```bash
+python scripts/clone_card_into_card_data.py --src samples/card_data --out result/new_bundle --from-id 10 --to-id 90001 --dump-json result/new_card.json
+```
+
+输出与可选摘录须选两个独立、未占用的文件名。工具拒绝已有文件、输入别名、重复 JSON 键、内外 GUID 不一致、编号冲突及不明确的卡表。临时输出回读通过后才使用同目录硬链接发布，文件系统不支持硬链接会报错。不要并发写同一路径。两个文件分别发布，中断后须分别核对，重试时请换新路径。只验证卡表内容，未验证资源映射、游戏加载与收藏资格。其他历史脚本未获得这些保护。
+
+从仓库根目录运行 `python -B -m unittest discover -s tests -p "test_clone*.py"`。安装 UnityPy 后还会生成匿名 UnityFS 样本进行真实编解码，故障注入使用 TextAsset 替身。
+
 本项目现位于 [PVZH-Library](../../README.md) 的 `mods/local-inventory/`，独立依赖与运行方式保留。
 
 从主仓库根目录进入本项目后，再执行下方安装和运行命令：
@@ -58,13 +72,13 @@ dist/
 3. `python scripts/build_and_patch.py`  
 4. 产物：`dist/arm64-v8a/libil2cpp.so`（本地使用 / 打进自有 APK，勿默认公开上传）
 
-真机请使用 **v3c** 策略（旧 v3b 会因 `.dynamic` 与 `PT_DYNAMIC` 偏移不一致白屏）。
+历史 v3c 处理了 v3b 的 `.dynamic` 与 `PT_DYNAMIC` 偏移不一致问题，未复验当前设备兼容性。
 
 ## 约束
 
 - 仅本地 / 单机研究；勿在官方 PvP 使用未收录卡。  
 - so 与游戏版本绑定（见 `dist/arm64-v8a/PATCH_INFO.txt`）。  
-- 玩家向安装包请使用作者分发的 **Community Pack（v3c.1）**，不在本 Git 树。
+- 当时的玩家向 **Community Pack（v3c.1）** 未收录于本 Git 树。
 
 ## 许可
 

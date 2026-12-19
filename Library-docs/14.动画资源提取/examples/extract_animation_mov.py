@@ -1,29 +1,27 @@
-"""Render every 2D AnimationClip in a Unity AssetBundle to transparent MOV.
+"""Render supported 2D AnimationClips to keyed MP4 and optional transparent MOV.
 
 This extractor targets PVZH's generic (non-humanoid) 2D clips.  It decodes
 StreamedClip polynomial coefficients and ConstantClip values, applies them to
-the prefab hierarchy, renders a fixed canvas, and encodes ProRes 4444 files.
+the prefab hierarchy, renders a fixed canvas, and encodes keyed MP4 and optional PNG/RGBA MOV.
 """
 
 from __future__ import annotations
 
 import argparse
 import json
-import math
 import re
 import shutil
-import struct
 import subprocess
-from dataclasses import dataclass
+import warnings
 from pathlib import Path
 
-import cv2
 import numpy as np
 import UnityPy
 from PIL import Image
 
 from batch_rebuild_sprites import (
-    collect_layers,
+    collect_layers, evaluate_pose, scalar_values, evaluate_polynomial_curve,
+    parse_streamed_clip, StreamKey, layer_corners, render_fixed, object_key,
     find_root,
     get_transform,
     hierarchy_by_hash,
@@ -37,136 +35,6 @@ MAX_OUTPUT_PPU = 100.0
 MAX_OUTPUT_DIMENSION = 2048
 
 
-@dataclass
-class StreamKey:
-    time: float
-    coeff: tuple[float, float, float, float]
-
-
-def parse_streamed_clip(streamed) -> dict[int, list[StreamKey]]:
-    """Decode Unity's uint32 StreamedClip buffer into scalar curve keys."""
-    raw = struct.pack(f"<{len(streamed.data)}I", *streamed.data)
-    curves: dict[int, list[StreamKey]] = {}
-    offset = 0
-    while offset < len(raw):
-        time, count = struct.unpack_from("<fI", raw, offset)
-        offset += 8
-        for _ in range(count):
-            index, c0, c1, c2, c3 = struct.unpack_from("<I4f", raw, offset)
-            offset += 20
-            # Sentinel frames carry tangent setup, not playable values.
-            if math.isfinite(time) and time >= 0:
-                curves.setdefault(index, []).append(StreamKey(time, (c0, c1, c2, c3)))
-    return curves
-
-
-def evaluate_polynomial_curve(keys: list[StreamKey], time: float, discrete: bool = False) -> float:
-    """Evaluate Unity's cubic coefficient segment at time."""
-    key = keys[0]
-    for candidate in keys[1:]:
-        if candidate.time > time + 1e-7:
-            break
-        key = candidate
-    if discrete:
-        return key.coeff[3]
-    dt = max(0.0, time - key.time)
-    c0, c1, c2, c3 = key.coeff
-    return ((c0 * dt + c1) * dt + c2) * dt + c3
-
-
-def scalar_values(clip, time: float) -> list[float]:
-    """Return all scalar animation values in ClipBindingConstant order."""
-    muscle = clip.m_MuscleClip
-    packed = muscle.m_Clip.data
-    values = [float(item.m_Start) for item in muscle.m_ValueArrayDelta]
-    streamed = packed.m_StreamedClip
-    dense = packed.m_DenseClip
-
-    discrete_count = int(getattr(streamed, "discreteCurveCount", 0) or 0)
-    streamed_count = streamed.curveCount + discrete_count
-    for index, keys in parse_streamed_clip(streamed).items():
-        if index < len(values) and keys:
-            values[index] = evaluate_polynomial_curve(
-                keys, time, discrete=index >= streamed.curveCount
-            )
-
-    dense_offset = streamed_count
-    if dense.m_CurveCount:
-        frame = min(
-            max(int(round(time * dense.m_SampleRate)), 0),
-            max(dense.m_FrameCount - 1, 0),
-        )
-        start = frame * dense.m_CurveCount
-        for index in range(dense.m_CurveCount):
-            values[dense_offset + index] = float(dense.m_SampleArray[start + index])
-
-    constant_offset = streamed_count + dense.m_CurveCount
-    for index, value in enumerate(packed.m_ConstantClip.data):
-        if constant_offset + index < len(values):
-            values[constant_offset + index] = float(value)
-    return values
-
-
-def evaluate_pose(clip, root_transform, time: float):
-    """Map scalar clip values to Transform/SpriteRenderer/GameObject state."""
-    transforms = hierarchy_by_hash(root_transform)
-    values = scalar_values(clip, time)
-    bindings = clip.m_ClipBindingConstant.genericBindings
-    pptr_mapping = clip.m_ClipBindingConstant.pptrCurveMapping
-    pose: dict[int, dict] = {}
-    sprite_by_transform = {}
-    active_by_transform = {}
-    enabled_by_transform = {}
-    alpha_by_transform = {}
-    color_by_transform = {}
-    cursor = 0
-    unmatched = set()
-
-    for binding in bindings:
-        count = {1: 3, 2: 4, 3: 3, 4: 3}.get(binding.attribute, 1) if binding.typeID == 4 else 1
-        current = values[cursor : cursor + count]
-        cursor += count
-        transform = transforms.get(binding.path)
-        if transform is None:
-            unmatched.add(int(binding.path))
-            continue
-        if len(current) != count:
-            continue
-        transform_id = transform.object_reader.path_id
-        target = pose.setdefault(transform_id, {})
-        if binding.typeID == 4 and binding.attribute == 1:
-            target["position"] = type(transform.m_LocalPosition)(*current)
-        elif binding.typeID == 4 and binding.attribute == 2:
-            target["rotation"] = type(transform.m_LocalRotation)(*current)
-        elif binding.typeID == 4 and binding.attribute == 3:
-            target["scale"] = type(transform.m_LocalScale)(*current)
-        elif binding.typeID == 4 and binding.attribute == 4:
-            half_z = math.radians(current[2]) * 0.5
-            target["rotation"] = type(transform.m_LocalRotation)(
-                0.0, 0.0, math.sin(half_z), math.cos(half_z)
-            )
-        elif binding.typeID == 212 and binding.isPPtrCurve:
-            index = int(round(current[0]))
-            pointer = pptr_mapping[index] if 0 <= index < len(pptr_mapping) else None
-            sprite_by_transform[transform_id] = pointer if pointer and pointer.path_id else None
-        elif binding.typeID == 1 and binding.attribute == 0x7C5A22F6:
-            active_by_transform[transform_id] = current[0] >= 0.5
-        elif binding.typeID == 212 and binding.attribute == 0xC50BCE51:
-            enabled_by_transform[transform_id] = current[0] >= 0.5
-        elif binding.typeID == 212 and binding.attribute == 0x1222D899:
-            alpha_by_transform[transform_id] = current[0]
-        elif binding.typeID == 212 and binding.attribute in (0x969C9947, 0xFB417DAC, 0x8B2B8923):
-            channel = {0x969C9947: "r", 0xFB417DAC: "g", 0x8B2B8923: "b"}[binding.attribute]
-            color_by_transform.setdefault(transform_id, {})[channel] = current[0]
-
-    return pose, sprite_by_transform, {
-        "active": active_by_transform,
-        "enabled": enabled_by_transform,
-        "alpha": alpha_by_transform,
-        "color": color_by_transform,
-    }, unmatched
-
-
 def animator_root_and_clips(env):
     """Follow the sample prefab Animator and its override controller."""
     for obj in env.objects:
@@ -174,20 +42,8 @@ def animator_root_and_clips(env):
             continue
         animator = obj.read()
         root = get_transform(animator.m_GameObject.read())
-        controller = animator.m_Controller.read() if animator.m_Controller else None
-        clips = []
-        if controller and hasattr(controller, "m_Clips"):
-            for pair in controller.m_Clips:
-                pointer = pair.m_OverrideClip or pair.m_OriginalClip
-                try:
-                    clip = pointer.read() if pointer else None
-                except FileNotFoundError:
-                    clip = None
-                if clip and all(clip.object_reader.path_id != x.object_reader.path_id for x in clips):
-                    clips.append(clip)
-        if not clips:
-            clips = [o.read() for o in env.objects if o.type.name == "AnimationClip"]
-        return root, sorted(clips, key=lambda x: x.m_Name.lower())
+        if root is not None:
+            return root, clips_for_root(env, root)
     raise RuntimeError("Bundle contains no Animator")
 
 
@@ -207,27 +63,21 @@ def clips_for_root(env, root):
         clips = []
         if controller and hasattr(controller, "m_Clips"):
             for pair in controller.m_Clips:
-                for pointer in (pair.m_OverrideClip, pair.m_OriginalClip):
+                pointer = pair.m_OverrideClip or pair.m_OriginalClip
+                if pointer:
                     try:
-                        clip = pointer.read() if pointer else None
-                    except FileNotFoundError:
-                        clip = None
-                    if clip and all(clip.object_reader.path_id != x.object_reader.path_id for x in clips):
+                        clip = pointer.read()
+                    except FileNotFoundError as exc:
+                        warnings.warn(f"unresolved clip dependency: {exc}", RuntimeWarning)
+                        continue
+                    if all(object_key(clip) != object_key(x) for x in clips):
                         clips.append(clip)
-                # An override wins for this state; remove its original slot.
-                try:
-                    override = pair.m_OverrideClip.read() if pair.m_OverrideClip else None
-                    original = pair.m_OriginalClip.read() if pair.m_OriginalClip else None
-                    if override and original:
-                        clips = [x for x in clips if x.object_reader.path_id != original.object_reader.path_id]
-                except FileNotFoundError:
-                    pass
         if clips:
             return sorted(clips, key=lambda x: x.m_Name.lower())
     # Primary bundles normally contain only this prefab's clips. This fallback
     # is useful for simple effects without an override controller.
     return sorted(
-        [obj.read() for obj in env.objects if obj.type.name == "AnimationClip"],
+        [obj.read() for obj in env.objects if obj.type.name == "AnimationClip" and obj.assets_file is root_assets_file],
         key=lambda x: x.m_Name.lower(),
     )
 
@@ -239,7 +89,10 @@ def load_targeted_dependencies(bundle: Path, bundle_dir: Path, cab_index: dict, 
     if root is None:
         raise RuntimeError(f"Prefab root not found: {uuid}")
     required_file_ids = set()
+    source = root.object_reader.assets_file
     for obj in initial.objects:
+        if obj.assets_file is not source:
+            continue
         if obj.type.name == "SpriteRenderer":
             renderer = obj.read()
             transform = get_transform(renderer.m_GameObject.read())
@@ -260,87 +113,22 @@ def load_targeted_dependencies(bundle: Path, bundle_dir: Path, cab_index: dict, 
 
     dependency_paths = []
     seen = set()
-    for top_file in initial.files.values():
-        for asset_file in getattr(top_file, "files", {}).values():
-            externals = list(getattr(asset_file, "externals", []))
-            for file_id in sorted(required_file_ids):
-                if not 1 <= file_id <= len(externals):
-                    continue
-                cab_name = Path(externals[file_id - 1].path).name.lower()
-                dependency_name = cab_index.get(cab_name)
-                if not dependency_name or dependency_name in seen:
-                    continue
-                candidate = bundle_dir / dependency_name
-                if candidate.is_file():
-                    dependency_paths.append(str(candidate))
-                    seen.add(dependency_name)
+    # A file ID indexes this particular serialized file's externals.
+    externals = source.externals
+    for file_id in sorted(required_file_ids):
+        if not 1 <= file_id <= len(externals):
+            raise ValueError(f"external file ID out of range: {file_id}")
+        cab_name = Path(externals[file_id - 1].path).name.lower()
+        dependency_name = cab_index.get(cab_name)
+        if not dependency_name or dependency_name in seen:
+            continue
+        candidate = bundle_dir / dependency_name
+        if candidate.is_file():
+            dependency_paths.append(str(candidate))
+            seen.add(dependency_name)
     if not dependency_paths:
         return initial, [], sorted(required_file_ids)
     return UnityPy.load(str(bundle), *dependency_paths), dependency_paths, sorted(required_file_ids)
-
-
-def layer_corners(layers):
-    points = np.array(
-        [[0, 0, 1], [1, 0, 1], [0, 1, 1], [1, 1, 1]], dtype=np.float64
-    ).T
-    corners = []
-    for layer in layers:
-        scaled = points.copy()
-        scaled[0] *= layer["image"].width
-        scaled[1] *= layer["image"].height
-        corners.extend((layer["matrix"] @ scaled).T[:, :2])
-    return corners
-
-
-def render_fixed(layers, bounds, ppu: float, padding: int, supersample: int = 1) -> Image.Image:
-    min_x, min_y, max_x, max_y = bounds
-    width = math.ceil((max_x - min_x) * ppu) + 2 * padding
-    height = math.ceil((max_y - min_y) * ppu) + 2 * padding
-    # ProRes works most reliably with even dimensions.
-    width += width % 2
-    height += height % 2
-    if width <= 0 or height <= 0 or width * height > 100_000_000:
-        raise ValueError(f"invalid output dimensions: {width}x{height}")
-    high_width, high_height = width * supersample, height * supersample
-    high_ppu = ppu * supersample
-    high_padding = padding * supersample
-    world_to_canvas = np.array(
-        [[high_ppu, 0, -min_x * high_ppu + high_padding], [0, -high_ppu, max_y * high_ppu + high_padding], [0, 0, 1]],
-        dtype=np.float64,
-    )
-    canvas = Image.new("RGBA", (high_width, high_height), (0, 0, 0, 0))
-    for layer in sorted(layers, key=lambda x: (x["sorting_layer"], x["sorting_order"], -x["z"])):
-        affine = (world_to_canvas @ layer["matrix"])[:2].astype(np.float32)
-        source_corners = np.array(
-            [[0, 0, 1], [layer["image"].width, 0, 1],
-             [0, layer["image"].height, 1],
-             [layer["image"].width, layer["image"].height, 1]],
-            dtype=np.float32,
-        ).T
-        transformed = (affine @ source_corners).T
-        x0 = max(0, int(math.floor(float(transformed[:, 0].min()))) - 2)
-        y0 = max(0, int(math.floor(float(transformed[:, 1].min()))) - 2)
-        x1 = min(high_width, int(math.ceil(float(transformed[:, 0].max()))) + 2)
-        y1 = min(high_height, int(math.ceil(float(transformed[:, 1].max()))) + 2)
-        if x1 <= x0 or y1 <= y0:
-            continue
-        local_affine = affine.copy()
-        local_affine[0, 2] -= x0
-        local_affine[1, 2] -= y0
-        rgba = np.asarray(layer["image"], dtype=np.float32) / 255.0
-        rgba[:, :, :3] *= rgba[:, :, 3:4]
-        warped = cv2.warpAffine(
-            rgba, local_affine, (x1 - x0, y1 - y0),
-            flags=cv2.INTER_LANCZOS4, borderMode=cv2.BORDER_CONSTANT,
-            borderValue=(0, 0, 0, 0),
-        )
-        alpha = np.clip(warped[:, :, 3:4], 0.0, 1.0)
-        straight = np.zeros_like(warped)
-        straight[:, :, 3:4] = alpha
-        np.divide(warped[:, :, :3], alpha, out=straight[:, :, :3], where=alpha > 1e-6)
-        straight = np.clip(straight * 255.0, 0, 255).astype(np.uint8)
-        canvas.alpha_composite(Image.fromarray(straight, "RGBA"), dest=(x0, y0))
-    return canvas.resize((width, height), Image.Resampling.LANCZOS)
 
 
 def encode_mov(frame_dir: Path, fps: float, output: Path) -> None:
@@ -418,13 +206,14 @@ def render_clip(
     name = safe_name(output_name or clip.m_Name)
     clip_dir = output_root / name
     frame_dir = clip_dir / "frames"
-    clip_dir.mkdir(parents=True, exist_ok=True)
+    clip_dir.mkdir(parents=True, exist_ok=False)
     if include_mov or keep_frames:
         frame_dir.mkdir(parents=True, exist_ok=True)
     fps = float(clip.m_SampleRate or 30.0)
     duration = max(float(clip.m_MuscleClip.m_StopTime), 0.0)
     frame_count = max(1, int(round(duration * fps)) + 1)
     samples = []
+    cache = {}
     all_corners = []
     ppu = 1.0
     unmatched = set()
@@ -433,7 +222,7 @@ def render_clip(
     for frame in range(frame_count):
         time = min(frame / fps, duration)
         pose, sprites, visibility, missing = evaluate_pose(clip, root, time)
-        layers = collect_layers(env, root, pose, sprites, visibility)
+        layers = collect_layers(env, root, pose, sprites, visibility, cache=cache)
         if not layers:
             # Death/exit clips may intentionally end with every node inactive.
             empty_frames.append(frame)
@@ -541,15 +330,20 @@ def main() -> None:
         root, clips = animator_root_and_clips(env)
     if args.clip:
         clips = [clip for clip in clips if args.clip.lower() in clip.m_Name.lower()]
+    if not clips:
+        parser.error("no matching clips")
+    if args.output.exists() and any(args.output.iterdir()):
+        parser.error("choose a fresh output directory")
     args.output.mkdir(parents=True, exist_ok=True)
     # Pick one chroma-key color for the whole card, sampling the beginning and
     # midpoint of every selected action.
     key_samples = []
+    cache = {}
     for clip in clips:
         duration = max(float(clip.m_MuscleClip.m_StopTime), 0.0)
         for time in {0.0, duration * 0.5}:
             pose, sprites, visibility, _missing = evaluate_pose(clip, root, time)
-            layers = collect_layers(env, root, pose, sprites, visibility)
+            layers = collect_layers(env, root, pose, sprites, visibility, cache=cache)
             if layers:
                 key_samples.append(layers)
     card_key_color = choose_key_color(key_samples)

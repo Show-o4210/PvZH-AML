@@ -5,7 +5,18 @@ from PySide6.QtWidgets import (QWidget, QVBoxLayout, QHBoxLayout, QGroupBox,
 from PySide6.QtCore import Qt, Signal
 import config
 import i18n
-from core_utils import signal_blocker
+from core_utils import signal_blocker, checked_values
+
+# Outer display names in the original table, distinct from numeric logic IDs.
+DISPLAY_NAMES = {
+    0: "Peashooter", 1: "Berry", 2: "Bean", 3: "Flower", 4: "Mushroom", 5: "Nut",
+    6: "Sports", 7: "Science", 8: "Dancing", 9: "Imp", 10: "Pet", 11: "Gargantuar",
+    12: "Pirate", 13: "Pinecone", 15: "Mustache", 16: "Party", 18: "Gourmet",
+    19: "History", 20: "Barrel", 21: "Seed", 22: "Animal", 23: "Cactus", 24: "Corn",
+    25: "Dragon", 26: "Flytrap", 27: "Fruit", 28: "Leafy", 29: "Moss", 31: "Root",
+    32: "Squash", 33: "Tree", 35: "Clock", 37: "Professional", 39: "Monster",
+    40: "Banana", 41: "Mime",
+}
 
 
 class TabSubtypes(QWidget):
@@ -14,6 +25,7 @@ class TabSubtypes(QWidget):
     def __init__(self):
         super().__init__()
         self.model = None
+        self._numeric_display = False
         self.logic_checkboxes = {}
         self.display_checkboxes = {}
         self._loading = False
@@ -165,11 +177,19 @@ class TabSubtypes(QWidget):
                 self, i18n.t("common.save_failed"), i18n.t("sub.save_fail", err=error_msg)
             )
 
+    def _display_key(self, key):
+        return key if self._numeric_display else DISPLAY_NAMES.get(key, key)
+
     def sync_to_model(self, model):
         if self._loading:
             return
-        model.logic_subtypes = [key for key, cb in self.logic_checkboxes.items() if cb.isChecked()]
-        model.display_subtypes = [key for key, cb in self.display_checkboxes.items() if cb.isChecked()]
+        display = {self._display_key(k): cb for k, cb in self.display_checkboxes.items()}
+        selected = checked_values(model.display_subtypes, display)
+        if (not self._numeric_display and any(isinstance(k, str) for k in selected)
+                and any(isinstance(k, int) and k not in model.display_subtypes for k in selected)):
+            raise ValueError("Unknown display subtype name. Disable display sync to edit the logic ID only.")
+        model.logic_subtypes = checked_values(model.logic_subtypes, self.logic_checkboxes)
+        model.display_subtypes = selected
 
     def set_model(self, new_model):
         self.model = new_model
@@ -180,7 +200,8 @@ class TabSubtypes(QWidget):
         try:
             logic_set = set(model.logic_subtypes or [])
             display_set = set(model.display_subtypes or [])
-            should_sync = logic_set == display_set
+            self._numeric_display = bool(display_set) and all(type(v) is int for v in display_set)
+            should_sync = {self._display_key(k) for k in logic_set} == display_set
             with signal_blocker(
                 self, self.sync_subtypes_cb,
                 *self.logic_checkboxes.values(),
@@ -190,7 +211,7 @@ class TabSubtypes(QWidget):
                 for key, cb in self.logic_checkboxes.items():
                     cb.setChecked(key in logic_set)
                 for key, cb in self.display_checkboxes.items():
-                    cb.setChecked(key in display_set)
+                    cb.setChecked(self._display_key(key) in display_set)
                     cb.setEnabled(not should_sync)
         finally:
             self._loading = False

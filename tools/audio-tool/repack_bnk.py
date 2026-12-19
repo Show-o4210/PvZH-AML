@@ -3,6 +3,12 @@ import struct
 import subprocess
 import sys
 import json
+import shutil
+import tempfile
+import uuid
+from contextlib import contextmanager
+from hashlib import sha256
+from pathlib import Path
 
 ALIGNMENT = 16
 
@@ -47,146 +53,245 @@ def prompt(text: str, default: str = "") -> str:
     # 核心优化：直接剥离两端可能包裹的双引号 " 或单引号 '
     return value.strip('"' + "'")
 
-def parse_bank(data: bytes) -> dict:
-    chunks: dict[str, tuple[int, int]] = {}
-    offset = 0
-    size = len(data)
-
-    while offset + 8 <= size:
-        chunk_name = data[offset : offset + 4].decode("ascii", errors="ignore")
-        chunk_size = struct.unpack_from("<I", data, offset + 4)[0]
-        if chunk_size > size - offset - 8:
-            raise ValueError(f"块 {chunk_name!r} 的大小非法")
-        chunks[chunk_name] = (offset + 8, chunk_size)
-        offset += 8 + chunk_size
-        if chunk_size % 2 == 1:
-            offset += 1
-
-    for required in ("BKHD", "DIDX", "DATA"):
-        if required not in chunks:
-            raise ValueError(f"Bank 文件格式不完整，缺少核心块: {required}")
-    return chunks
-
 def read_entries(data: bytes, didx_offset: int, didx_size: int) -> list[dict]:
-    entries = []
-    count = didx_size // 12
-    for i in range(count):
-        entry_offset = didx_offset + i * 12
-        file_id, wem_offset, wem_size = struct.unpack_from("<III", data, entry_offset)
-        entries.append(
-            {
-                "id": file_id,
-                "offset": wem_offset,
-                "size": wem_size,
-            }
-        )
-    return entries
+    if (didx_size % 12 or min(didx_offset, didx_size) < 0
+            or didx_offset + didx_size > len(data)):
+        raise ValueError("DIDX 长度或位置非法")
+    return [{"id": fid, "offset": start, "size": size}
+            for fid, start, size in struct.iter_unpack(
+                "<III", data[didx_offset:didx_offset + didx_size])]
+
+
+def _layout(data: bytes, *, media_required=True):
+    # Chunk lengths are exact. For example, an odd-sized INIT may precede STMG.
+    chunks = {}
+    pos = 0
+    while pos < len(data):
+        if len(data) - pos < 8:
+            raise ValueError("块头截断或存在未识别的尾部字节")
+        tag, size = struct.unpack_from("<4sI", data, pos)
+        name = tag.decode("ascii")
+        if not name.isprintable() or pos + 8 + size > len(data):
+            raise ValueError(f"块 {tag!r} 标记或长度非法")
+        if name in chunks:
+            raise ValueError(f"不支持重复块 {name}")
+        chunks[name] = pos + 8, size
+        pos += 8 + size
+
+    if not data.startswith(b"BKHD") or chunks["BKHD"][1] < 8:
+        raise ValueError("缺少有效的 BKHD 头")
+    if struct.unpack_from("<I", data, 8)[0] == 132 and chunks["BKHD"][1] < 20:
+        raise ValueError("版本 132 的 BKHD 载荷不足 20 字节")
+    if not media_required and "DIDX" not in chunks and "DATA" not in chunks:
+        return chunks, []
+    if "DIDX" not in chunks or "DATA" not in chunks:
+        raise ValueError("媒体操作要求同时存在 DIDX 和 DATA")
+    entries = read_entries(data, *chunks["DIDX"])
+    ids = set()
+    last = 0
+    for entry in sorted(entries, key=lambda x: x["offset"]):
+        if entry["id"] in ids:
+            raise ValueError(f"重复媒体 ID {entry['id']}")
+        ids.add(entry["id"])
+        if not entry["size"] or entry["offset"] < last:
+            raise ValueError("媒体为空或区间重叠")
+        last = entry["offset"] + entry["size"]
+        if last > chunks["DATA"][1]:
+            raise ValueError("媒体越过 DATA 边界")
+    return chunks, entries
+
+
+def parse_bank(data: bytes) -> dict:
+    """Ordered map of media bank chunks to (payload start, payload length)."""
+    return _layout(data)[0]
+
+
+def _media(data, chunks, entries):
+    start = chunks["DATA"][0]
+    return {e["id"]: data[start + e["offset"]:start + e["offset"] + e["size"]]
+            for e in entries}
+
+
+def _check_alignment(data, chunks, entries):
+    start, size = chunks["DATA"]
+    end = 0
+    for e in entries:
+        if (e["offset"] != end + (-end % ALIGNMENT)
+                or any(data[start + end:start + e["offset"]])):
+            raise ValueError("变长仅支持按 DIDX 顺序、16 字节对齐且间隙全零的 DATA")
+        end = e["offset"] + e["size"]
+    if end != size:
+        raise ValueError("变长不支持 DATA 末端未引用字节")
+
+
+def rebuild_bank(data: bytes, replacements: dict[int, bytes], *, standalone=False) -> bytes:
+    """Only standalone media banks can be resized. No codec or event conversion."""
+    chunks, entries = _layout(data)
+    original = _media(data, chunks, entries)
+    for fid, payload in replacements.items():
+        if type(fid) is not int or fid not in original:
+            raise ValueError(f"未知媒体 ID {fid}")
+        if not isinstance(payload, bytes) or not payload:
+            raise ValueError(f"媒体 {fid} 必须为非空 bytes")
+    expected = original | replacements
+    if expected == original:
+        return data
+    if list(chunks) != ["BKHD", "DIDX", "DATA"]:
+        raise ValueError("附加块或非标准顺序仅允许逐字节透传，不能保证引用同步")
+    # Later formats may carry explicit alignment or a bank hash.
+    if struct.unpack_from("<I", data, 8)[0] != 132 or chunks["BKHD"][1] != 20:
+        raise ValueError("媒体修改仅验证了版本 132、载荷 20 字节的 BKHD")
+    base, _ = chunks["DATA"]
+    resize = any(len(v) != len(original[k]) for k, v in replacements.items())
+    if resize:
+        if standalone is not True:
+            raise ValueError("变长可能破坏外部 HIRC 长度引用，须先确认银行独立")
+        _check_alignment(data, chunks, entries)
+        buf = bytearray(data[:base])
+        for i, e in enumerate(entries):
+            buf.extend(bytes(-(len(buf) - base) % ALIGNMENT))
+            payload = expected[e["id"]]
+            struct.pack_into("<II", buf, chunks["DIDX"][0] + 12 * i + 4,
+                             len(buf) - base, len(payload))
+            buf.extend(payload)
+        struct.pack_into("<I", buf, base - 4, len(buf) - base)
+    else:
+        # Keep even non-canonical gaps, padding and unordered indexes verbatim.
+        buf = bytearray(data)
+        for e in entries:
+            if e["id"] in replacements:
+                start = base + e["offset"]
+                buf[start:start + e["size"]] = replacements[e["id"]]
+
+    candidate = bytes(buf)
+    layout, actual = _layout(candidate)
+    if (list(layout) != list(chunks)
+            or candidate[:chunks["DIDX"][0]] != data[:chunks["DIDX"][0]]
+            or [e["id"] for e in actual] != list(original)
+            or _media(candidate, layout, actual) != expected):
+        raise ValueError("重读失败，块、媒体 ID 或内容不符合预期")
+    if resize:
+        _check_alignment(candidate, layout, actual)
+    elif actual != entries:
+        raise ValueError("等长替换改变了 DIDX")
+    return candidate
+
+
+@contextmanager
+def staging_dir(parent=None):
+    # On Windows inherit the parent ACL, including any restricted process token.
+    root = Path(parent or tempfile.gettempdir()) / (".audio-" + uuid.uuid4().hex)
+    root.mkdir(mode=0o777 if os.name == "nt" else 0o700)
+    try:
+        yield root
+    finally:
+        shutil.rmtree(root)
+
+
+def _new_path(path):
+    dest = Path(path)
+    if os.name == "nt":
+        reserved = os.path.isreserved(dest) if hasattr(os.path, "isreserved") else dest.is_reserved()
+        if ":" in str(dest)[len(dest.drive):] or dest.name.endswith((" ", ".")) or reserved:
+            raise ValueError("输出路径非法")
+    if os.path.lexists(dest):
+        raise FileExistsError(f"输出已存在，请选择未占用的目标: {dest}")
+    return dest
+
+
+def _publish(path, payload, validate):
+    dest = _new_path(path)
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    with staging_dir(dest.parent) as root:
+        candidate = root / "candidate"
+        with candidate.open("xb") as f:
+            f.write(payload)
+            f.flush()
+            os.fsync(f.fileno())
+        actual = candidate.read_bytes()
+        if actual != payload:
+            raise OSError("输出回读不一致")
+        validate(actual)
+        os.link(candidate, dest)  # atomic no-clobber, even if the name was taken meanwhile
+
 
 def find_bkhd_text_assets(env) -> list[tuple]:
     text_assets = []
     for obj in env.objects:
         if obj.type.name != "TextAsset":
             continue
-        try:
-            asset_data = obj.read()
-            raw_bytes = asset_data.m_Script.encode("utf-8", "surrogateescape")
-            if raw_bytes.startswith(b"BKHD"):
-                text_assets.append((obj, asset_data, raw_bytes))
-        except Exception:
-            pass
+        asset = obj.read()
+        raw = asset.m_Script.encode("utf-8", "surrogateescape")
+        if raw.startswith(b"BKHD"):
+            text_assets.append((obj, asset, raw))
     return text_assets
 
-def select_bkhd_text_asset(
-    text_assets: list[tuple],
-    bundle_info: dict | None = None,
-    *,
-    interactive: bool = True,
-) -> tuple:
+
+def _info(obj, asset):
+    return {"type": "UnityFS", "cab": obj.assets_file.name,
+            "path_id": obj.path_id, "name": asset.m_Name}
+
+
+def select_bkhd_text_asset(text_assets, bundle_info=None, *, interactive=True):
     if not text_assets:
-        raise ValueError("在 UnityFS 资源包中未找到包含 Wwise Bank (BKHD) 的 TextAsset。")
+        raise ValueError("UnityFS 包中未找到 BKHD TextAsset")
+    if bundle_info is not None:
+        matches = [(obj, asset, raw) for obj, asset, raw in text_assets
+                   if "path_id" in bundle_info and all(
+                       bundle_info[k] == v for k, v in _info(obj, asset).items()
+                       if k in bundle_info)]
+        if len(matches) != 1:
+            raise ValueError("找不到唯一匹配的银行，请核对 CAB、PathID 及名称")
+        return matches[0]
+    if len(text_assets) == 1:
+        return text_assets[0]
+    if not interactive:
+        raise ValueError("包含多个银行，须明确目标 TextAsset")
+    for i, (obj, asset, _) in enumerate(text_assets, 1):
+        print(i, _info(obj, asset))
+    choice = int(prompt("请选择唯一的 TextAsset 序号"))
+    if not 1 <= choice <= len(text_assets):
+        raise ValueError("无效的 TextAsset 序号")
+    return text_assets[choice - 1]
 
-    if bundle_info and "path_id" in bundle_info:
-        target_path_id = int(bundle_info["path_id"])
-        for obj, asset_data, raw_bytes in text_assets:
-            if obj.path_id == target_path_id:
-                return obj, asset_data, raw_bytes
 
-    if len(text_assets) > 1:
-        print("[*] 找到多个包含 Wwise Bank 的 TextAsset:")
-        for idx, (obj, asset_data, raw_bytes) in enumerate(text_assets):
-            print(
-                f"  {idx + 1}. 名称: {asset_data.m_Name} "
-                f"(PathID: {obj.path_id}, 大小: {len(raw_bytes)} 字节)"
-            )
-        if interactive:
-            choice_str = prompt("请选择要操作的 TextAsset 序号 (默认 1)", "1")
-            try:
-                choice_idx = int(choice_str) - 1
-            except ValueError:
-                choice_idx = 0
-            if choice_idx < 0 or choice_idx >= len(text_assets):
-                choice_idx = 0
-        else:
-            choice_idx = 0
-    else:
-        choice_idx = 0
+def get_original_bank_data(bank_path, bundle_info=None, *, interactive=True):
+    data = Path(bank_path).read_bytes()
+    if data.startswith(b"UnityFS"):
+        env = require_unitypy().load(data)
+        obj, asset, raw = select_bkhd_text_asset(
+            find_bkhd_text_assets(env), bundle_info, interactive=interactive)
+        return raw, _info(obj, asset)
+    if bundle_info is not None:
+        raise ValueError("映射来自 UnityFS，请提供对应的原始 AB 包")
+    if not data.startswith(b"BKHD"):
+        raise ValueError("输入不是 UnityFS 或 BKHD 银行")
+    return data, None
 
-    return text_assets[choice_idx]
-
-def get_original_bank_data(
-    bank_path: str,
-    bundle_info: dict | None = None,
-    *,
-    interactive: bool = True,
-) -> tuple[bytes, dict | None]:
-    if is_unityfs(bank_path):
-        print("[*] 检测到输入为 UnityFS 资源包，正在通过 UnityPy 读取内部 Wwise Bank 数据...")
-        UnityPy = require_unitypy()
-        env = UnityPy.load(bank_path)
-        text_assets = find_bkhd_text_assets(env)
-        selected_obj, selected_asset, bank_data = select_bkhd_text_asset(
-            text_assets, bundle_info, interactive=interactive
-        )
-        print(f"[*] 已选定 TextAsset: {selected_asset.m_Name} (PathID: {selected_obj.path_id})")
-        return bank_data, {
-            "type": "UnityFS",
-            "path_id": selected_obj.path_id,
-            "name": selected_asset.m_Name,
-        }
-
-    with open(bank_path, "rb") as f:
-        bank_data = f.read()
-    return bank_data, None
 
 def iter_bkhd_banks(bank_path: str) -> list[tuple[bytes, dict | None]]:
     if is_unityfs(bank_path):
-        UnityPy = require_unitypy()
-        env = UnityPy.load(bank_path)
-        results = []
-        for obj, asset_data, raw_bytes in find_bkhd_text_assets(env):
-            results.append(
-                (
-                    raw_bytes,
-                    {
-                        "type": "UnityFS",
-                        "path_id": obj.path_id,
-                        "name": asset_data.m_Name,
-                    },
-                )
-            )
+        env = require_unitypy().load(Path(bank_path).read_bytes())
+        results = [(raw, _info(obj, asset))
+                   for obj, asset, raw in find_bkhd_text_assets(env)]
         if not results:
-            raise ValueError("在 UnityFS 资源包中未找到包含 Wwise Bank (BKHD) 的 TextAsset。")
+            raise ValueError("UnityFS 包中未找到 BKHD TextAsset")
         return results
+    return [get_original_bank_data(bank_path)]
 
-    with open(bank_path, "rb") as f:
-        bank_data = f.read()
-    if bank_data.startswith(b"BKHD"):
-        return [(bank_data, None)]
-    raise ValueError("输入文件不是 UnityFS 资源包，也不是有效的 Wwise Bank。")
+
+def _unique_keys(pairs):
+    values = {}
+    for k, v in pairs:
+        if k in values:
+            raise ValueError(f"JSON 键重复: {k}")
+        values[k] = v
+    return values
+
 
 def load_mapping_data(json_path: str) -> tuple[dict, dict, str | None]:
     with open(json_path, "r", encoding="utf-8") as jf:
-        meta_data = json.load(jf)
+        meta_data = json.load(jf, object_pairs_hook=_unique_keys)
 
     source_bundle = meta_data.get("source_bundle")
     if "mapping" in meta_data:
@@ -205,112 +310,105 @@ def save_mapping_data(json_path: str, full_data: dict, meta_mapping: dict) -> No
 
 def export_bank_bytes(bundle_path: str, output_path: str) -> dict:
     if not is_unityfs(bundle_path):
-        raise ValueError("导出 .bytes 仅支持 UnityFS 资源包，请直接提供 AB 包路径。")
+        raise ValueError("导出 .bytes 仅支持 UnityFS 资源包")
+    data, info = get_original_bank_data(bundle_path)
+    _publish(output_path, data, lambda raw: _layout(raw, media_required=False))
+    print(f"[+] 已验证导出的银行: {output_path}")
+    return info
 
-    bank_data, bundle_info = get_original_bank_data(bundle_path)
-    os.makedirs(os.path.dirname(os.path.abspath(output_path)) or ".", exist_ok=True)
-    with open(output_path, "wb") as out_f:
-        out_f.write(bank_data)
 
-    print(f"[+] Bank 已导出至: {output_path}")
-    print(f"    大小: {len(bank_data)} 字节")
-    return bundle_info or {}
+def _other_objects(env, target):
+    result = {}
+    for name, member in env.file.files.items():
+        if not hasattr(member, "objects"):
+            raise ValueError("不支持含非序列化附属文件的 AB 回写")
+        result[name] = {(obj.path_id, obj.type.name): sha256(obj.get_raw_data()).digest()
+                        for obj in member.objects.values() if obj is not target}
+    return result
 
-def import_bank_bytes(
-    bundle_path: str,
-    bank_bytes_path: str,
-    output_path: str,
-    bundle_info: dict | None = None,
-) -> None:
+
+def _check_external(bank_path):
+    # A separate control bank can carry uInMemoryMediaSize for the same IDs.
+    for peer in Path(bank_path).resolve().parent.iterdir():
+        if peer.stem.casefold().startswith("global_data") and peer.is_file():
+            raise ValueError("同目录存在 Global_Data，无法保证变长后的外部 HIRC 引用")
+
+
+def _write_bundle(bundle_path, output_path, info, original, candidate, *, resize):
+    raw = Path(bundle_path).read_bytes()
+    unity = require_unitypy()
+    env = unity.load(raw)
+    assets = find_bkhd_text_assets(env)
+    obj, asset, actual = select_bkhd_text_asset(assets, info, interactive=False)
+    if actual != original:
+        raise ValueError("原始 AB 包在操作期间发生变化")
+    if resize and len(assets) != 1:
+        raise ValueError("多银行 AB 包不能确认跨银行长度引用，拒绝变长")
+    if original != candidate:
+        others = _other_objects(env, obj)
+        asset.m_Script = candidate.decode("utf-8", "surrogateescape")
+        asset.save()
+        raw = env.file.save()
+
+    def validate(content):
+        reread = unity.load(content)
+        target, _, saved = select_bkhd_text_asset(
+            find_bkhd_text_assets(reread), info, interactive=False)
+        _layout(saved, media_required=False)
+        if saved != candidate or (original != candidate and _other_objects(reread, target) != others):
+            raise ValueError("AB 包回读失败，目标银行或无关对象与预期不符")
+
+    _publish(output_path, raw, validate)
+
+
+def import_bank_bytes(bundle_path: str, bank_bytes_path: str, output_path: str,
+                      bundle_info: dict | None = None, *, standalone=False) -> None:
     if not is_unityfs(bundle_path):
-        raise ValueError("导入 .bytes 仅支持 UnityFS 资源包，请直接提供 AB 包路径。")
-    if not os.path.isfile(bank_bytes_path):
-        raise FileNotFoundError(f"找不到 Bank 文件: {bank_bytes_path}")
+        raise ValueError("导入 .bytes 仅支持 UnityFS 资源包")
+    original, info = get_original_bank_data(bundle_path, bundle_info)
+    candidate = Path(bank_bytes_path).read_bytes()
+    chunks, entries = _layout(candidate, media_required=False)
+    resize = False
+    if original != candidate:
+        if "DATA" not in chunks:
+            raise ValueError("无媒体银行仅允许原样导入")
+        replacements = _media(candidate, chunks, entries)
+        expected = rebuild_bank(original, replacements, standalone=standalone)
+        if expected != candidate:
+            raise ValueError("导入文件包含未授权的块、布局或索引变更")
+        resize = entries != _layout(original)[1]
+        if resize:
+            _check_external(bundle_path)
+    _write_bundle(bundle_path, output_path, info, original, candidate, resize=resize)
+    print(f"[+] 导入后 AB 包已验证: {output_path}")
 
-    with open(bank_bytes_path, "rb") as f:
-        bank_data = f.read()
-    if not bank_data.startswith(b"BKHD"):
-        raise ValueError("导入文件不是有效的 Wwise Bank（缺少 BKHD 头）。")
-
-    UnityPy = require_unitypy()
-    env = UnityPy.load(bundle_path)
-    text_assets = find_bkhd_text_assets(env)
-    selected_obj, selected_asset, _ = select_bkhd_text_asset(text_assets, bundle_info)
-
-    target_path_id = selected_obj.path_id
-    replaced = False
-    for obj in env.objects:
-        if obj.path_id != target_path_id:
-            continue
-        data = obj.read()
-        data.m_Script = bank_data.decode("utf-8", "surrogateescape")
-        data.save()
-        replaced = True
-        print(f"  [+] 已更新 TextAsset: {data.m_Name} (PathID: {obj.path_id})")
-        break
-
-    if not replaced:
-        raise ValueError(f"导入失败：在 UnityFS 资源包中未找到 PathID 为 {target_path_id} 的 TextAsset")
-
-    os.makedirs(os.path.dirname(os.path.abspath(output_path)) or ".", exist_ok=True)
-    with open(output_path, "wb") as out_f:
-        out_f.write(env.file.save())
-
-    print(f"\n[+] 导入成功！新 AB 包已输出至: {output_path}")
-    print(
-        f"    新文件大小: {os.path.getsize(output_path)} 字节 "
-        f"(原 AB 大小: {os.path.getsize(bundle_path)} 字节)"
-    )
-    print(f"    写入 Bank 大小: {len(bank_data)} 字节")
 
 def extract_bank(bank_path: str, out_dir: str) -> list[dict]:
-    bank_data, bundle_info = get_original_bank_data(bank_path)
-
-    chunks = parse_bank(bank_data)
-    data_offset, _ = chunks["DATA"]
-    didx_offset, didx_size = chunks["DIDX"]
-    entries = read_entries(bank_data, didx_offset, didx_size)
-
-    wem_dir = os.path.join(out_dir, "wem")
-    os.makedirs(wem_dir, exist_ok=True)
-
-    print(f"[*] 找到 {len(entries)} 个音频条目")
-    
-    meta_mapping = {}
-
+    data, info = get_original_bank_data(bank_path)
+    chunks, entries = _layout(data)
+    out = Path(out_dir)
+    out.mkdir(parents=True, exist_ok=True)
+    if any(out.iterdir()):
+        raise FileExistsError("提取目标必须是新目录或空目录")
+    wem = out / "wem"
+    wem.mkdir()
+    mapping = {}
     for entry in entries:
-        start = data_offset + entry["offset"]
-        end = start + entry["size"]
-        blob = bank_data[start:end]
-        
-        file_id_str = str(entry["id"])
-        out_path = os.path.join(wem_dir, f"{file_id_str}.wem")
-        
-        with open(out_path, "wb") as f:
-            f.write(blob)
-            
-        meta_mapping[file_id_str] = {
-            "original_offset": entry["offset"],
-            "original_size": entry["size"],
-            "wem_path": os.path.relpath(out_path, out_dir)
-        }
-        print(f"  [+] 已提取: {file_id_str}.wem (大小: {entry['size']} 字节)")
+        fid = str(entry["id"])
+        start = chunks["DATA"][0] + entry["offset"]
+        dest = wem / f"{fid}.wem"
+        with dest.open("xb") as f:
+            f.write(data[start:start + entry["size"]])
+        mapping[fid] = {"original_offset": entry["offset"],
+                        "original_size": entry["size"], "wem_path": f"wem/{dest.name}"}
 
-    json_path = os.path.join(out_dir, "mapping.json")
-    if bundle_info:
-        output_data = {
-            "bundle_info": bundle_info,
-            "source_bundle": os.path.abspath(bank_path),
-            "mapping": meta_mapping,
-        }
-    else:
-        output_data = meta_mapping
-
-    with open(json_path, "w", encoding="utf-8") as jf:
-        json.dump(output_data, jf, indent=4, ensure_ascii=False)
-    print(f"[+] 进度及映射关系已备份至本地: {json_path}")
-
+    metadata = {"bundle_info": info, "source_bundle": os.path.abspath(bank_path),
+                "bank_sha256": sha256(data).hexdigest(), "mapping": mapping}
+    with (out / "mapping.json").open("x", encoding="utf-8") as f:
+        json.dump(metadata, f, indent=4, ensure_ascii=False)
+    print(f"[+] 已提取 {len(entries)} 项，映射见 {out / 'mapping.json'}")
     return entries
+
 
 def decode_wem_files(entries: list[dict], out_dir: str, vgmstream: str) -> None:
     wem_dir = os.path.join(out_dir, "wem")
@@ -348,132 +446,91 @@ def decode_wem_files(entries: list[dict], out_dir: str, vgmstream: str) -> None:
 
     save_mapping_data(json_path, full_data, meta_mapping)
 
-def load_manifest(manifest_path: str) -> tuple[dict, list[dict], str | None]:
-    with open(manifest_path, "r", encoding="utf-8") as jf:
-        manifest = json.load(jf)
-    entries = []
-    for item in manifest.get("entries", []):
-        entries.append(
-            {
-                "id": int(item["id"]),
-                "offset": int(item["original_offset"]),
-                "size": int(item["original_size"]),
-                "seq": str(item["seq"]),
-            }
-        )
-    return manifest, entries, manifest.get("source_bundle")
+def _load_project(root):
+    if not root.is_dir():
+        raise NotADirectoryError(root)
+    manifest = root / "manifest.json"
+    mapping = root / "mapping.json"
+    if manifest.exists() and mapping.exists():
+        raise ValueError("发现两种映射，请使用独立目录")
+    if manifest.exists():
+        data = json.loads(manifest.read_text(encoding="utf-8"), object_pairs_hook=_unique_keys)
+        if not isinstance(data.get("entries"), list):
+            raise ValueError("清单中的媒体映射无效")
+        return data, data["entries"]
+    if mapping.exists():
+        data, table, _ = load_mapping_data(mapping)
+        if "entries" in data:
+            raise ValueError("mapping.json 不能包含序号清单")
+        return data, [dict(entry, id=int(fid)) for fid, entry in table.items()]
+    return {}, None
 
-def repack_bank(bank_path: str, extract_dir: str, output_path: str) -> None:
-    manifest_path = os.path.join(extract_dir, "manifest.json")
-    json_path = os.path.join(extract_dir, "mapping.json")
-    wem_dir = os.path.join(extract_dir, "wem")
 
-    bundle_info = None
-    meta_mapping = {}
-    source_bundle = None
-    use_seq_names = False
-    entries = None
-
-    if os.path.isfile(manifest_path):
-        print(f"[*] 检测到 manifest.json，正在加载序列化映射关系...")
-        manifest, entries, source_bundle = load_manifest(manifest_path)
-        bundle_info = manifest.get("bundle_info")
-        use_seq_names = True
-    elif os.path.isfile(json_path):
-        print(f"[*] 检测到本地备份，正在从 {json_path} 加载音频映射关系...")
-        meta_data, meta_mapping, source_bundle = load_mapping_data(json_path)
-        bundle_info = meta_data.get("bundle_info")
-
-        entries = []
-        for fid, info in meta_mapping.items():
-            entries.append({
-                "id": int(fid),
-                "offset": info["original_offset"],
-                "size": info["original_size"]
-            })
-    else:
-        print("[!] 未找到 manifest.json / mapping.json 备份，将从原始 Bank 解析结构。")
-
-    if source_bundle and is_unityfs(source_bundle) and not is_unityfs(bank_path):
-        print(f"[*] 检测到解包来源 AB 包，自动切换输入: {source_bundle}")
-        bank_path = source_bundle
-
-    original_data, detected_bundle_info = get_original_bank_data(bank_path, bundle_info)
-    if bundle_info is None:
-        bundle_info = detected_bundle_info
-
-    chunks = parse_bank(original_data)
-    bkhd_offset, bkhd_size = chunks["BKHD"]
-    didx_offset, didx_size = chunks["DIDX"]
-    data_offset, _ = chunks["DATA"]
-
-    bkhd_content = original_data[bkhd_offset - 8 : bkhd_offset + bkhd_size]
-
-    if entries is None:
-        entries = read_entries(original_data, didx_offset, didx_size)
-
-    new_data = bytearray()
-    new_entries: list[dict] = []
-
-    print(f"[*] 开始重包音频，目标文件夹: {wem_dir}")
-    for entry in entries:
-        file_id = entry["id"]
-        if use_seq_names:
-            wem_name = f"{entry['seq']}.wem"
+def _validate_project(data, entries, metadata, rows):
+    if rows is None:
+        return [str(e["id"]) for e in entries]
+    if metadata.get("bank_sha256") != sha256(data).hexdigest():
+        raise ValueError("银行摘要不符或缺失，请在新目录重新提取")
+    if len(rows) != len(entries):
+        raise ValueError("映射数量与银行不一致")
+    width = max(3, len(str(len(entries))))
+    names = []
+    for i, (row, entry) in enumerate(zip(rows, entries), 1):
+        fields = (row["id"], row["original_offset"], row["original_size"])
+        if (any(type(v) is not int for v in fields)
+                or fields != (entry["id"], entry["offset"], entry["size"])):
+            raise ValueError("媒体映射与原始银行不一致")
+        if "entries" in metadata:
+            if row["seq"] != str(i).zfill(width):
+                raise ValueError("媒体序号与银行顺序不一致")
+            names.append(row["seq"])
         else:
-            wem_name = f"{file_id}.wem"
-        wem_path = os.path.join(wem_dir, wem_name)
+            names.append(str(entry["id"]))
+    return names
 
-        if os.path.isfile(wem_path):
-            with open(wem_path, "rb") as f:
-                wem_data = f.read()
-            print(f"  [+] [替换] {wem_name} (id={file_id}, {len(wem_data)} 字节)")
-        else:
-            start = data_offset + entry["offset"]
-            end = start + entry["size"]
-            wem_data = original_data[start:end]
-            print(f"  [-] [保留原样] {wem_name} (id={file_id}, {len(wem_data)} 字节)")
 
-        align_pad = (ALIGNMENT - (len(new_data) % ALIGNMENT)) % ALIGNMENT
-        new_data.extend(b"\x00" * align_pad)
+def repack_bank(bank_path: str, extract_dir: str, output_path: str,
+                *, replacements: dict[int, bytes] | None = None, standalone=False) -> None:
+    """CLI manual mode reads explicit WEM files. Pipeline always supplies this run's bytes."""
+    _new_path(output_path)
+    root = Path(extract_dir)
+    if replacements is None and not root.is_dir():
+        raise FileNotFoundError(f"提取目录不存在: {root}")
+    metadata, rows = _load_project(root)
+    if rows is not None and is_unityfs(bank_path) and not metadata.get("bundle_info"):
+        raise ValueError("映射缺少 UnityFS 目标标识")
+    original, info = get_original_bank_data(bank_path, metadata.get("bundle_info"))
+    chunks, entries = _layout(original)
+    names = _validate_project(original, entries, metadata, rows)
+    if replacements is None:
+        paths = {f"{name}.wem": e["id"] for name, e in zip(names, entries)}
+        replacements = {}
+        wem = root / "wem"
+        if wem.is_dir():
+            for path in wem.iterdir():
+                if path.suffix.lower() != ".wem":
+                    continue
+                if rows is None:
+                    raise ValueError("无对应映射，拒绝复用现存 WEM，请重新提取")
+                if path.name not in paths:
+                    raise ValueError(f"WEM 不在本次映射内: {path.name}")
+                replacements[paths[path.name]] = path.read_bytes()
+        if "entries" in metadata and replacements:
+            media = _media(original, chunks, entries)
+            if any(media[k] != v for k, v in replacements.items()):
+                raise ValueError("流水线工程请使用 pipeline.py build，禁止重用提取目录")
 
-        new_offset = len(new_data)
-        new_data.extend(wem_data)
-        new_entries.append(
-            {
-                "id": file_id,
-                "offset": new_offset,
-                "size": len(wem_data),
-            }
-        )
-
-    new_didx = bytearray()
-    for entry in new_entries:
-        new_didx.extend(struct.pack("<III", entry["id"], entry["offset"], entry["size"]))
-
-    new_bank_bytes = bytearray()
-    new_bank_bytes.extend(bkhd_content)
-    new_bank_bytes.extend(b"DIDX")
-    new_bank_bytes.extend(struct.pack("<I", len(new_didx)))
-    new_bank_bytes.extend(new_didx)
-    new_bank_bytes.extend(b"DATA")
-    new_bank_bytes.extend(struct.pack("<I", len(new_data)))
-    new_bank_bytes.extend(new_data)
-
-    if bundle_info and bundle_info.get("type") == "UnityFS":
-        print("[*] 正在通过 UnityPy 将重包后的 Wwise Bank 回写到 UnityFS 资源包中...")
-        temp_bank_path = os.path.join(extract_dir, "_repack_temp.bytes")
-        with open(temp_bank_path, "wb") as temp_f:
-            temp_f.write(new_bank_bytes)
-        import_bank_bytes(bank_path, temp_bank_path, output_path, bundle_info)
-        os.remove(temp_bank_path)
-        return
+    candidate = rebuild_bank(original, replacements, standalone=standalone)
+    resize = any(e["id"] in replacements and len(replacements[e["id"]]) != e["size"]
+                 for e in entries)
+    if resize:
+        _check_external(bank_path)
+    if info:
+        _write_bundle(bank_path, output_path, info, original, candidate, resize=resize)
     else:
-        with open(output_path, "wb") as out_f:
-            out_f.write(new_bank_bytes)
+        _publish(output_path, candidate, parse_bank)
+    print(f"[+] 已验证重包输出: {output_path}")
 
-    print(f"\n[+] 重包成功！新文件已输出至: {output_path}")
-    print(f"    新文件大小: {os.path.getsize(output_path)} 字节 (原大小: {os.path.getsize(bank_path)} 字节)")
 
 def default_extract_dir(bank_path: str) -> str:
     base = os.path.splitext(os.path.basename(bank_path))[0]
@@ -506,6 +563,10 @@ def action_export_bytes() -> None:
     except Exception as exc:
         print(f"[!] 导出失败: {exc}")
 
+def confirm_standalone():
+    return prompt("仅已核实无外部长度依赖的独立银行可变长。允许变长？(yes/no)", "no") == "yes"
+
+
 def action_import_bytes() -> None:
     bundle_path = prompt("请输入原始 Unity AB 包路径")
     if not os.path.isfile(bundle_path):
@@ -526,15 +587,16 @@ def action_import_bytes() -> None:
         "可选：输入 mapping.json 路径以自动匹配 TextAsset (直接回车跳过)",
         "",
     )
-    if mapping_path and os.path.isfile(mapping_path):
-        meta_data, _, source_bundle = load_mapping_data(mapping_path)
-        bundle_info = meta_data.get("bundle_info")
-        if source_bundle and os.path.isfile(source_bundle):
-            bundle_path = source_bundle
-            print(f"[*] 已从 mapping.json 读取来源 AB 包: {bundle_path}")
-
     try:
-        import_bank_bytes(bundle_path, bank_bytes_path, output_path, bundle_info)
+        if mapping_path:
+            meta_data, _, _ = load_mapping_data(mapping_path)
+            bundle_info = meta_data.get("bundle_info")
+            if not bundle_info:
+                raise ValueError("映射缺少 UnityFS 目标标识")
+            original, _ = get_original_bank_data(bundle_path, bundle_info)
+            if sha256(original).hexdigest() != meta_data.get("bank_sha256"):
+                raise ValueError("导入映射与原始银行不符")
+        import_bank_bytes(bundle_path, bank_bytes_path, output_path, bundle_info, standalone=confirm_standalone())
     except Exception as exc:
         print(f"[!] 导入失败: {exc}")
 
@@ -582,13 +644,13 @@ def action_repack() -> None:
 
     output_path = prompt("请输入重包后的输出路径 (AB 包将自动通过 UnityPy 回写)", default_repack_path(bank_path))
     try:
-        repack_bank(bank_path, extract_dir, output_path)
+        repack_bank(bank_path, extract_dir, output_path, standalone=confirm_standalone())
     except Exception as exc:
         print(f"[!] 重包失败: {exc}")
 
 def show_menu() -> None:
     print("\n" + "="*30)
-    print("      Wwise/FMOD Bank 工具")
+    print("      Wwise Bank 工具")
     print("="*30)
     print(" 1. 仅提取原始 WEM 音频")
     print(" 2. 提取并同步解码为【同名 WAV】(推荐听歌)")
@@ -623,5 +685,5 @@ if __name__ == "__main__":
     try:
         main()
     except KeyboardInterrupt:
-        print("\n[!] 操作被用户强行中断。由于有本地 JSON 备份，已提取的数据不会丢失。")
+        print("\n[!] 操作被用户强行中断。请核对是否存在未完成的提取。")
         sys.exit(0)

@@ -56,7 +56,6 @@ class TabExport(QWidget):
         self.btn_pack_bundle = QPushButton()
         self.btn_pack_bundle.setMinimumHeight(45)
         self.btn_pack_bundle.setStyleSheet("font-size: 16px; font-weight: bold;")
-        self.btn_pack_bundle.clicked.connect(self.pack_to_bundle)
         export_layout.addWidget(self.btn_pack_bundle)
 
         main_layout.addWidget(self.export_group)

@@ -5,6 +5,7 @@ from PySide6.QtWidgets import (QWidget, QVBoxLayout, QHBoxLayout, QCheckBox,
                                QSpinBox, QComboBox, QScrollArea, QLabel, 
                                QGroupBox, QPushButton, QFrame)
 from PySide6.QtCore import Signal, Qt
+from copy import deepcopy
 import config
 import i18n
 from constants import TRIGGERED_ABILITY_GUIDS
@@ -30,14 +31,14 @@ class AbilityRow(QFrame):
         self.label.setStyleSheet("font-weight: bold; border: none;")
         layout.addWidget(self.label)
 
-        self.params = data or {"g": 0, "vt": 0, "va": 0}
+        self.params = deepcopy(data) if data is not None else {"g": 0, "vt": 0, "va": 0}
         self.val_input = None
         self.guid_input = None
         self.vt_input = None
 
         if ability_type == "Overshoot":
-            self.params["g"] = TRIGGERED_ABILITY_GUIDS["Overshoot"]
-            self.params["vt"] = 1
+            if data is None:
+                self.params = {"g": TRIGGERED_ABILITY_GUIDS["Overshoot"], "vt": 1, "va": 2}
             self.val_input = QSpinBox()
             self.val_input.setMinimumHeight(28)
             self.val_input.setRange(1, 99)
@@ -46,7 +47,8 @@ class AbilityRow(QFrame):
             layout.addWidget(self.val_input)
 
         elif ability_type == "DoubleStrike":
-            self.params = {"g": TRIGGERED_ABILITY_GUIDS["DoubleStrike"], "vt": 0, "va": 0}
+            if data is None:
+                self.params = {"g": TRIGGERED_ABILITY_GUIDS["DoubleStrike"], "vt": 0, "va": 0}
             layout.addStretch()
 
         elif ability_type == "Custom":
@@ -80,6 +82,7 @@ class AbilityRow(QFrame):
         btn_del.setFixedSize(28, 28)
         btn_del.clicked.connect(lambda: self.removed.emit(self))
         layout.addWidget(btn_del)
+        self._original = self._values()
         self.retranslate_ui()
 
     def retranslate_ui(self):
@@ -105,17 +108,19 @@ class AbilityRow(QFrame):
                 self.vt_input.setCurrentIndex(cur)
                 self.vt_input.blockSignals(False)
 
+    def _values(self):
+        values = {}
+        if self.val_input:
+            values["va"] = self.val_input.value()
+        if self.guid_input:
+            values["g"] = self.guid_input.value()
+        if self.vt_input:
+            values["vt"] = self.vt_input.currentData()
+        return values
+
     def get_data(self):
-        if self.ability_type == "Overshoot":
-            self.params["va"] = self.val_input.value() if self.val_input else 2
-        elif self.ability_type == "Custom":
-            if self.guid_input:
-                self.params["g"] = self.guid_input.value()
-            if self.vt_input:
-                self.params["vt"] = self.vt_input.currentData()
-            if self.val_input:
-                self.params["va"] = self.val_input.value()
-        return self.params.copy()
+        changes = {k: v for k, v in self._values().items() if v != self._original[k]}
+        return {**deepcopy(self.params), **changes}
 
 
 class TabAbilities(QWidget):
@@ -154,8 +159,6 @@ class TabAbilities(QWidget):
         """任何UI改变时触发"""
         if self._loading:
             return
-        if self.model:
-            self.sync_to_model(self.model)
         self.data_changed.emit()
 
     def _setup_ui(self):
@@ -187,7 +190,7 @@ class TabAbilities(QWidget):
             if info["type"] == "int":
                 param_widget = QSpinBox()
                 param_widget.setMinimumHeight(28)
-                param_widget.setRange(1, 99)
+                param_widget.setRange(0, 2147483647)
                 param_widget.setValue(info["default"])
                 param_widget.setPrefix(f"{info['label']}: ")
                 param_widget.setEnabled(False)
@@ -300,6 +303,15 @@ class TabAbilities(QWidget):
 
         model.triggered_abilities = [row.get_data() for row in self.ability_rows]
 
+        values = self._values()
+        for key in self.independent_widgets:
+            if key not in values:
+                model.components_abilities.pop(key, None)
+            elif key not in self._controls or self._controls[key] != values[key]:
+                model.components_abilities[key] = values[key]
+        self._controls = values
+
+    def _values(self):
         abilities_data = {}
         for key, widgets in self.independent_widgets.items():
             if widgets["cb"].isChecked():
@@ -309,7 +321,7 @@ class TabAbilities(QWidget):
                 elif widgets["type"] in ["combo", "teamup_combo"]:
                     val = widgets["param"].currentData()
                 abilities_data[key] = val
-        model.components_abilities = abilities_data
+        return abilities_data
 
     def set_model(self, new_model):
         """设置模型并更新UI"""
@@ -337,14 +349,18 @@ class TabAbilities(QWidget):
                             widgets["param"].setEnabled(True)
                         elif widgets["type"] in ["combo", "teamup_combo"] and widgets["param"]:
                             idx = widgets["param"].findData(val)
-                            if idx >= 0:
-                                widgets["param"].setCurrentIndex(idx)
+                            widgets["param"].setCurrentIndex(idx)
                             widgets["param"].setEnabled(True)
                     else:
                         widgets["cb"].setChecked(False)
+                        if widgets["type"] == "int":
+                            widgets["param"].setValue(config.SPECIAL_ABILITIES[key]["default"])
+                        elif widgets["param"]:
+                            widgets["param"].setCurrentIndex(0)
                         if widgets["param"]:
                             widgets["param"].setEnabled(False)
 
+                self._controls = self._values()
                 self.clear_all_rows(silent=True)
                 for item in model.triggered_abilities or []:
                     g = item.get("g", 0)

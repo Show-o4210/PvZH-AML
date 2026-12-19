@@ -10,7 +10,7 @@ from PySide6.QtWidgets import (QWidget, QFormLayout, QLineEdit, QSpinBox,
 from PySide6.QtCore import Qt, Signal
 import config
 import i18n
-from core_utils import signal_blocker
+from core_utils import signal_blocker, checked_values, same_json
 
 class TabBasic(QWidget):
     data_changed = Signal()
@@ -211,7 +211,7 @@ class TabBasic(QWidget):
         # 信号绑定
         self.guid_spin.valueChanged.connect(self.refresh_card_name)
         self.baseid_combo.currentIndexChanged.connect(self.on_card_type_changed)
-        self.faction_combo.currentIndexChanged.connect(self.on_card_type_changed)
+        self.faction_combo.currentIndexChanged.connect(self.on_faction_changed)
         
         input_widgets = [
             self.guid_spin, self.cost_spin, self.attack_spin, self.health_spin, 
@@ -316,6 +316,10 @@ class TabBasic(QWidget):
         if not getattr(self, "_loading", False):
             self.data_changed.emit()
 
+    def on_faction_changed(self):
+        if not self._loading:
+            self.data_changed.emit()
+
     def on_card_type_changed(self):
         base_id = self.baseid_combo.currentData() or ""
         faction = self.faction_combo.currentData() or ""
@@ -338,56 +342,58 @@ class TabBasic(QWidget):
             self.flag_is_board.setChecked(is_board_template)
         self.data_changed.emit()
 
-    def _parse_csv_to_list(self, text, as_type=str):
-        return [as_type(item.strip()) for item in text.split(',') if item.strip()]
+    _csv_types = {
+        "subtype_affinities": str, "subtype_affinity_weights": float,
+        "tag_affinities": str, "tag_affinity_weights": float,
+        "card_affinities": int, "card_affinity_weights": float,
+    }
+
+    def _values(self):
+        return {
+            "guid": self.guid_spin.value(), "prefab_name": self.prefab_input.text(),
+            "faction": self.faction_combo.currentData(), "base_id": self.baseid_combo.currentData(),
+            "color": self.color_combo.currentData(), "rarity_key": self.rarity_combo.currentData(),
+            "set_name": self.set_combo.currentData(), "set_and_rarity_key": self.set_rarity_key_input.text(),
+            "crafting_buy": self.craft_buy_spin.value(), "crafting_sell": self.craft_sell_spin.value(),
+            "cost": self.cost_spin.value(), "has_attack": self.attack_cb.isChecked(),
+            "attack": self.attack_spin.value(), "has_health": self.health_cb.isChecked(),
+            "health": self.health_spin.value(), "ignore_deck_limit": self.flag_ignore_limit.isChecked(),
+            "is_power": self.flag_is_power.isChecked(), "is_primary_power": self.flag_is_primary_power.isChecked(),
+            "is_trick": self.flag_is_trick.isChecked(), "is_surprise": self.flag_is_surprise.isChecked(),
+            "is_environment": self.flag_is_env.isChecked(), "is_board_ability": self.flag_is_board.isChecked(),
+            "subtype_affinities": self.sub_aff_input.text(), "subtype_affinity_weights": self.sub_aff_w_input.text(),
+            "tag_affinities": self.tag_aff_input.text(), "tag_affinity_weights": self.tag_aff_w_input.text(),
+            "card_affinities": self.card_aff_input.text(), "card_affinity_weights": self.card_aff_w_input.text(),
+        }
 
     def sync_to_model(self, model):
-        if getattr(self, "_loading", False):
+        if self._loading:
             return
-        model.guid = self.guid_spin.value()
-        model.prefab_name = self.prefab_input.text().strip()
-        model.faction = self.faction_combo.currentData()
-        model.base_id = self.baseid_combo.currentData()
-        model.color = self.color_combo.currentData()
-        model.rarity_key = self.rarity_combo.currentData()
-        model.set_name = self.set_combo.currentData()
-        model.set_and_rarity_key = self.set_rarity_key_input.text().strip()
-        model.crafting_buy = self.craft_buy_spin.value()
-        model.crafting_sell = self.craft_sell_spin.value()
-        model.cost = self.cost_spin.value()
-        model.has_attack = self.attack_cb.isChecked()
-        model.attack = self.attack_spin.value()
-        model.has_health = self.health_cb.isChecked()
-        model.health = self.health_spin.value()
-
-        model.ignore_deck_limit = self.flag_ignore_limit.isChecked()
-        model.is_power = self.flag_is_power.isChecked()
-        model.is_primary_power = self.flag_is_primary_power.isChecked()
-
-        model.is_trick = self.flag_is_trick.isChecked()
-        model.is_surprise = self.flag_is_surprise.isChecked()
-        model.is_environment = self.flag_is_env.isChecked()
-        model.is_board_ability = self.flag_is_board.isChecked()
-
-        model.root_special_abilities = [
-            key for key, cb in self.root_ability_checkboxes.items() if cb.isChecked()
-        ]
-        model.subtype_affinities = self._parse_csv_to_list(self.sub_aff_input.text(), str)
-        model.subtype_affinity_weights = self._parse_csv_to_list(self.sub_aff_w_input.text(), float)
-        model.tag_affinities = self._parse_csv_to_list(self.tag_aff_input.text(), str)
-        model.tag_affinity_weights = self._parse_csv_to_list(self.tag_aff_w_input.text(), float)
-        model.card_affinities = self._parse_csv_to_list(self.card_aff_input.text(), int)
-        model.card_affinity_weights = self._parse_csv_to_list(self.card_aff_w_input.text(), float)
+        # An empty widget may represent null, a missing field, or an actual empty value.
+        values = self._values()
+        changes = {}
+        for key, value in values.items():
+            if same_json(self._controls[key], value):
+                continue
+            if key in self._csv_types:
+                value = [self._csv_types[key](part.strip()) for part in value.split(",") if part.strip()]
+            changes[key] = value
+        for key, value in changes.items():
+            setattr(model, key, value)
+        self._controls = values
+        model.root_special_abilities = checked_values(model.root_special_abilities, self.root_ability_checkboxes)
 
     def _set_combo_by_data(self, combo, target_data):
-        if target_data is None: return
+        # Unknown values must not show the previous card's selection.
+        if combo.property("customValue"):
+            combo.removeItem(combo.count() - 1)
+            combo.setProperty("customValue", False)
         idx = combo.findData(target_data)
-        if idx == -1 and isinstance(target_data, str):
-            for i in range(combo.count()):
-                if str(combo.itemData(i)).lower() == target_data.lower():
-                    idx = i
-                    break
-        if idx >= 0: combo.setCurrentIndex(idx)
+        if idx < 0 and target_data is not None:
+            idx = combo.count()
+            combo.addItem(str(target_data), target_data)
+            combo.setProperty("customValue", True)
+        combo.setCurrentIndex(idx)
 
     def set_model(self, new_model):
         self.model = new_model
@@ -397,6 +403,7 @@ class TabBasic(QWidget):
         self._loading = True
         try:
             self._update_ui_impl(model)
+            self._controls = self._values()
         finally:
             self._loading = False
 
@@ -418,17 +425,17 @@ class TabBasic(QWidget):
             self._set_combo_by_data(self.set_combo, model.set_name)
             
             self.set_rarity_key_input.setText(model.set_and_rarity_key)
-            self.craft_buy_spin.setValue(model.crafting_buy)
-            self.craft_sell_spin.setValue(model.crafting_sell)
-            self.cost_spin.setValue(model.cost)
+            self.craft_buy_spin.setValue(model.crafting_buy or 0)
+            self.craft_sell_spin.setValue(model.crafting_sell or 0)
+            self.cost_spin.setValue(model.cost or 0)
             
             self.attack_cb.setChecked(model.has_attack)
             self.attack_spin.setEnabled(model.has_attack)
-            self.attack_spin.setValue(model.attack)
+            self.attack_spin.setValue(model.attack or 0)
             
             self.health_cb.setChecked(model.has_health)
             self.health_spin.setEnabled(model.has_health)
-            self.health_spin.setValue(model.health)
+            self.health_spin.setValue(model.health or 0)
             
             self.flag_ignore_limit.setChecked(model.ignore_deck_limit)
             self.flag_is_power.setChecked(model.is_power)
@@ -442,9 +449,9 @@ class TabBasic(QWidget):
             for key, cb in self.root_ability_checkboxes.items():
                 cb.setChecked(key in model.root_special_abilities)
                 
-            self.sub_aff_input.setText(", ".join(map(str, model.subtype_affinities)))
-            self.sub_aff_w_input.setText(", ".join(map(str, model.subtype_affinity_weights)))
-            self.tag_aff_input.setText(", ".join(model.tag_affinities))
-            self.tag_aff_w_input.setText(", ".join(map(str, model.tag_affinity_weights)))
-            self.card_aff_input.setText(", ".join(map(str, model.card_affinities)))
-            self.card_aff_w_input.setText(", ".join(map(str, model.card_affinity_weights)))
+            self.sub_aff_input.setText(", ".join(map(str, model.subtype_affinities or [])))
+            self.sub_aff_w_input.setText(", ".join(map(str, model.subtype_affinity_weights or [])))
+            self.tag_aff_input.setText(", ".join(model.tag_affinities or []))
+            self.tag_aff_w_input.setText(", ".join(map(str, model.tag_affinity_weights or [])))
+            self.card_aff_input.setText(", ".join(map(str, model.card_affinities or [])))
+            self.card_aff_w_input.setText(", ".join(map(str, model.card_affinity_weights or [])))
